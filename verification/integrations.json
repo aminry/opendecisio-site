@@ -1,13 +1,13 @@
 {
 	"_note": "decisio-examples' integration checks, run by scripts/verify-integrations.mjs against decisio's CPU stand-in (Qwen/Qwen3-0.6B-Base, --backend hf) at the pinned release. They check the plumbing, not the answers.",
-	"tag": "v0.56.0",
-	"commit": "adb26ae4313770d0a419ed20e60ae7e5d0a259f1",
+	"tag": "v0.57.0",
+	"commit": "5e23bed54f98008c8f412bf6d7815b9796ccffef",
 	"examples": {
 		"repository": "aminry/decisio-examples",
 		"commit": "343691565ad708f99389bc863e3f64c398856fed"
 	},
 	"server": "CPU stand-in, Qwen/Qwen3-0.6B-Base, --backend hf",
-	"date": "2026-11-23",
+	"date": "2026-11-30",
 	"items": {
 		"langchain": {
 			"passed": 42,
