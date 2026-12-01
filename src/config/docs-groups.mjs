@@ -60,6 +60,7 @@ export const docsGroups = [
 			{ slug: 'docs/deploy/docker', label: 'With Docker', shape: 'guide' },
 			{ slug: 'docs/deploy/mac', label: 'On a Mac or a laptop', shape: 'guide' },
 			{ slug: 'docs/deploy/tuned-12b', label: 'Serve Decisio v3', shape: 'guide' },
+			{ slug: 'docs/deploy/decisio-mini', label: 'Serve Decisio-mini-4b-v1', shape: 'guide' },
 			{ slug: 'docs/deploy/adapter', label: 'Serve your own adapter', shape: 'guide' },
 			{ slug: 'docs/deploy/development', label: 'For development (CPU)', shape: 'guide' },
 		],

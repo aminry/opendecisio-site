@@ -23,6 +23,7 @@ The current release is read from `upstream.json`.
 | `/docs/concurrency/` | Batch concurrent requests |
 | `/docs/deploy/adapter/` | Serve your own adapter |
 | `/docs/deploy/cloud-gpu/` | On a cloud GPU |
+| `/docs/deploy/decisio-mini/` | Serve Decisio-mini-4b-v1 |
 | `/docs/deploy/development/` | For development (CPU) |
 | `/docs/deploy/docker/` | With Docker |
 | `/docs/deploy/mac/` | On a Mac or a laptop |

@@ -158,6 +158,10 @@ const concurrencyStart = () => `pip install "decisio[serve]==${version()}"\npyth
 const tunedStart = () => `python3.12 -m venv .venv && . .venv/bin/activate\npip install "decisio[serve]==${version()}"\npython -m decisio.serve.vllm_engine \\\n  --base tachara-ai/Decisio-12b-tuned-v3-calibrated`;
 const tunedFp8Start = () => `pip install "decisio[serve]==${version()}"\npython -m decisio.serve.vllm_engine \\\n  --base tachara-ai/Decisio-12b-tuned-v3-fp8-calibrated`;
 const tunedMlxStart = () => `pip install "decisio[mlx]==${version()}"\npython -m decisio.serve.vllm_engine --backend mlx \\\n  --base tachara-ai/Decisio-12b-tuned-v3-mlx8-calibrated`;
+const miniStart = () => `python3.12 -m venv .venv && . .venv/bin/activate\npip install "decisio[serve]==${version()}"\npython -m decisio.serve.vllm_engine \\\n  --base tachara-ai/Decisio-mini-4b-v1`;
+const miniImagesStart = () => `python -m decisio.serve.vllm_engine \\\n  --base tachara-ai/Decisio-mini-4b-v1 --images on`;
+const miniMlxStart = () => `pip install "decisio[mlx]==${version()}"\npython -m decisio.serve.vllm_engine --backend mlx \\\n  --base tachara-ai/Decisio-mini-4b-v1-mlx8`;
+const miniMlxImagesStart = () => `pip install "decisio[mlx-images]==${version()}"\npython -m decisio.serve.vllm_engine --backend mlx \\\n  --base tachara-ai/Decisio-mini-4b-v1-mlx8 --images on`;
 const dynamicRegister = () => taskRegistration('dynamic');
 const fastTableRegister = () => taskRegistration('table');
 // Answer short tasks faster: a task that learns its table from its traffic, decisio's docs/tasks.md request laid out for a phone.
@@ -296,6 +300,10 @@ export const siteBlocks = {
 	get 'tuned-start'() { return { lang: 'bash', text: tunedStart() }; },
 	get 'tuned-fp8-start'() { return { lang: 'bash', text: tunedFp8Start() }; },
 	get 'tuned-mlx-start'() { return { lang: 'bash', text: tunedMlxStart() }; },
+	get 'mini-start'() { return { lang: 'bash', text: miniStart() }; },
+	get 'mini-images-start'() { return { lang: 'bash', text: miniImagesStart() }; },
+	get 'mini-mlx-start'() { return { lang: 'bash', text: miniMlxStart() }; },
+	get 'mini-mlx-images-start'() { return { lang: 'bash', text: miniMlxImagesStart() }; },
 	get 'context-register'() { return { lang: 'python', text: taskRegistration('context') }; },
 	get 'dynamic-register'() { return { lang: 'python', text: dynamicRegister() }; },
 	get 'fast-path-register'() { return { lang: 'python', text: fastPathRegistration() }; },
@@ -332,8 +340,11 @@ export const siteBlocks = {
 	'ollama-request-gemma': { lang: 'sh', text: ollamaRequest('aminroudaki/decisio-gemma') },
 	'ollama-pull-tuned': { lang: 'sh', text: 'ollama pull aminroudaki/decisio-v3' },
 	// The card's two pulls of Decisio v3 and decisio's docs/running.md's pull of the untrained 12B.
-	'ollama-pull-v3': { lang: 'sh', text: 'ollama pull aminroudaki/decisio-v3            # Decisio v3, the 8-bit file\nollama pull aminroudaki/decisio-v3:q4_k_m     # Decisio v3, the 4-bit file\nollama pull aminroudaki/decisio-gemma         # the untrained Gemma 4 12B' },
+	'ollama-pull-v3': { lang: 'sh', text: 'ollama pull aminroudaki/decisio-v3            # Decisio v3, the 8-bit file\nollama pull aminroudaki/decisio-v3:q4_k_m     # Decisio v3, the 4-bit file\nollama pull aminroudaki/decisio-mini-4b-v1    # Decisio-mini-4b-v1, the 8-bit file\nollama pull aminroudaki/decisio-gemma         # the untrained Gemma 4 12B' },
 	'ollama-request-tuned': { lang: 'sh', text: ollamaRequest('aminroudaki/decisio-v3') },
+	// Decisio-mini-4b-v1's listing: its card's pull and the same request, run against the listing (verification/ollama.json).
+	'ollama-pull-mini': { lang: 'sh', text: 'ollama pull aminroudaki/decisio-mini-4b-v1' },
+	'ollama-request-mini': { lang: 'sh', text: ollamaRequest('aminroudaki/decisio-mini-4b-v1') },
 };
 
 /** A site-written block by name, or an error naming the unknown one. */

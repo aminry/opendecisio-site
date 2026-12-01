@@ -1,12 +1,17 @@
 {
-	"ollama": "0.40.16",
-	"date": "2026-11-21",
+	"ollama": "0.40.19",
+	"date": "2026-12-01",
 	"runner": "darwin-arm64",
 	"listings": {
 		"aminroudaki/decisio-v3": [
 			"sha256:ad21e5ce4ca898be96da7903aeaf923b13f1ff18deb8c9d0d6b7477e6d31035c",
 			"sha256:563192209f002b0a13af16a4992fdb9dd61187a36919eaf65f408bb47af3d272",
 			"sha256:fe4c0ec48705e97241d70fde4caeb39053f9bf055bfed88828e7188e573fdd6e"
+		],
+		"aminroudaki/decisio-mini-4b-v1": [
+			"sha256:743842ab97d851abcbc844e0fdc448b59f75d2565f7380c3a727e733f23f0318",
+			"sha256:ecc6d6ac1a8750391a5216c5b283f33128e823b7816b873b71528fb39142d4e4",
+			"sha256:58e1b82a691f46c155e57be607f1031930ea0cccc22daf4447f91d360f74b2d2"
 		],
 		"aminroudaki/decisio-v3:q4_k_m": [
 			"sha256:e0074dd442dfeb11dd4bfdb914c25f4bf8d26ac970ee0271f52d73ac5c450cb6",
@@ -22,37 +27,54 @@
 	"blocks": {
 		"fd408b4dba7e60c2": {
 			"status": "ollama",
-			"ollama": "0.40.16",
+			"ollama": "0.40.19",
 			"models": [
 				"aminroudaki/decisio-v3"
 			],
-			"date": "2026-11-21"
+			"date": "2026-12-01"
 		},
 		"ad4b0959138919d9": {
 			"status": "ollama",
-			"ollama": "0.40.16",
+			"ollama": "0.40.19",
 			"models": [
 				"aminroudaki/decisio-v3"
 			],
-			"date": "2026-11-21"
+			"date": "2026-12-01"
 		},
-		"4195cc5f4f832b88": {
+		"3e900d5b0e3acb77": {
 			"status": "ollama",
-			"ollama": "0.40.16",
+			"ollama": "0.40.19",
+			"models": [
+				"aminroudaki/decisio-mini-4b-v1"
+			],
+			"date": "2026-12-01"
+		},
+		"5d6edbf258124810": {
+			"status": "ollama",
+			"ollama": "0.40.19",
+			"models": [
+				"aminroudaki/decisio-mini-4b-v1"
+			],
+			"date": "2026-12-01"
+		},
+		"cdd6247b8ba3d764": {
+			"status": "ollama",
+			"ollama": "0.40.19",
 			"models": [
 				"aminroudaki/decisio-v3",
 				"aminroudaki/decisio-v3:q4_k_m",
+				"aminroudaki/decisio-mini-4b-v1",
 				"aminroudaki/decisio-gemma"
 			],
-			"date": "2026-11-21"
+			"date": "2026-12-01"
 		},
 		"0929ca22eb2889dd": {
 			"status": "ollama",
-			"ollama": "0.40.16",
+			"ollama": "0.40.19",
 			"models": [
 				"aminroudaki/decisio-gemma"
 			],
-			"date": "2026-11-21"
+			"date": "2026-12-01"
 		}
 	}
 }

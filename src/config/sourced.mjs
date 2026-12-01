@@ -88,6 +88,13 @@ export const sourced = [
 		['a block that would push the row over the engine\'s prompt ceiling is left out', calculator, 'a block that would push the row over the engine\'s prompt ceiling is left out'],
 		['an Ollama listing does not run decisio\'s server', calculator, 'an Ollama listing does not run decisio\'s server'],
 	]),
+	// decisio 0.59.0: the release summary.
+	...fromPage('/docs/releases/', [
+		['Released on 2026-11-30.', 'CHANGELOG.md', 'compare/v0.58.1...v0.59.0) (2026-11-30)'],
+		['Qwen3.5-4B and Decisio-mini-4b-v1 read pictures with --images on, on vLLM and on a Mac', upgrading, '**`--images on` serves qwen3.5-4b** (the base, `tachara-ai/Decisio-mini-4b-v1` and its `-mlx8` conversion)'],
+		['the first names still work', upgrading, '**The first names still work:**'],
+		['a full fine-tune of Qwen3.5-4B is a tuned repository', running, 'A full fine-tune of qwen3.5-4b can be a tuned repository'],
+	]),
 	// decisio 0.56.0: the release summary and changes to the public references.
 	...fromPage('/docs/releases/', [
 		['Released on 2026-11-23.', 'CHANGELOG.md', 'compare/v0.55.0...v0.56.0) (2026-11-23)'],
@@ -173,8 +180,8 @@ export const sourced = [
 	]),
 	...fromPage('/docs/bases/', [
 		['--base qwen3.5-4b serves the small base, Qwen/Qwen3.5-4B, at its pinned revision in bf16 on the vLLM server.', running, '`--base qwen3.5-4b` serves the small base, `Qwen/Qwen3.5-4B`, at its pinned revision in bf16 on the vLLM server.'],
-		["Text only, with the 12B's system turn and header layout.", running, "The 12B's system turn and header layout use Qwen's own chat template"],
-		["Text only, with the 12B's system turn and header layout.", running, "**Text only.** Qwen's text class leaves the vision tower out"],
+		["The 12B's system turn and header layout.", running, "The 12B's system turn and header layout use Qwen's own chat template"],
+		["without it, text only", running, "Qwen's text class leaves the vision tower out when the checkpoint loads; `--images on` loads the multimodal class with the tower instead"],
 		["1.0 for every question type until a fit on this base's reads replaces it.", running, "1.0 for every question type until a fit on this base's reads replaces it."],
 		['Accuracy, calibration and latency are unmeasured in this release.', running, 'Accuracy, calibration and latency are unmeasured in this release.'],
 		['so no yes/no answer sits between 0.20 and 0.80. It changes no answer.', running, 'it changes no answer'],
@@ -568,6 +575,39 @@ export const sourced = [
 		["Decisio v3 was trained on text; it reads images through the base's image path, unmeasured.", 'README.md', "Decisio v3 was trained on text; it reads images through the base's image path, unmeasured."],
 		["Decisio-12b-tuned-v3-calibrated", 'README.md', "\"model\": \"Decisio-12b-tuned-v3-calibrated\""],
 	]),
+	// Serve Decisio-mini-4b-v1
+	...fromPage('/docs/deploy/decisio-mini/', [
+		["Text answers are the same with images on: 300 held-out text questions gave identical probabilities, all 300.", running, "300 held-out text questions read by `tachara-ai/Decisio-mini-4b-v1` with and without `--images on` gave identical probabilities, all 300"],
+		["A picture costs one token per 32 by 32 pixels, from 64 to 16,384 tokens", running, "A picture costs one token per 32 by 32 pixels after the processor's resize, from 64 to 16,384 tokens"],
+		["Box questions are not served", running, "Box is refused (it is a Gemma reader)"],
+		["On 257 image questions about synthetic scenes and real photos, it was right on 90.27%, where Qwen3.5-4B was right on 88.33%.", running, "| Accuracy (synthetic / photos) | 88.33% (92.86% / 85.53%) | 90.27% (91.84% / 89.31%), +1.95 [0.00, +3.89] |"],
+		["A new picture took a median of 87 ms, and 31 ms when the same picture was asked about again.", running, "| Time per question, median: a new picture, the same picture again | | 87 ms, 31 ms (the second read from the prefix cache, answers identical) |"],
+		["One RTX PRO 6000 (96 GB), vLLM 0.31.0, bf16, one picture each, one request at a time", running, "Measured on one RTX PRO 6000 (96 GB) with vLLM 0.31.0, bf16, on 257 image questions about synthetic scenes and real photos (113 yes/no, 116 choice, 28 score), one picture each, one request at a time"],
+		["The weights take 4.5 GB, and MLX peaks at 6.4, 7.3 and 9.5 GB with about 8k, 16k and 32k tokens of text.", running, "| 8-bit | 98.8% | +0.08 [-0.21, +0.38] | 4.5 GB | 6.4 / 7.3 / 9.5 GB |"],
+		["it gave the same top answer on 98.8% of 2,389 held-out questions", running, "Measured against the bf16 model on the vLLM server, calculator on, on 2,389 held-out questions (one Apple M5 Pro, 64 GB)"],
+		["a median of 297 ms per question and 883 ms at the 95th percentile", running, "Server time per question, median and 95th percentile, one request at a time: 297 ms and 883 ms at 8 bits"],
+		["The vision tower, 0.67 GB, is downloaded once", running, "its vision tower, the base's 297 vision tensors in bf16 (0.67 GB, byte for byte the base's), is a vision add-on kept beside the weights in the same repository (`vision.safetensors` and `vision_config.json`), downloaded once at the revision decisio pins"],
+		["A new picture took a median of 721 ms on the same Mac", running, "| Time per question, a new picture (median, 95th percentile) | 721 ms, 1,121 ms |"],
+		["with the same top answer as the bf16 model on 99.2% of the image questions", running, "| Against the bf16 model on vLLM | the same top answer on 99.2%, mean |dp| 0.014, the same accuracy |"],
+		["It gave the same top answer as the bf16 model on 99.2% of the image questions above.", running, "the Ollama listing `aminroudaki/decisio-mini-4b-v1` (`q8_0` with its vision projector) each gave the same top answer on 99.2% (mean |dp| 0.014 and 0.021)"],
+		["Decisio-mini-4b-v1-commit, or Decisio-mini-4b-v1-mlx8-commit on a Mac", upgrading, "the served names are `Decisio-mini-4b-v1-commit` and `Decisio-mini-4b-v1-mlx8-commit`"],
+	]),
+	...fromPage('/docs/deploy/mac/', [
+		['4.5 GB; 6.4, 7.3 and 9.5 GB at about 8k, 16k and 32k tokens', running, '| 8-bit | 98.8% | +0.08 [-0.21, +0.38] | 4.5 GB | 6.4 / 7.3 / 9.5 GB |'],
+		['297 ms median, 883 ms at the 95th percentile', running, 'Server time per question, median and 95th percentile, one request at a time: 297 ms and 883 ms at 8 bits'],
+	]),
+	...fromPage('/docs/limits/', [
+		['4.5 GB of weights; 9.5 GB at its peak with about 32k tokens', running, '| 8-bit | 98.8% | +0.08 [-0.21, +0.38] | 4.5 GB | 6.4 / 7.3 / 9.5 GB |'],
+	]),
+	...fromPage('/docs/images/', [
+		['a picture costs one token per 32 by 32 pixels', running, 'A picture costs one token per 32 by 32 pixels after the processor\'s resize'],
+	]),
+	...fromPage('/docs/tasks/', [
+		['On Gemma 4 12B (bf16), a choice task of 3 or more options that the intent head does not serve can also get a residual head', tasksDoc, 'Gemma 4 12B (bf16) only; choice questions with 3 or more options and options that have content of their own; a task whose intent head does not serve'],
+		['recorded in head_v2', tasksDoc, '**`head_v2`**: the residual head\'s record'],
+		['It needs more than 50 labelled examples', tasksDoc, 'more than 50 labelled examples in the request'],
+		["a server whose engine reads layer 36's state mean, which is off by default", 'docs/upgrading.md', "**It needs the engine to read layer 36's state mean**, which is off by default"],
+	]),
 	// For development (CPU)
 	...fromPage('/docs/deploy/development/', [
 		['ready 4 to 8 seconds after it starts', running, 'takes 4 to 8 seconds from start to `/health` answering'],
@@ -593,7 +633,7 @@ export const sourced = [
 		['Decisio v3, FP8 12 GB of weights', 'README.md', '| FP8 | `tachara-ai/Decisio-12b-tuned-v3-fp8-calibrated` | 12 GB | NVIDIA GPU, for smaller cards |'],
 		['Decisio v3, 6-bit MLX 9 GB of weights', 'README.md', '| MLX 6-bit | `tachara-ai/Decisio-12b-tuned-v3-mlx-calibrated` | 9 GB | Mac with Apple silicon, 32 GB |'],
 		['a 16 GB machine was not tried', running, 'A 16 GB machine was not tried.'],
-		['Ollama 0.40.4 or later for the Gemma listings', overview, '| Mac, Linux or Windows with Ollama 0.40.4 or later |'],
+		['Ollama 0.40.4 or later for the Gemma and Decisio-mini-4b-v1 listings', overview, '| Mac, Linux or Windows with Ollama 0.40.4 or later |'],
 		['the Qwen listing needs 0.35.1 through 0.40.3', running, 'The Qwen listing, `aminroudaki/decisio`, needs Ollama 0.35.1 through 0.40.3'],
 		['the mlx-images extra', running, 'uv sync --extra mlx-images'],
 		['serves the largest multiple of 8,192 under it and under the ceiling', running, 'then serves the largest multiple of 8,192 not above that and not above the ceiling'],
