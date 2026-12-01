@@ -27,7 +27,8 @@ for(const field of ['images','adapter','think','layout','over_limit','task','opt
 if(/\/v1\/answer|conformance gates|served_check/.test(text))problems.push('API exposes verification internals');
 const flags=parse(readFileSync('dist/docs/flags/index.html','utf8')).querySelector('main').text;
 const cli=readUpstream('docs/cli.md');
-const supported=cli.slice(cli.indexOf('## Every flag'),cli.indexOf('### Verification'));
+// A link's target (an anchor such as #images-on-gemma-4---images-on) is not a flag the page shows.
+const supported=cli.slice(cli.indexOf('## Every flag'),cli.indexOf('### Verification')).replace(/\]\([^)]*\)/g,']');
 for(const flag of new Set(supported.match(/--[a-z][a-z0-9-]*/g)??[]))if(!flags.includes(flag))problems.push(`flags lost ${flag}`);
 if(flags.includes('--debug-readout'))problems.push('flags exposes verification-only readout');
 function walk(dir){for(const f of readdirSync(dir,{withFileTypes:true})){const path=join(dir,f.name);if(f.isDirectory())walk(path);else if(f.name==='index.html'){

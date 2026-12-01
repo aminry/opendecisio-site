@@ -15,7 +15,18 @@ uv run python -c "from importlib.metadata import version; print(version('decisio
 
 ::figure{name="release-timeline"}
 
-## The latest release: 0.56.0
+## The latest release: 0.59.0
+
+Released on 2026-11-30.
+Decisio-mini-4b-v1, a small Qwen3.5-4B tuned for decisions, serves on a GPU and on a Mac, and reads pictures.
+
+**0.59.0**, [on GitHub](https://github.com/aminry/decisio/releases/tag/v0.59.0)
+
+- **Images:** Qwen3.5-4B and Decisio-mini-4b-v1 read pictures with `--images on`, on vLLM and on a Mac ([Serve Decisio-mini-4b-v1](/docs/deploy/decisio-mini/#read-pictures)).
+- **Decisio-mini-4b-v1** (0.57.0 to 0.58.1): a full fine-tune of Qwen3.5-4B is a tuned repository served with the calculator, on vLLM and from an 8-bit MLX conversion on a Mac. Its repositories are `tachara-ai/Decisio-mini-4b-v1` and `-mlx8`, and the first names still work.
+- **Tasks:** On Gemma 4 12B, a choice task of 3 or more options can get a residual head, with an engine setting ([Teach a task](/docs/tasks/)).
+
+## The earlier release summary: 0.56.0
 
 Released on 2026-11-23.
 A certificate from traffic labels is recomputed when you erase an answer from its cohort.
@@ -28,20 +39,6 @@ A certificate from traffic labels is recomputed when you erase an answer from it
 - **Images:** The image route accepts only PNG, JPEG and WebP.
 - **Small base:** Gemma 4 E4B support is removed. Use `--base qwen3.5-4b` and register your tasks again for the new model.
 - **Serving engine:** The serving image uses vLLM 0.31.0.
-
-## The earlier release summary: 0.55.0
-
-Released on 2026-11-23.
-A task can now collect labels from its own traffic, opt-in, and be certified from them, so its accuracy is measured and its certificate checked on the requests it really serves.
-
-**0.55.0**, [on GitHub](https://github.com/aminry/decisio/releases/tag/v0.55.0)
-
-- **Labels from traffic, opt-in at registration:** nothing is logged per request unless a task registers with a `labels` block. The server draws which answers to ask about, and you post labels by request id or by a digest of the input ([API](/docs/api/#tasks)).
-- **Certification from traffic labels**, the default for a task that takes labels.
-- **Average error (FDR):** an opt-in mode that marks windows of answers with an average-error promise and never certifies them.
-- **Erasure and a label monitor:** erase one request's logged answers and labels, or everything before a time; the monitor reads the labels against the certificate.
-- **Fast tables:** under `auto` the static student is kept unless the encoder saves more than 10 points more, and a certified live table is judged on whole-request time.
-- **On Gemma 4 12B,** score tasks of 3 to 4 and of 10 or more levels get the evidence-averaged calibration, and two-option choice tasks get no label review.
 
 The upgrade notes below say who is affected, and what to do.
 

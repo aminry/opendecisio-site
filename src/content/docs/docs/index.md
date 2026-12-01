@@ -128,10 +128,11 @@ With no flag a decisio server serves Gemma 4 31B; the commands above name Decisi
 | --- | --- | --- | --- | --- | --- |
 | **Decisio v3, calibrated**, recommended | Gemma 4 12B tuned for decisions | You use the probabilities themselves: thresholds, ranking, expected values | yes | yes | yes |
 | Decisio v3, commit | The same weights, with yes/no answers committed | You act on yes/no answers directly | yes | yes | no |
+| Decisio-mini-4b-v1 | A small Qwen3.5-4B tuned for decisions | You want a small, fast model, with pictures | yes | yes | yes |
 | Gemma 4 12B | The untrained model | You want the model as Google published it | yes | yes | yes |
 | Gemma 4 31B | The larger untrained model | You have the memory for a larger model | yes | yes | no |
 
-[Serve Decisio v3](/docs/deploy/tuned-12b/) has its accuracy, its repositories for each machine and what the two flavors change.
+[Serve Decisio v3](/docs/deploy/tuned-12b/) has its accuracy, its repositories for each machine and what the two flavors change; [Serve Decisio-mini-4b-v1](/docs/deploy/decisio-mini/) has the small model's.
 
 ### What to pass to `--base`
 
@@ -139,11 +140,12 @@ With no flag a decisio server serves Gemma 4 31B; the commands above name Decisi
 | --- | --- |
 | Decisio v3, calibrated | `tachara-ai/Decisio-12b-tuned-v3-calibrated` |
 | Decisio v3, commit | `tachara-ai/Decisio-12b-tuned-v3-commit` |
+| Decisio-mini-4b-v1 | `tachara-ai/Decisio-mini-4b-v1` |
 | Gemma 4 12B | `gemma-4-12b` |
 | Gemma 4 31B | `gemma-4-31b` |
 
-On a Mac, add `--backend mlx` and name an MLX build: `tachara-ai/Decisio-12b-tuned-v3-mlx8-calibrated` or `-mlx8-commit` for Decisio v3, and the untrained models as in [On a Mac](/docs/deploy/mac/).
-On Ollama, `aminroudaki/decisio-v3` is Decisio v3 and `aminroudaki/decisio-gemma` the untrained 12B.
+On a Mac, add `--backend mlx` and name an MLX build: `tachara-ai/Decisio-12b-tuned-v3-mlx8-calibrated` or `-mlx8-commit` for Decisio v3, `tachara-ai/Decisio-mini-4b-v1-mlx8` for Decisio-mini-4b-v1, and the untrained models as in [On a Mac](/docs/deploy/mac/).
+On Ollama, `aminroudaki/decisio-v3` is Decisio v3, `aminroudaki/decisio-mini-4b-v1` is Decisio-mini-4b-v1 and `aminroudaki/decisio-gemma` the untrained 12B.
 [Choosing a model](/docs/bases/) has every setting.
 
 ## Use a coding assistant
@@ -156,7 +158,7 @@ Choose the workflow for your task and include your hardware or endpoint in the p
 - A request the server cannot read gets status 422, with a `detail` that names what is wrong.
 - The `model` field does not choose a model: a server serves the one model it was started with.
 - Tasks and certificates belong to one model and setting: teach and certify again after you switch.
-- `--images on` is the picture switch for the Gemma models; [Ask about images](/docs/images/) shows a request. Decisio v3 was trained on text, and how well it reads pictures is not measured.
+- `--images on` is the picture switch for the Gemma models and Qwen3.5-4B; [Ask about images](/docs/images/) shows a request. Decisio v3 and Decisio-mini-4b-v1 were trained on text; how well Decisio v3 reads pictures is not measured.
 - The words used here are defined in the [glossary](/docs/glossary/).
 
 ## What next

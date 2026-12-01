@@ -1,6 +1,6 @@
 ---
 title: On a Mac or a laptop
-description: Run decisio on a Mac with Apple silicon from an MLX build, sized to your Mac's memory, with pictures if you want them, or on Ollama 0.40.4 or later with Decisio v3.
+description: Run decisio on a Mac with Apple silicon from an MLX build, sized to your Mac's memory, with pictures if you want them, or on Ollama 0.40.4 or later with Decisio v3 or Decisio-mini-4b-v1.
 ---
 
 <!-- Site-written: the deploy guide for a Mac and for Ollama. The commands are decisio's docs/running.md at the pinned release (src/lib/site-blocks.mjs, ::upstream); the request is the site's, run against Ollama (verification/ollama.json); the numbers are docs/running.md's (src/config/sourced.mjs checks them). -->
@@ -8,7 +8,7 @@ description: Run decisio on a Mac with Apple silicon from an MLX build, sized to
 ::covers{links="README.md#mac-with-mlx docs/running.md#mac-with-mlx docs/running.md#images-on-a-mac=read-pictures-on-a-mac docs/running.md#memory-on-a-mac=mind-the-memory README.md#ollama=on-a-laptop-with-ollama README.md#on-a-laptop-with-ollama=on-a-laptop-with-ollama docs/running.md#ollama=on-a-laptop-with-ollama"}
 
 Pick the build that fits your Mac's memory, then start it.
-Decisio v3, the recommended model, runs on a 32 GB Mac ([Serve Decisio v3](/docs/deploy/tuned-12b/#serve-it-on-a-mac)); a 64 GB Mac also runs the default model, Gemma 4 31B, with two commands, and a Gemma build there reads pictures too.
+Decisio v3, the recommended model, runs on a 32 GB Mac ([Serve Decisio v3](/docs/deploy/tuned-12b/#serve-it-on-a-mac)), and the small Decisio-mini-4b-v1 from 4.5 GB of weights ([Serve Decisio-mini-4b-v1](/docs/deploy/decisio-mini/#serve-it-on-a-mac)); a 64 GB Mac also runs the default model, Gemma 4 31B, with two commands, and a Gemma build there reads pictures too.
 
 ::figure{name="mac-memory"}
 
@@ -29,6 +29,7 @@ On a 64 GB Mac, install it and start the default model, Gemma 4 31B:
 | 64 GB | Gemma 4 31B, 6-bit | 24.9 GB; 29.6, 31.1 and 33.7 GB at about 8k, 16k and 32k tokens | 16,383 tokens | not measured |
 | 48 GB | Gemma 4 31B, 4-bit | 19.2 GB; 23.9, 25.3 and 28.0 GB, read on a 64 GB Mac | 16,383 tokens | 9.4 s at 3,000 tokens, on a busy Mac |
 | 32 GB | Gemma 4 12B, 6-bit | 9.7 GB; 15.1 GB at 32,687 tokens | 32,768 tokens | 1,312 ms at 1,000 tokens |
+| Any Mac with Apple silicon | Decisio-mini-4b-v1, 8-bit | 4.5 GB; 6.4, 7.3 and 9.5 GB at about 8k, 16k and 32k tokens | not measured | 297 ms median, 883 ms at the 95th percentile |
 | Any machine with Ollama 0.40.4 or later | Gemma 4 12B on Ollama, `q4_k_m` | 11.1 GB in Ollama, read on a 64 GB Mac; a 16 GB machine was not tried | 8,192 tokens | not recorded |
 
 Measured on one Apple M5 Pro with 64 GB; no smaller Mac was measured, and GB are 10⁹ bytes.
@@ -93,7 +94,7 @@ Against decisio on vLLM, on 60 held-out items, neither MLX build changed an answ
 
 ## On a laptop, with Ollama
 
-Ollama runs Decisio v3 and the untrained Gemma 4 12B on Mac, Linux or Windows, each with its own temperatures.
+Ollama runs Decisio v3, Decisio-mini-4b-v1 and the untrained Gemma 4 12B on Mac, Linux or Windows, each with its own temperatures.
 It works on Ollama 0.40.4 or later.
 
 ::site-block{name="ollama-pull-v3"}
@@ -102,6 +103,7 @@ It works on Ollama 0.40.4 or later.
 | --- | --- | --- |
 | `aminroudaki/decisio-v3`, Decisio v3 | `q8_0`, also `latest` | 12.7 GB file |
 | `aminroudaki/decisio-v3` | `q4_k_m` | 7.4 GB file |
+| `aminroudaki/decisio-mini-4b-v1`, [Decisio-mini-4b-v1](/docs/deploy/decisio-mini/) | `q8_0`, also `latest` | 5.3 GB file |
 | `aminroudaki/decisio-gemma`, the untrained 12B | `q4_k_m`, also `latest` | 11.1 GB in Ollama |
 | `aminroudaki/decisio-gemma` | `q8_0` | 15.9 GB in Ollama |
 

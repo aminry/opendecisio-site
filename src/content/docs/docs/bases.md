@@ -8,6 +8,8 @@ description: Start with Decisio v3, or pick an untrained model by your machine a
 ::covers{links="README.md#choosing-a-base docs/running.md#flavors=serve-a-flavor docs/running.md#the-31b-in-bf16=the-31b-in-bf16 docs/running.md#the-12b-in-two-precisions=the-12b-in-fp8 docs/running.md#the-12b-in-two-precisions-bf16-and-fp8=the-12b-in-fp8 docs/running.md#the-small-bases=the-small-base"}
 
 Start with **Decisio v3**, a Gemma 4 12B tuned for decisions, on a GPU, a Mac or Ollama: [Serve Decisio v3](/docs/deploy/tuned-12b/) has its repositories.
+
+On a small machine, [Decisio-mini-4b-v1](/docs/deploy/decisio-mini/) is a Qwen3.5-4B tuned for decisions, from 9.3 GB of weights, on a GPU, a Mac or Ollama.
 The untrained models are one flag away: `--base` serves each with every setting it was measured with.
 With no flag the server serves Gemma 4 31B:
 
@@ -104,9 +106,11 @@ How a flavor is served:
 
 ::upstream{file="docs/running.md" section="The small bases" block="1"}
 
-- **Text only,** with the 12B's system turn and header layout.
+- **Pictures with `--images on`:** one engine reads the text and the pictures ([Ask about images](/docs/images/)); without it, text only.
+- **The 12B's system turn and header layout.**
 - **Temperature:** 1.0 for every question type until a fit on this base's reads replaces it.
 - **Measurements:** Accuracy, calibration and latency are unmeasured in this release.
+- **A tuned version:** [Decisio-mini-4b-v1](/docs/deploy/decisio-mini/) is this base fully fine-tuned, with its own repositories for a GPU, a Mac and Ollama.
 
 ## What next
 

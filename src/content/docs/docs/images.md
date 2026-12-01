@@ -5,7 +5,7 @@ description: Ask yes/no, choice and score questions about pictures, and find an 
 
 <!-- Site-written: the Ask about images guide. Its facts are decisio's docs/api.md, docs/box.md, docs/running.md, docs/upgrading.md, docs/reference/flags.md and EVAL_CARD.md at the pinned release (src/config/sourced.mjs checks them). -->
 
-::covers{links="docs/api.md#images=2-send-the-images"}
+::covers{links="docs/api.md#images=2-send-the-images docs/api.md#images-on-gemma-4---images-on=start-a-server-for-images"}
 
 A picture goes in the request, and the answer is the one you already read for text.
 This script sends one photo as a data URL and asks whether the parcel in it is damaged:
@@ -43,6 +43,7 @@ There is no second engine and no second copy of the weights:
 ::site-block{name="images-start"}
 
 - Gemma 4 12B, including Decisio v3 and the FP8 repositories, and Gemma 4 31B take `--images on`, on the vLLM server or on a Mac.
+- So do Qwen3.5-4B and [Decisio-mini-4b-v1](/docs/deploy/decisio-mini/#read-pictures), which has no image budget: a picture costs one token per 32 by 32 pixels.
 - `--images on` does not combine with `--image-model`, `--one-engine` or `--mode packed`.
 - `--max-images` is the most images one request may carry, 16 unless set.
 
