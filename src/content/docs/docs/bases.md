@@ -13,7 +13,9 @@ On a small machine, [Decisio-mini-4b-v1](/docs/deploy/decisio-mini/) is a Qwen3.
 The untrained models are one flag away: `--base` serves each with every setting it was measured with.
 With no flag the server serves Gemma 4 31B:
 
-::upstream{file="docs/overview.md" section="Choosing a base" block="1"}
+::upstream{file="docs/overview.md" section="Choosing a base" block="1" images="on"}
+
+Every command above turns pictures on with `--images on`, except the Qwen3.6 base, which reads them through `--image-model` ([Ask about images](/docs/images/)).
 
 ## Pick by your machine
 
@@ -104,7 +106,7 @@ How a flavor is served:
 
 `--base qwen3.5-4b` serves the small base, `Qwen/Qwen3.5-4B`, at its pinned revision in bf16 on the vLLM server.
 
-::upstream{file="docs/running.md" section="The small bases" block="1"}
+::upstream{file="docs/running.md" section="The small bases" block="1" images="on"}
 
 - **Pictures with `--images on`:** one engine reads the text and the pictures ([Ask about images](/docs/images/)); without it, text only.
 - **The 12B's system turn and header layout.**

@@ -106,12 +106,12 @@ export function useCaseCards() {
 	return ids.map((id) => ({ id, href: `/docs/use-cases/${id}/`, ...CARDS[id], proof: proof[id][0], source: proof[id][1], measured: id !== 'document-classification' }));
 }
 
-/** The home page's setup routes: Decisio v3, the recommended model, on each machine (the docs' Quickstart's own blocks), then the verified one-choice request. */
+/** The home page's setup routes: Decisio v3, the recommended model, on a GPU and on Ollama, and the small Decisio-mini-4b-v1 on a Mac (the docs' Quickstart's own blocks), then the verified one-choice request. */
 export function homeBlocks() {
  return {
   tabs: [
    {id:'gpu',label:'GPU',note:'Linux with an NVIDIA card that has room for 22 GB of bf16 weights. The first start downloads the model and the calculator\'s small tagger.',blocks:[siteBlock('tuned-start').text],href:'/docs/#1-pick-your-machine',guide:'GPU, Docker and FP8 setup'},
-   {id:'mac',label:'Mac (MLX)',note:'A Mac with Apple silicon and 32 GB or more. This 8-bit build is 12 GB.',blocks:[siteBlock('tuned-mlx-start').text],href:'/docs/deploy/mac/',guide:'Apple silicon requirements and setup'},
+   {id:'mac',label:'Mac (MLX)',note:'A Mac with Apple silicon. This is the small Decisio-mini-4b-v1: its 8-bit build is 4.5 GB, and it reads pictures.',blocks:[siteBlock('mini-mlx-start').text],href:'/docs/deploy/mac/',guide:'Apple silicon requirements and setup'},
    {id:'ollama',label:'Ollama',note:'Mac, Linux or Windows with Ollama 0.40.4 or later. The 8-bit file is 12.7 GB. Its request below uses port 11434 and names the pulled model.',blocks:[siteBlock('ollama-pull-tuned').text,siteBlock('ollama-request-tuned').text],href:'/docs/deploy/mac/#on-a-laptop-with-ollama',guide:'Ollama setup and supported versions'},
   ],
   request:siteBlock('question-choice').text,

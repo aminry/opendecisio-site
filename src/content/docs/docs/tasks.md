@@ -85,7 +85,7 @@ No header means the question matched no task: check that its question and option
 
 Start the server with `--tasks-dir` and every task you teach is saved to disk before the server answers, and loaded again at the next start:
 
-::upstream{file="docs/tasks.md" section="Saved to disk (--tasks-dir)" block="1"}
+::upstream{file="docs/tasks.md" section="Saved to disk (--tasks-dir)" block="1" images="on"}
 
 Put the directory on a volume that outlives the server: [Set up for production](/docs/production/#keep-tasks-across-restarts-and-replicas) has the rest, and one directory belongs to one server.
 

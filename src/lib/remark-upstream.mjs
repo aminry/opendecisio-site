@@ -111,7 +111,7 @@ export default function remarkUpstream(options = {}) {
 		});
 		visit(tree, 'leafDirective', (node, index, parent) => {
 			if (node.name !== 'upstream') return;
-			const { file, section, heading, depth, part, block, omit } = node.attributes ?? {};
+			const { file, section, heading, depth, part, block, omit, images } = node.attributes ?? {};
 			if (!file) throw new Error(`upstream: a directive in ${vfile.path} has no file`);
 			const { nodes, topDepth } = sliceSection(parseFile(file), file, section);
 			const keep = heading === 'keep' && section;
@@ -141,6 +141,8 @@ export default function remarkUpstream(options = {}) {
 			});
 			rewriteLinks(body, file, map);
 			labelCode(body);
+			// images="on": the server commands of the block start with `--images on`, except the Qwen MoE base's, which reads pictures through `--image-model`.
+			if (images === 'on') visit({ type: 'root', children: body }, 'code', (c) => { c.value = withImagesOn(c.value); });
 			wording(body);
 			// decisio's long paragraphs read as two or three short ones on the site: cut where its sentences end.
 			visit({ type: 'root', children: body }, 'paragraph', (para, i, holder) => {
@@ -350,3 +352,15 @@ export default function remarkUpstream(options = {}) {
 }
 
 export { slugify };
+
+/** A block's decisio server commands with `--images on`; a line that names the Qwen MoE base or the CPU stand-in keeps its flags (pictures are not read there). */
+export function withImagesOn(text) {
+	return text.split('\n').map((line) => {
+		if (!/decisio\.serve\.vllm_engine/.test(line) || /--image-model|--backend hf|--images|qwen3\.6-35b-a3b/.test(line) || /^\s*#/.test(line)) return line;
+		const at = line.search(/\s+#/);
+		const code = (at < 0 ? line : line.slice(0, at)).replace(/\s+$/, '').replace(/ \.\.\.$/, '');
+		const comment = at < 0 ? '' : line.slice(at).trimStart();
+		const next = `${code} --images on${/ \.\.\.$/.test(at < 0 ? line : line.slice(0, at).trimEnd()) ? ' ...' : ''}`;
+		return comment ? `${next.padEnd(line.length - comment.length - 1, ' ')} ${comment}` : next;
+	}).join('\n');
+}

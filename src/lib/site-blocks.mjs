@@ -84,14 +84,14 @@ const lineOf = (block, has) => {
 	if (!line) throw new Error(`site-blocks: no line with "${has}" in decisio's block`);
 	return line;
 };
-const macStart = (has) => lineOf(sectionBlocks('docs/running.md', 'Mac with MLX')[0], has).replace(/\s+#.*$/, '');
+const macStart = (has) => `${lineOf(sectionBlocks('docs/running.md', 'Mac with MLX')[0], has).replace(/\s+#.*$/, '')} --images on`;
 const gpuPip = () => `python3.12 -m venv .venv && . .venv/bin/activate
 pip install "decisio[serve]==${version()}"
-python -m decisio.serve.vllm_engine          # serves Gemma 4 31B; the first start downloads about 31 GB
+python -m decisio.serve.vllm_engine --images on   # serves Gemma 4 31B; the first start downloads about 31 GB
 curl -s http://127.0.0.1:8000/health         # answers once it is ready`;
 const dockerRun = () => `docker run -d --gpus all --shm-size 8g --restart unless-stopped \\
   -p 127.0.0.1:8000:8000 -v decisio-data:/data \\
-  ${pin.image}
+  ${pin.image} --images on
 curl -s http://127.0.0.1:8000/health   # answers once the first start has fetched the weights`;
 // The fast-table image, <version>-table, by the digest the release notes give it (upstream.json, checked in CI).
 const tableImage = () => {
@@ -100,7 +100,7 @@ const tableImage = () => {
 };
 const dockerRunTable = () => `docker run -d --gpus all --shm-size 8g --restart unless-stopped \\
   -p 127.0.0.1:8000:8000 -v decisio-data:/data \\
-  ${tableImage()}
+  ${tableImage()} --images on
 curl -s http://127.0.0.1:8000/health   # answers once the first start has fetched the weights`;
 // The fast-table image with the encoder built in, as docs/running.md gives the build, on the release image.
 const dockerBuildTableEncoder = () => `${clone()}
@@ -112,14 +112,17 @@ const dockerCompose = () => {
 	const file = sectionBlocks('docs/operating.md', 'Docker Compose')[0];
 	const built = /    build:\n(?:      .*\n)+    image: decisio:local\n/;
 	if (!built.test(file)) throw new Error("site-blocks: docs/operating.md's compose file no longer builds the image it names decisio:local");
-	return file.replace(built, `    image: ${pin.image}\n`);
+	return file.replace(built, `    image: ${pin.image}\n    command: ["--images", "on"]\n`);
 };
 // decisio's Kubernetes Deployment, with the release image in place of its placeholder.
 const kubernetes = () => {
 	const file = sectionBlocks('docs/operating.md', 'Kubernetes')[0];
 	const placeholder = 'ghcr.io/aminry/decisio@sha256:<the digest in the release notes>';
 	if (!file.includes(placeholder)) throw new Error("site-blocks: docs/operating.md's Deployment no longer has the image placeholder");
-	return file.replace(placeholder, pin.image);
+	const withImage = file.replace(placeholder, pin.image);
+	const line = `          image: ${pin.image}\n`;
+	if (!withImage.includes(line)) throw new Error("site-blocks: docs/operating.md's Deployment no longer has the container's image line");
+	return withImage.replace(line, `${line}          args: ["--images", "on"]\n`);
 };
 
 // Serve your own adapter: decisio's adapter file with choice bands (docs/running.md, "LoRA adapters"), written and checked
@@ -132,7 +135,7 @@ const adapterFile = () => {
 	return file;
 };
 const adapterCheck = () => `cat > decisio_adapter.json <<'EOF'\n${adapterFile()}\nEOF\nuv run python -m decisio.serve.adapter_temperatures check decisio_adapter.json`;
-const adapterStart = () => `pip install "decisio[serve]==${version()}"\npython -m decisio.serve.vllm_engine --adapter ${ADAPTER}=/models/${ADAPTER} \\\n  --adapter-temperatures ${ADAPTER}=decisio_adapter.json`;
+const adapterStart = () => `pip install "decisio[serve]==${version()}"\npython -m decisio.serve.vllm_engine --adapter ${ADAPTER}=/models/${ADAPTER} \\\n  --adapter-temperatures ${ADAPTER}=decisio_adapter.json --images on`;
 const adapterAsk = () => `curl -s http://127.0.0.1:8000/v1/systemone -H 'Content-Type: application/json' -d '{
   "state": "I was charged twice for the same order.",
   "adapter": "${ADAPTER}",
@@ -143,7 +146,7 @@ const adapterHealth = () => `curl -s http://127.0.0.1:8000/health \\\n  | python
 const adapterFit = () => lineOf(adapterBlocks().find((b) => b.includes(' fit --reads')) ?? '', ' fit --reads').replace(/ (--out|--data) /g, ' \\\n  $1 ');
 
 // Think when unsure: the start with thinking on, a request that asks for it, and the server's setting in /health.
-const thinkStart = () => `pip install "decisio[serve]==${version()}"\npython -m decisio.serve.vllm_engine --think`;
+const thinkStart = () => `pip install "decisio[serve]==${version()}"\npython -m decisio.serve.vllm_engine --think --images on`;
 const thinkAsk = () => `curl -s http://127.0.0.1:8000/v1/systemone -H 'Content-Type: application/json' -d '{
   "state": "Our invoice shows two seats, but we removed the second user last month.",
   "think": true,
@@ -153,15 +156,14 @@ const thinkAsk = () => `curl -s http://127.0.0.1:8000/v1/systemone -H 'Content-T
 const thinkHealth = () => `curl -s http://127.0.0.1:8000/health \\\n  | python3 -c 'import json, sys; print(json.dumps(json.load(sys.stdin)["systemone"]["think"], indent=1))'`;
 
 // Batch concurrent requests: the start in batched mode, and the server's mode in /health.
-const concurrencyStart = () => `pip install "decisio[serve]==${version()}"\npython -m decisio.serve.vllm_engine --concurrency batched`;
+const concurrencyStart = () => `pip install "decisio[serve]==${version()}"\npython -m decisio.serve.vllm_engine --concurrency batched --images on`;
 // Decisio v3's start commands, as decisio's README gives them, with the install pinned to the documented release.
-const tunedStart = () => `python3.12 -m venv .venv && . .venv/bin/activate\npip install "decisio[serve]==${version()}"\npython -m decisio.serve.vllm_engine \\\n  --base tachara-ai/Decisio-12b-tuned-v3-calibrated`;
-const tunedFp8Start = () => `pip install "decisio[serve]==${version()}"\npython -m decisio.serve.vllm_engine \\\n  --base tachara-ai/Decisio-12b-tuned-v3-fp8-calibrated`;
-const tunedMlxStart = () => `pip install "decisio[mlx]==${version()}"\npython -m decisio.serve.vllm_engine --backend mlx \\\n  --base tachara-ai/Decisio-12b-tuned-v3-mlx8-calibrated`;
-const miniStart = () => `python3.12 -m venv .venv && . .venv/bin/activate\npip install "decisio[serve]==${version()}"\npython -m decisio.serve.vllm_engine \\\n  --base tachara-ai/Decisio-mini-4b-v1`;
-const miniImagesStart = () => `python -m decisio.serve.vllm_engine \\\n  --base tachara-ai/Decisio-mini-4b-v1 --images on`;
-const miniMlxStart = () => `pip install "decisio[mlx]==${version()}"\npython -m decisio.serve.vllm_engine --backend mlx \\\n  --base tachara-ai/Decisio-mini-4b-v1-mlx8`;
-const miniMlxImagesStart = () => `pip install "decisio[mlx-images]==${version()}"\npython -m decisio.serve.vllm_engine --backend mlx \\\n  --base tachara-ai/Decisio-mini-4b-v1-mlx8 --images on`;
+const tunedStart = () => `python3.12 -m venv .venv && . .venv/bin/activate\npip install "decisio[serve]==${version()}"\npython -m decisio.serve.vllm_engine \\\n  --base tachara-ai/Decisio-12b-tuned-v3-calibrated --images on`;
+const tunedFp8Start = () => `pip install "decisio[serve]==${version()}"\npython -m decisio.serve.vllm_engine \\\n  --base tachara-ai/Decisio-12b-tuned-v3-fp8-calibrated --images on`;
+const tunedMlxStart = () => `pip install "decisio[mlx-images]==${version()}"\npython -m decisio.serve.vllm_engine --backend mlx \\\n  --base tachara-ai/Decisio-12b-tuned-v3-mlx8-calibrated --images on`;
+const miniStart = () => `python3.12 -m venv .venv && . .venv/bin/activate\npip install "decisio[serve]==${version()}"\npython -m decisio.serve.vllm_engine \\\n  --base tachara-ai/Decisio-mini-4b-v1 --images on`;
+const MINI_MLX = 'tachara-ai/Decisio-mini-4b-v1-mlx8-calibrated';
+const miniMlxStart = () => `pip install "decisio[mlx-images]==${version()}"\npython -m decisio.serve.vllm_engine --backend mlx \\\n  --base ${MINI_MLX} --images on`;
 const dynamicRegister = () => taskRegistration('dynamic');
 const fastTableRegister = () => taskRegistration('table');
 // Answer short tasks faster: a task that learns its table from its traffic, decisio's docs/tasks.md request laid out for a phone.
@@ -171,7 +173,7 @@ const fastTableBench = () => `python -m decisio.bench.table_latency \\
   --url http://127.0.0.1:8000 \\
   --examples train.jsonl --probe probe.jsonl \\
   --out table_latency.json`;
-const layoutStart = () => `pip install "decisio[serve]==${version()}"\npython -m decisio.serve.vllm_engine --layout plain`;
+const layoutStart = () => `pip install "decisio[serve]==${version()}"\npython -m decisio.serve.vllm_engine --layout plain --images on`;
 const layoutHealth = () => `curl -s http://127.0.0.1:8000/health \\\n  | python3 -c 'import json, sys; print(json.dumps(json.load(sys.stdin)["systemone"]["layout"], indent=1))'`;
 const concurrencyHealth = () => `curl -s http://127.0.0.1:8000/health \\\n  | python3 -c 'import json, sys; print(json.dumps(json.load(sys.stdin)["concurrency"], indent=1))'`;
 
@@ -281,7 +283,7 @@ export const siteBlocks = {
 	get 'ts-fetch'() { return { lang: 'ts', text: jsFetch(true) }; },
 	// The deploy guides.
 	get 'gpu-pip'() { return { lang: 'bash', text: gpuPip() }; },
-	get 'gpu-clone'() { return { lang: 'bash', text: `${clone()}\nuv sync --extra serve --frozen\nuv run python -m decisio.serve.vllm_engine` }; },
+	get 'gpu-clone'() { return { lang: 'bash', text: `${clone()}\nuv sync --extra serve --frozen\nuv run python -m decisio.serve.vllm_engine --images on` }; },
 	get 'docker-run'() { return { lang: 'bash', text: dockerRun() }; },
 	get 'docker-run-table'() { return { lang: 'bash', text: dockerRunTable() }; },
 	get 'docker-build-table-encoder'() { return { lang: 'bash', text: dockerBuildTableEncoder() }; },
@@ -301,9 +303,7 @@ export const siteBlocks = {
 	get 'tuned-fp8-start'() { return { lang: 'bash', text: tunedFp8Start() }; },
 	get 'tuned-mlx-start'() { return { lang: 'bash', text: tunedMlxStart() }; },
 	get 'mini-start'() { return { lang: 'bash', text: miniStart() }; },
-	get 'mini-images-start'() { return { lang: 'bash', text: miniImagesStart() }; },
 	get 'mini-mlx-start'() { return { lang: 'bash', text: miniMlxStart() }; },
-	get 'mini-mlx-images-start'() { return { lang: 'bash', text: miniMlxImagesStart() }; },
 	get 'context-register'() { return { lang: 'python', text: taskRegistration('context') }; },
 	get 'dynamic-register'() { return { lang: 'python', text: dynamicRegister() }; },
 	get 'fast-path-register'() { return { lang: 'python', text: fastPathRegistration() }; },
@@ -320,7 +320,7 @@ export const siteBlocks = {
 	get 'images-qwen-start'() { return { lang: 'bash', text: `python -m decisio.serve.vllm_engine --base qwen3.6-35b-a3b --image-model Qwen/Qwen3.6-35B-A3B-FP8` }; },
 	get 'images-box-request'() { return { lang: 'json', text: `{"state": "The photo: PHOTO",\n "questions": {"mug": {"type": "box", "instructions": "the turquoise mug"}},\n "assets": {"PHOTO": {"type": "image", "format": "png", "data_base64": "..."}}}` }; },
 	get 'images-box-answer'() { return { lang: 'json', text: `{"mug": {"type": "box", "box": {"top": 0.31, "bottom": 0.86, "left": 0.36, "right": 0.72}, "confidence": 0.93}}` }; },
-	get 'mac-install'() { return { lang: 'bash', text: `${clone()}\nuv sync --extra mlx` }; },
+	get 'mac-install'() { return { lang: 'bash', text: `${clone()}\nuv sync --extra mlx-images` }; },
 	get 'mac-31b-6bit'() { return { lang: 'bash', text: macStart('gemma-4-31b-it-6bit') }; },
 	get 'mac-31b-4bit'() { return { lang: 'bash', text: macStart('decisio-gemma-4-31b-mlx-4bit') }; },
 	get 'mac-12b'() { return { lang: 'bash', text: macStart('gemma-4-12B-it-6bit') }; },
