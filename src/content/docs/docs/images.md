@@ -138,6 +138,7 @@ A first read, with the image new to the server, was a median of this many millis
 | Gemma 4 12B, 560 | 117 | 353 | 1,379 |
 | Gemma 4 31B, 280 | 143 | 372 | 1,426 |
 | Gemma 4 31B, 1120 | 504 | 1,955 | 8,728 |
+| Decisio-mini-4b-v1, 256 tokens a picture | 59 | 107 | 333 |
 
 A second question on the same pictures reads them from the cache.
 `/health` reports the budget in use and the budgets the base allows.

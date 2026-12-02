@@ -9,6 +9,8 @@ description: Build and test a client on any machine, with no GPU. The CPU stand-
 
 Test a client, a task registration and its tests against a real decisio server, on any machine with no GPU.
 The CPU stand-in answers from a small model, so it checks your integration and never the quality of the answers.
+
+It reads text only: `--images on` is for the vLLM server and a Mac, and the stand-in refuses it.
 For real answers, start with [a GPU](/docs/deploy/cloud-gpu/), [a Mac or Ollama](/docs/deploy/mac/).
 
 Start it from a clone of the release:

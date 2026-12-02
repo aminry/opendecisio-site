@@ -26,6 +26,8 @@ Read a figure with its row, and do not expect it on your own workload.
 | The header layout against the plain one | Gemma 4 31B, FP8 on load; Gemma 4 12B, FP8 | one RTX PRO 6000 Blackwell; one RTX 5090 | decisio's proxy sets and a public multi-domain sample | before decisio 0.26.0 |
 | The previous tuned 12B with thinking | the tuned commit model with the commit-think settings given as flags | one RTX PRO 6000 Blackwell at 600 W | decisio 0.33.0, cold starts, one request at a time, questions screened against our training data | 2026-10-26 |
 | The previous tuned 12B in FP8 against bf16, times | the tuned 12B, FP8 and bf16 | one RTX PRO 6000 Blackwell at 600 W | decisio 0.33.0, 430 questions, one request at a time, diagnostic readout on | 2026-10-25 |
+| Decisio-mini-4b-v1: text, pictures, memory and start times | Decisio-mini-4b-v1, bf16 | one RTX PRO 6000 Blackwell at 600 W | vLLM 0.31.0, decisio 0.59.0, 500 texts of mixed length and generated 512 by 512 pictures, one request at a time | 2026-12-01 |
+| Decisio-mini-4b-v1 on a Mac and on Ollama | Decisio-mini-4b-v1, MLX 8-bit and the `q8_0` listing | one Apple M5 Pro, 64 GB, other jobs running | decisio 0.59.0, MLX, Ollama 0.40.19, 100 texts and generated pictures | 2026-12-01 |
 | The previous tuned 12B on a Mac | the tuned 12B, MLX 8-bit and 6-bit | one Apple M5 Pro, 64 GB | decisio's MLX engine, 1,894 held-out questions against the bf16 tuned model with the same settings | not dated |
 :::
 

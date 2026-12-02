@@ -63,7 +63,7 @@ For exactly the versions decisio was measured with, install from a clone of the 
 
 Name the model repository at a revision, so a later change to it cannot change your answers:
 
-::upstream{file="docs/running.md" section="Model repositories" block="1"}
+::upstream{file="docs/running.md" section="Model repositories" block="1" images="on"}
 
 - The server checks the repository's settings against its own and refuses to start on a difference, naming what differs.
 - Pin `--max-model-len 32768` unless you need longer texts: `--max-model-len 32768` serves only what was measured, and the same value on every card keeps one certificate valid on all of them, since the length served is part of what it covers.
@@ -88,7 +88,7 @@ Put a reverse proxy that authenticates the caller in front of it.
 When its engine dies, the server answers 503 and exits with code 70, so a supervisor can start a new one.
 With systemd, for a clone in `/opt/decisio` and a user `decisio`:
 
-::upstream{file="docs/operating.md" section="systemd" block="1"}
+::upstream{file="docs/operating.md" section="systemd" block="1" images="on"}
 
 On Kubernetes, one GPU, the weights on a volume, and `/health` as the startup and liveness probe:
 

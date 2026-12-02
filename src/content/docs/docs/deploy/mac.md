@@ -29,7 +29,8 @@ On a 64 GB Mac, install it and start the default model, Gemma 4 31B:
 | 64 GB | Gemma 4 31B, 6-bit | 24.9 GB; 29.6, 31.1 and 33.7 GB at about 8k, 16k and 32k tokens | 16,383 tokens | not measured |
 | 48 GB | Gemma 4 31B, 4-bit | 19.2 GB; 23.9, 25.3 and 28.0 GB, read on a 64 GB Mac | 16,383 tokens | 9.4 s at 3,000 tokens, on a busy Mac |
 | 32 GB | Gemma 4 12B, 6-bit | 9.7 GB; 15.1 GB at 32,687 tokens | 32,768 tokens | 1,312 ms at 1,000 tokens |
-| Any Mac with Apple silicon | Decisio-mini-4b-v1, 8-bit | 4.5 GB; 6.4, 7.3 and 9.5 GB at about 8k, 16k and 32k tokens | not measured | 297 ms median, 883 ms at the 95th percentile |
+| Any Mac with Apple silicon | Decisio-mini-4b-v1, 8-bit | 4.5 GB; 6.4, 7.3 and 9.5 GB at about 8k, 16k and 32k tokens | 32,767 tokens | 297 ms median, 883 ms at the 95th percentile |
+| Any machine with Ollama 0.40.4 or later | Decisio-mini-4b-v1 on Ollama, `q8_0` | 7.6 GB in Ollama, read on a 64 GB Mac; a 16 GB machine was not tried | 16,384 tokens | not recorded |
 | Any machine with Ollama 0.40.4 or later | Gemma 4 12B on Ollama, `q4_k_m` | 11.1 GB in Ollama, read on a 64 GB Mac; a 16 GB machine was not tried | 8,192 tokens | not recorded |
 
 Measured on one Apple M5 Pro with 64 GB; no smaller Mac was measured, and GB are 10⁹ bytes.
@@ -69,13 +70,14 @@ Add the `mlx-images` extra and start with `--images on`:
 - A request without pictures is answered as before.
 - Box questions are not served on a Mac: the server answers 400, and `/health` reports `images.box` as false.
 
-Measured through the Mac server on one Apple silicon Mac with 64 GB, at an image budget of 560, as the median of 10 requests with one picture and a short state; no other Mac has been tried:
+Measured through the Mac server on one Apple silicon Mac with 64 GB, as the median of 10 requests with one picture and a short state, at an image budget of 560 for the Gemma builds; Decisio-mini-4b-v1 has no budget, and its picture is 256 tokens; no other Mac has been tried:
 
 | Build | One picture | Process memory (MLX's peak) |
 | --- | --- | --- |
 | 12B, Google's bf16 checkpoint | 1.0 s | 24.2 GB (23.0 GB) |
 | the previous tuned 12B, 6-bit MLX conversion with the add-on | 1.1 s | 11.1 GB (9.9 GB) |
 | 31B, 4-bit MLX build with the add-on | 3.4 s | 20.7 GB (20.3 GB) |
+| Decisio-mini-4b-v1, 8-bit MLX build with its vision tower, a 512 by 512 picture of 256 tokens | 0.39 s | 8.6 GB (7.2 GB) |
 
 All three placed a square right in 8 of 8 questions, at budgets 280 and 560.
 Against decisio on vLLM, on 60 held-out items, neither MLX build changed an answer, though their probabilities differ from vLLM's because they are quantized builds.

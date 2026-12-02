@@ -126,7 +126,7 @@ export const plan = [
 	},
 		// The three machines' start commands and the Ollama request: Decisio v3, the recommended model (src/lib/site-blocks.mjs).
 	{ page: '/docs/', n: 2, mode: 'same-as', expect: 'python3.12 -m venv .venv', of: ['/docs/deploy/tuned-12b/', 1] },
-	{ page: '/docs/', n: 3, mode: 'same-as', expect: 'pip install "decisio[mlx]', of: ['/docs/deploy/tuned-12b/', 3] },
+	{ page: '/docs/', n: 3, mode: 'same-as', expect: 'pip install "decisio[mlx-images]', of: ['/docs/deploy/decisio-mini/', 2] },
 	{ page: '/docs/', n: 4, mode: 'ollama', expect: 'ollama pull aminroudaki/decisio-v3', models: ['aminroudaki/decisio-v3'], needs: '0.40.4', assert: pulledOne },
 	{ page: '/docs/', n: 7, mode: 'ollama', expect: 'curl http://localhost:11434/v1/systemone', models: ['aminroudaki/decisio-v3'], needs: '0.40.4', assert: ticketAnswers },
 	{ page: '/docs/', n: 8, mode: 'example', expect: '{\n  "type": "choice",' },
@@ -284,14 +284,12 @@ export const plan = [
 	// Serve Decisio v3: decisio's README commands on a card or a Mac, which this check does not have.
 	{ page: '/docs/deploy/tuned-12b/', n: 1, mode: 'shown', expect: 'python3.12 -m venv .venv', why: 'it needs Linux with one NVIDIA card and room for 22 GB of bf16 weights, which this check does not have' },
 	{ page: '/docs/deploy/tuned-12b/', n: 2, mode: 'shown', expect: 'pip install "decisio[serve]', why: 'it needs Linux with an NVIDIA card that supports FP8, which this check does not have' },
-	{ page: '/docs/deploy/tuned-12b/', n: 3, mode: 'shown', expect: 'pip install "decisio[mlx]', why: 'it needs a Mac with Apple silicon, which this check does not have' },
+	{ page: '/docs/deploy/tuned-12b/', n: 3, mode: 'shown', expect: 'pip install "decisio[mlx-images]', why: 'it needs a Mac with Apple silicon, which this check does not have' },
 	// Serve Decisio-mini-4b-v1: the cards' commands on a card or a Mac, which this check does not have; the Ollama pull and request are run against the listing by scripts/verify-ollama.mjs (site-written: src/lib/site-blocks.mjs).
 	{ page: '/docs/deploy/decisio-mini/', n: 1, mode: 'shown', expect: 'python3.12 -m venv .venv', why: 'it needs Linux with one NVIDIA card and room for 9.3 GB of bf16 weights, which this check does not have' },
-	{ page: '/docs/deploy/decisio-mini/', n: 2, mode: 'shown', expect: 'python -m decisio.serve.vllm_engine', why: 'it needs Linux with one NVIDIA card, which this check does not have' },
-	{ page: '/docs/deploy/decisio-mini/', n: 3, mode: 'shown', expect: 'pip install "decisio[mlx]', why: 'it needs a Mac with Apple silicon, which this check does not have' },
-	{ page: '/docs/deploy/decisio-mini/', n: 4, mode: 'shown', expect: 'pip install "decisio[mlx-images]', why: 'it needs a Mac with Apple silicon, which this check does not have' },
-	{ page: '/docs/deploy/decisio-mini/', n: 5, mode: 'ollama', expect: 'ollama pull aminroudaki/decisio-mini-4b-v1', models: ['aminroudaki/decisio-mini-4b-v1'], needs: '0.40.4', assert: pulledOne },
-	{ page: '/docs/deploy/decisio-mini/', n: 6, mode: 'ollama', expect: 'curl http://localhost:11434/v1/systemone', models: ['aminroudaki/decisio-mini-4b-v1'], needs: '0.40.4', assert: ticketAnswers },
+	{ page: '/docs/deploy/decisio-mini/', n: 2, mode: 'shown', expect: 'pip install "decisio[mlx-images]', why: 'it needs a Mac with Apple silicon, which this check does not have' },
+	{ page: '/docs/deploy/decisio-mini/', n: 3, mode: 'ollama', expect: 'ollama pull aminroudaki/decisio-mini-4b-v1', models: ['aminroudaki/decisio-mini-4b-v1'], needs: '0.40.4', assert: pulledOne },
+	{ page: '/docs/deploy/decisio-mini/', n: 4, mode: 'ollama', expect: 'curl http://localhost:11434/v1/systemone', models: ['aminroudaki/decisio-mini-4b-v1'], needs: '0.40.4', assert: ticketAnswers },
 	// Teach a task whose options change: the registration as decisio's docs give it.
 	{ page: '/docs/tasks/dynamic/', n: 1, mode: 'shown', expect: 'import json\nimport os', why: 'it needs the reader’s own complete dynamic-task.json with labelled requests; transport tests check the registration' },
 	// Answer short tasks faster: the registration as decisio's docs give it.
@@ -447,7 +445,7 @@ export const plan = [
 	{ page: '/docs/deploy/cloud-gpu/', n: 1, mode: 'shown', expect: 'python3.12 -m venv .venv', why: "it needs Linux with one NVIDIA card, which this check does not have; decisio's README timed the same install, of decisio 0.11.0, on 2026-10-09" },
 	{ page: '/docs/deploy/cloud-gpu/', n: 2, mode: 'output', expect: '{\n "ok": true,\n "base": "gemma-4-31b"' },
 	{ page: '/docs/deploy/cloud-gpu/', n: 3, mode: 'shown', expect: `git clone --branch ${pin.tag}`, why: 'it needs Linux with one NVIDIA card, which this check does not have' },
-	{ page: '/docs/deploy/cloud-gpu/', n: 4, mode: 'verbatim', expect: 'uv run python -m decisio.serve.vllm_engine --base tachara-ai/decisio-gemma-4-31b', needs: 'Linux with one NVIDIA card' },
+	{ page: '/docs/deploy/cloud-gpu/', n: 4, mode: 'shown', expect: 'uv run python -m decisio.serve.vllm_engine --base tachara-ai/decisio-gemma-4-31b', why: "it needs Linux with one NVIDIA card, which this check does not have; decisio's commands, with --images on" },
 	{ page: '/docs/deploy/cloud-gpu/', n: 5, mode: 'shown', expect: '# /etc/systemd/system/decisio.service', why: "decisio wrote it for its docs and has not run it; the options are systemd's documented ones" },
 	{ page: '/docs/deploy/cloud-gpu/', n: 6, mode: 'shown', expect: 'apiVersion: apps/v1', why: "decisio wrote it for its docs, with the release image in place of its placeholder, and has not run it; the probes read /health as measured" },
 	{ page: '/docs/deploy/docker/', n: 1, mode: 'shown', expect: 'docker run -d --gpus all', why: 'it needs a GPU host with the NVIDIA Container Toolkit, which this check does not have' },
@@ -459,16 +457,16 @@ export const plan = [
 	{ page: '/docs/deploy/docker/', n: 4, mode: 'shown', expect: `git clone --branch ${pin.tag}`, why: 'it builds a 10 GB image on the release image, which this check does not pull; decisio builds the variant in CI on every pull request' },
 	{ page: '/docs/deploy/docker/', n: 5, mode: 'shown', expect: `git clone --branch ${pin.tag}`, why: 'it needs a GPU host with the NVIDIA Container Toolkit, which this check does not have' },
 	{ page: '/docs/deploy/mac/', n: 1, mode: 'shown', expect: `git clone --branch ${pin.tag}`, why: 'it needs a Mac with Apple silicon, which this check does not have' },
-	{ page: '/docs/deploy/mac/', n: 2, mode: 'verbatim', expect: 'uv run python -m decisio.serve.vllm_engine --backend mlx --base gemma-4-31b --model mlx-community/gemma-4-31b-it-6bit', needs: 'a Mac with Apple silicon', record: 'runs/2026-10-07_mlx-gemma-31b/' },
-	{ page: '/docs/deploy/mac/', n: 3, mode: 'verbatim', expect: 'uv run python -m decisio.serve.vllm_engine --backend mlx --base gemma-4-31b --model tachara-ai/decisio-gemma-4-31b-mlx-4bit', needs: 'a Mac with Apple silicon', record: 'runs/2026-10-16_mlx-gemma-31b-4bit/' },
-	{ page: '/docs/deploy/mac/', n: 4, mode: 'verbatim', expect: 'uv run python -m decisio.serve.vllm_engine --backend mlx --base gemma-4-12b', needs: 'a Mac with Apple silicon', record: 'runs/2026-10-05_mlx-gemma/' },
+	{ page: '/docs/deploy/mac/', n: 2, mode: 'shown', expect: 'uv run python -m decisio.serve.vllm_engine --backend mlx --base gemma-4-31b --model mlx-community/gemma-4-31b-it-6bit', why: "it needs a Mac with Apple silicon, which this check does not have; decisio's command, with --images on", record: 'runs/2026-10-07_mlx-gemma-31b/' },
+	{ page: '/docs/deploy/mac/', n: 3, mode: 'shown', expect: 'uv run python -m decisio.serve.vllm_engine --backend mlx --base gemma-4-31b --model tachara-ai/decisio-gemma-4-31b-mlx-4bit', why: "it needs a Mac with Apple silicon, which this check does not have; decisio's command, with --images on", record: 'runs/2026-10-16_mlx-gemma-31b-4bit/' },
+	{ page: '/docs/deploy/mac/', n: 4, mode: 'shown', expect: 'uv run python -m decisio.serve.vllm_engine --backend mlx --base gemma-4-12b', why: "it needs a Mac with Apple silicon, which this check does not have; decisio's command, with --images on", record: 'runs/2026-10-05_mlx-gemma/' },
 	{ page: '/docs/deploy/mac/', n: 5, mode: 'shown', expect: 'uv sync --extra mlx-images', why: 'it needs a Mac with Apple silicon, which this check does not have' },
 	{ page: '/docs/deploy/mac/', n: 6, mode: 'output', expect: 'decisio: the gemma-4-12b base needs about 16.6 GiB under MLX' },
 	// The pulls are Decisio v3's card's and decisio's; both Ollama blocks are run against Ollama by scripts/verify-ollama.mjs
 	// (both are site-written: src/lib/site-blocks.mjs).
 	{ page: '/docs/deploy/mac/', n: 7, mode: 'ollama', expect: 'ollama pull aminroudaki/decisio-v3', models: ['aminroudaki/decisio-v3', 'aminroudaki/decisio-v3:q4_k_m', 'aminroudaki/decisio-mini-4b-v1', 'aminroudaki/decisio-gemma'], needs: '0.40.4', assert: pulledFour },
 	{ page: '/docs/deploy/mac/', n: 8, mode: 'ollama', expect: 'curl http://localhost:11434/v1/systemone', models: ['aminroudaki/decisio-gemma'], needs: '0.40.4', assert: ticketAnswers },
-	{ page: '/docs/bases/', n: 1, mode: 'verbatim', expect: 'uv run python -m decisio.serve.vllm_engine                          # gemma-4-31b, the default', needs: 'an NVIDIA card', record: 'runs/2026-10-04_gemma-base/' },
+	{ page: '/docs/bases/', n: 1, mode: 'shown', expect: 'uv run python -m decisio.serve.vllm_engine --images on', why: "it needs an NVIDIA card, which this check does not have; decisio's commands, with --images on except the Qwen3.6 base's", record: 'runs/2026-10-04_gemma-base/' },
 	{ page: '/docs/bases/', n: 2, mode: 'shown', expect: 'uv run python -m decisio.serve.vllm_engine --base qwen3.5-4b', why: 'it needs Linux with one NVIDIA card, which this check does not have' },
 
 	{ page: '/docs/releases/', n: 2, mode: 'verbatim', expect: 'uv run python -m decisio.serve.vllm_engine --base qwen3.6-35b-a3b', needs: 'an NVIDIA card, and for the container the NVIDIA Container Toolkit' },
@@ -494,7 +492,7 @@ export const plan = [
 
 	// The home page's Get started: each tab's block is the Quickstart's own, and the request and its answer are Get started's.
 	{ page: '/', n: 1, mode: 'same-as', expect: 'python3.12 -m venv .venv', of: ['/docs/', 2] },
-	{ page: '/', n: 2, mode: 'same-as', expect: 'pip install "decisio[mlx]', of: ['/docs/', 3] },
+	{ page: '/', n: 2, mode: 'same-as', expect: 'pip install "decisio[mlx-images]', of: ['/docs/', 3] },
 	{ page: '/', n: 3, mode: 'same-as', expect: 'ollama pull aminroudaki/decisio-v3', of: ['/docs/', 4] },
 	{ page: '/', n: 4, mode: 'same-as', expect: 'curl http://localhost:11434/v1/systemone', of: ['/docs/', 7] },
 	{ page: '/', n: 5, mode: 'same-as', expect: 'curl --fail-with-body', of: ['/docs/', 1] },

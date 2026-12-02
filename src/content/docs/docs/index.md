@@ -1,6 +1,6 @@
 ---
 title: Quickstart
-description: Start Decisio v3 on a GPU, a Mac or Ollama, send text and questions, then read a typed answer from your backend. Other models are one flag away.
+description: Start a Decisio model on a GPU, a Mac or Ollama, send text and questions, then read a typed answer from your backend. Other models are one flag away.
 ---
 
 <!-- The machine paths follow the pinned release. The first request shares the downloadable choice example; the optional recorded result retains its original source label. -->
@@ -8,7 +8,8 @@ description: Start Decisio v3 on a GPU, a Mac or Ollama, send text and questions
 ::covers{links="README.md#quick-start=1-pick-your-machine docs/overview.md#install-and-run=1-pick-your-machine docs/overview.md#quickstart=1-pick-your-machine docs/running.md=1-pick-your-machine"}
 
 Five steps: pick your machine, check the server, ask a question, read the answer and, if you want, choose another model.
-Every command here starts Decisio v3, a Gemma 4 12B tuned for decisions, with calibrated probabilities.
+The GPU and Ollama commands here start Decisio v3, a Gemma 4 12B tuned for decisions, and the Mac command starts the small Decisio-mini-4b-v1, both with calibrated probabilities.
+Every server command turns pictures on with `--images on`, so a request can carry a picture.
 
 ::figure{name="first-question"}
 
@@ -35,11 +36,11 @@ On a smaller card in FP8, or with Docker, see [Serve Decisio v3](/docs/deploy/tu
 
 ::tab{label="Mac"}
 
-A Mac with Apple silicon and 32 GB or more; this 8-bit build is 12 GB.
+A Mac with Apple silicon; this 8-bit build of Decisio-mini-4b-v1 is 4.5 GB.
 
-::site-block{name="tuned-mlx-start"}
+::site-block{name="mini-mlx-start"}
 
-A 6-bit build is in [Serve Decisio v3](/docs/deploy/tuned-12b/#serve-it-on-a-mac), and the untrained models in [On a Mac](/docs/deploy/mac/).
+Decisio v3 on a Mac, from 32 GB, is in [Serve Decisio v3](/docs/deploy/tuned-12b/#serve-it-on-a-mac), and the untrained models in [On a Mac](/docs/deploy/mac/).
 
 ::tab{label="Ollama"}
 
@@ -122,7 +123,7 @@ It is a recorded Gemma 4 31B result, labelled with its release, hardware and dat
 
 A server serves one model, the one it was started with.
 To switch, stop it and start it again with another `--base`.
-With no flag a decisio server serves Gemma 4 31B; the commands above name Decisio v3 so you start with it.
+With no flag a decisio server serves Gemma 4 31B; the commands above name Decisio v3 and Decisio-mini-4b-v1, and turn pictures on, so you start with them.
 
 | Model | What it is | Choose it when | GPU | Mac | Ollama |
 | --- | --- | --- | --- | --- | --- |
@@ -144,7 +145,7 @@ With no flag a decisio server serves Gemma 4 31B; the commands above name Decisi
 | Gemma 4 12B | `gemma-4-12b` |
 | Gemma 4 31B | `gemma-4-31b` |
 
-On a Mac, add `--backend mlx` and name an MLX build: `tachara-ai/Decisio-12b-tuned-v3-mlx8-calibrated` or `-mlx8-commit` for Decisio v3, `tachara-ai/Decisio-mini-4b-v1-mlx8` for Decisio-mini-4b-v1, and the untrained models as in [On a Mac](/docs/deploy/mac/).
+On a Mac, add `--backend mlx` and name an MLX build: `tachara-ai/Decisio-12b-tuned-v3-mlx8-calibrated` or `-mlx8-commit` for Decisio v3, `tachara-ai/Decisio-mini-4b-v1-mlx8-calibrated` for Decisio-mini-4b-v1, and the untrained models as in [On a Mac](/docs/deploy/mac/).
 On Ollama, `aminroudaki/decisio-v3` is Decisio v3, `aminroudaki/decisio-mini-4b-v1` is Decisio-mini-4b-v1 and `aminroudaki/decisio-gemma` the untrained 12B.
 [Choosing a model](/docs/bases/) has every setting.
 
@@ -158,7 +159,7 @@ Choose the workflow for your task and include your hardware or endpoint in the p
 - A request the server cannot read gets status 422, with a `detail` that names what is wrong.
 - The `model` field does not choose a model: a server serves the one model it was started with.
 - Tasks and certificates belong to one model and setting: teach and certify again after you switch.
-- `--images on` is the picture switch for the Gemma models and Qwen3.5-4B; [Ask about images](/docs/images/) shows a request. Decisio v3 and Decisio-mini-4b-v1 were trained on text; how well Decisio v3 reads pictures is not measured.
+- `--images on` is the picture switch for the Gemma models and Qwen3.5-4B, on a GPU and on a Mac, and every command here sets it; [Ask about images](/docs/images/) shows a request. Ollama reads pictures through the listing's own projector, with no flag, and the Qwen3.6 base reads them through `--image-model`. Decisio v3 and Decisio-mini-4b-v1 were trained on text; how well Decisio v3 reads pictures is not measured.
 - The words used here are defined in the [glossary](/docs/glossary/).
 
 ## What next

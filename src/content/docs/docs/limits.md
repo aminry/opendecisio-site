@@ -34,7 +34,7 @@ curl -s http://127.0.0.1:8000/health
 | NVIDIA, larger than 96 GB | Gemma 4 31B, bf16 | 57.91 GiB of weights | up to 65,536 tokens, chosen at start | no; on a 96 GB card it does not start at the default share |
 | NVIDIA, 96 GB | Decisio v3, bf16 | 22 GB of weights | chosen at start | yes, an RTX PRO 6000 |
 | NVIDIA with FP8 support | Decisio v3, FP8 | 12 GB of weights | chosen at start | yes, an RTX PRO 6000 |
-| NVIDIA, 96 GB | Decisio-mini-4b-v1, bf16 | 9.3 GB of weights | not measured | its pictures, on an RTX PRO 6000 |
+| NVIDIA, 96 GB | Decisio-mini-4b-v1, bf16 | 9.3 GB of weights, 7.94 GiB in memory; 73.78 GiB of cache at the default share | 32,768 tokens | yes, an RTX PRO 6000 |
 | NVIDIA, 32 GB | Gemma 4 12B, bf16 | does not start on vLLM's defaults | 4,096 tokens, at 0.95 of the card | yes, an RTX 5090 |
 | NVIDIA, 32 GB | Gemma 4 12B, FP8 | 12.74 GiB of weights | 65,536 tokens at the default share | yes, an RTX 5090 |
 | NVIDIA, 96 GB | Qwen3.6-35B-A3B, FP8 | 33.3 GiB of weights | 32,768 tokens | yes |
@@ -42,11 +42,11 @@ curl -s http://127.0.0.1:8000/health
 | Mac, 48 GB | Gemma 4 31B, 4-bit MLX | 19.2 GB of weights; 28.0 GB at its peak | 16,383 tokens | read on the 64 GB Mac |
 | Mac, 32 GB | Decisio v3, 8-bit MLX | 12 GB of weights | not measured | its speed, on a 64 GB Apple M5 Pro |
 | Mac, 32 GB | Decisio v3, 6-bit MLX | 9 GB of weights | not measured | no |
-| Mac with Apple silicon | Decisio-mini-4b-v1, 8-bit MLX | 4.5 GB of weights; 9.5 GB at its peak with about 32k tokens | not measured | yes, an Apple M5 Pro with 64 GB |
+| Mac with Apple silicon | Decisio-mini-4b-v1, 8-bit MLX | 4.5 GB of weights; 9.5 GB at its peak with about 32k tokens | 32,767 tokens | yes, an Apple M5 Pro with 64 GB |
 | Mac, 32 GB | Gemma 4 12B, 6-bit MLX | 9.7 GB of weights; 15.1 GB at its peak | 32,768 tokens | read on the 64 GB Mac |
 | Any machine with Ollama | Gemma 4 12B on Ollama, `q4_k_m` | 11.1 GB in Ollama | 8,192 tokens | read on the 64 GB Mac; a 16 GB machine was not tried |
 | Any machine with Ollama | Decisio v3 on Ollama, `q8_0` or `q4_k_m` | a 12.7 GB or 7.4 GB file | 8,192 tokens | no |
-| Any machine with Ollama | Decisio-mini-4b-v1 on Ollama, `q8_0` | a 5.3 GB file | not measured | its pictures, on a Mac |
+| Any machine with Ollama | Decisio-mini-4b-v1 on Ollama, `q8_0` | a 5.3 GB file; 7.6 GB in Ollama | 16,384 tokens | its answers and memory, on a 64 GB Mac |
 | Any machine | the CPU stand-in | a small model | 32,768 tokens | for development only |
 
 | To run | You need |
@@ -69,6 +69,7 @@ The guides have the commands: [on a cloud GPU](/docs/deploy/cloud-gpu/), [with D
 | Gemma 4 12B | the largest that fits the card, 32,768 to 65,536 tokens | 65,536 |
 | Gemma 4 12B in FP8 | the largest that fits the card, 32,768 to 65,536 tokens | 65,536 |
 | Qwen3.6-35B-A3B | 32,768 tokens | 32,768 |
+| Qwen3.5-4B and Decisio-mini-4b-v1 | 32,768 tokens | 32,768 |
 
 - At start, the server asks the engine for the longest request that fits the card, and serves the largest multiple of 8,192 under it and under the ceiling.
 - If not even 32,768 fits, the server does not start, and says what length would fit.
