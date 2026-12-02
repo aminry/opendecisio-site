@@ -68,9 +68,9 @@ Add the `mlx-images` extra and start with `--images on`:
 
 - A conversion made for text has no vision weights, so the server takes them from the base's vision add-on: 100 MB for the 12B and 1.15 GB for the 31B, downloaded once and checked before every start.
 - A request without pictures is answered as before.
-- Box questions are not served on a Mac: the server answers 400, and `/health` reports `images.box` as false.
+- Box questions are not served on a Mac with a Gemma base: the server answers 400, and `/health` reports `images.box` as false; Decisio-mini-4b-v1 answers them.
 
-Measured through the Mac server on one Apple silicon Mac with 64 GB, as the median of 10 requests with one picture and a short state, at an image budget of 560 for the Gemma builds; Decisio-mini-4b-v1 has no budget, and its picture is 256 tokens; no other Mac has been tried:
+Measured through the Mac server on one Apple silicon Mac with 64 GB, as the median of 10 requests with one picture and a short state, at an image budget of 560 for the Gemma builds; Decisio-mini-4b-v1 reads a picture of 256 tokens at its default budget, 1120; no other Mac has been tried:
 
 | Build | One picture | Process memory (MLX's peak) |
 | --- | --- | --- |
@@ -130,7 +130,7 @@ The Qwen listing, `aminroudaki/decisio`, needs Ollama 0.35.1 through 0.40.3; on 
 
 ## What does a Mac not serve?
 
-- Box questions, the Qwen base's second image engine (`--image-model`), adapters (`--adapter`), packed mode.
+- Box questions on a Gemma base, the Qwen base's second image engine (`--image-model`), adapters (`--adapter`), packed mode.
 - FP8 checkpoints: a Mac always names an MLX build with `--model`.
 - Teaching a task works, slowly: on the 31B 4-bit, about an hour for 770 labelled examples (77 options) and about 2.6 hours for 1,500 (150 options).
 

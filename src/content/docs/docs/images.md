@@ -5,7 +5,7 @@ description: Ask yes/no, choice and score questions about pictures, and find an 
 
 <!-- Site-written: the Ask about images guide. Its facts are decisio's docs/api.md, docs/box.md, docs/running.md, docs/upgrading.md, docs/reference/flags.md and EVAL_CARD.md at the pinned release (src/config/sourced.mjs checks them). -->
 
-::covers{links="docs/api.md#images=2-send-the-images docs/api.md#images-on-gemma-4---images-on=start-a-server-for-images"}
+::covers{links="docs/api.md#images=2-send-the-images docs/api.md#images-on-gemma-4---images-on=start-a-server-for-images docs/box.md=ask-where-something-is"}
 
 A picture goes in the request, and the answer is the one you already read for text.
 This script sends one photo as a data URL and asks whether the parcel in it is damaged:
@@ -43,7 +43,7 @@ There is no second engine and no second copy of the weights:
 ::site-block{name="images-start"}
 
 - Gemma 4 12B, including Decisio v3 and the FP8 repositories, and Gemma 4 31B take `--images on`, on the vLLM server or on a Mac.
-- So do Qwen3.5-4B and [Decisio-mini-4b-v1](/docs/deploy/decisio-mini/#read-pictures), which has no image budget: a picture costs one token per 32 by 32 pixels.
+- So do Qwen3.5-4B and [Decisio-mini-4b-v1](/docs/deploy/decisio-mini/#read-pictures), which take `--image-budget` too, at 1120 unless set: a picture costs one token per 32 by 32 pixels, up to the budget.
 - `--images on` does not combine with `--image-model`, `--one-engine` or `--mode packed`.
 - `--max-images` is the most images one request may carry, 16 unless set.
 
@@ -53,7 +53,7 @@ On a Mac, the same flag works with the MLX backend and the extra `mlx-images`:
 
 - Google's bf16 checkpoint has the vision weights.
   An MLX conversion made for text drops them and takes the base's vision add-on, which `--vision-weights` names.
-- Box questions are not served on a Mac.
+- Box questions are not served on a Mac with a Gemma base; Decisio-mini-4b-v1 answers them there.
 
 On Ollama, the untrained Gemma listing `aminroudaki/decisio-gemma` reads images through Ollama's own `images` field, on Ollama 0.40.4 or later.
 Ollama puts the images before the state and has no Box question.
@@ -112,8 +112,8 @@ The answer:
 - To decide in code whether something is there, ask a yes/no question beside the Box and use the Box only where it says yes.
 - Ask one thing per question: to find three mugs, ask for the left, the middle and the right one.
 
-A Box question needs a Gemma server started with `--images on` on vLLM.
-It is not served on a Mac or by the Ollama listings.
+A Box question needs a Gemma server or a Decisio-mini-4b-v1 server started with `--images on`, on vLLM; Decisio-mini-4b-v1 answers it on a Mac too.
+It is not served on a Mac with a Gemma base or by the Ollama listings.
 
 ## Choose the image budget
 
@@ -160,8 +160,8 @@ An adapter keeps its own temperatures, and how well a tuned model reads pictures
   A deployment that serves mostly text on the 31B can keep images off, or serve images from a separate server.
 - **The 12B refuses budget 1120.**
 - **No registered task applies to a request with images:** no certificate, no intent head, no fast table and no thinking when unsure.
-- **Box needs a vLLM server.**
-  It is not answered on a Mac, by the Ollama listings or on the `--image-model` route.
+- **Box needs a vLLM server, or Decisio-mini-4b-v1 on a Mac.**
+  It is not answered on a Mac with a Gemma base, by the Ollama listings or on the `--image-model` route.
 - **The Qwen route's figures were measured on its earlier layout.**
   `--image-prompt legacy` keeps that layout, is deprecated, and a later release removes it.
 - **Generated scenes are easier than photographs.**
