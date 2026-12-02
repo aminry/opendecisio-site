@@ -100,16 +100,20 @@ function movedScore() {
 	let area = 0;
 	let distance = 0;
 	const moved = [];
+	const reflowed = [];
 	for (const a of first) {
 		const b = now.get(a.i);
 		if (!b) continue;
+		// A block that changed height reflowed its text (a web font arriving after the first frame is the usual cause):
+		// it moved nothing itself, but everything under it did, so a failure names it.
+		if (Math.abs(a.h - b.h) >= 1) reflowed.push(`${a.tag} ${Math.round(a.h)} to ${Math.round(b.h)} px high`);
 		const d = Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
 		if (d < 1) continue;
 		area += Math.min(a.w, vw) * Math.min(a.h, vh);
 		distance = Math.max(distance, d);
 		moved.push(`${a.tag} by ${Math.round(d)} px`);
 	}
-	return { score: Math.min(1, area / (vw * vh)) * (distance / Math.max(vw, vh)), moved: moved.slice(0, 5) };
+	return { score: Math.min(1, area / (vw * vh)) * (distance / Math.max(vw, vh)), moved: moved.slice(0, 5), reflowed: reflowed.slice(0, 3) };
 }
 
 
@@ -374,7 +378,7 @@ try {
 				}
 				const shifted = [];
 				if (state.cls !== null && state.cls > SHIFT_LIMIT) shifted.push(`layout shift ${state.cls.toFixed(4)} (limit ${SHIFT_LIMIT}): ${state.shifts.join('; ')}`);
-				if (stable.score > SHIFT_LIMIT) shifted.push(`what was on screen at first paint moved after load: ${stable.score.toFixed(4)} (limit ${SHIFT_LIMIT}): ${stable.moved.join(', ')}`);
+				if (stable.score > SHIFT_LIMIT) shifted.push(`what was on screen at first paint moved after load: ${stable.score.toFixed(4)} (limit ${SHIFT_LIMIT}): ${stable.moved.join(', ')}${stable.reflowed.length ? `; text reflowed after load: ${stable.reflowed.join(', ')}` : ''}`);
 				if (shifted.length) {
 					const detail = `${shifted.join('; ')}; window ${state.firstWidth}px wide at the first frame, ${v.viewport.width}px set`;
 					if (await shiftAgain(browser, route, v)) console.warn(`\nbrowser: warning: ${engineName} ${route} (${v.name}) shifted once and not again: ${detail}`);
