@@ -160,6 +160,8 @@ const concurrencyStart = () => `pip install "decisio[serve]==${version()}"\npyth
 // Decisio v3's start commands, as decisio's README gives them, with the install pinned to the documented release.
 const tunedStart = () => `python3.12 -m venv .venv && . .venv/bin/activate\npip install "decisio[serve]==${version()}"\npython -m decisio.serve.vllm_engine \\\n  --base tachara-ai/Decisio-12b-tuned-v3-calibrated --images on`;
 const tunedFp8Start = () => `pip install "decisio[serve]==${version()}"\npython -m decisio.serve.vllm_engine \\\n  --base tachara-ai/Decisio-12b-tuned-v3-fp8-calibrated --images on`;
+const tuned31bStart = () => `python3.12 -m venv .venv && . .venv/bin/activate\npip install "decisio[serve]==${version()}"\npython -m decisio.serve.vllm_engine \\\n  --base tachara-ai/Decisio-31b-tuned-v1-fp8-calibrated --images on`;
+const tuned31bMlxStart = () => `pip install "decisio[mlx-images]==${version()}"\npython -m decisio.serve.vllm_engine --backend mlx \\\n  --base tachara-ai/Decisio-31b-tuned-v1-mlx-calibrated --images on`;
 const tunedMlxStart = () => `pip install "decisio[mlx-images]==${version()}"\npython -m decisio.serve.vllm_engine --backend mlx \\\n  --base tachara-ai/Decisio-12b-tuned-v3-mlx8-calibrated --images on`;
 const miniStart = () => `python3.12 -m venv .venv && . .venv/bin/activate\npip install "decisio[serve]==${version()}"\npython -m decisio.serve.vllm_engine \\\n  --base tachara-ai/Decisio-mini-4b-v1 --images on`;
 const MINI_MLX = 'tachara-ai/Decisio-mini-4b-v1-mlx8-calibrated';
@@ -302,6 +304,8 @@ export const siteBlocks = {
 	get 'tuned-start'() { return { lang: 'bash', text: tunedStart() }; },
 	get 'tuned-fp8-start'() { return { lang: 'bash', text: tunedFp8Start() }; },
 	get 'tuned-mlx-start'() { return { lang: 'bash', text: tunedMlxStart() }; },
+	get 'tuned-31b-start'() { return { lang: 'bash', text: tuned31bStart() }; },
+	get 'tuned-31b-mlx-start'() { return { lang: 'bash', text: tuned31bMlxStart() }; },
 	get 'mini-start'() { return { lang: 'bash', text: miniStart() }; },
 	get 'mini-mlx-start'() { return { lang: 'bash', text: miniMlxStart() }; },
 	get 'context-register'() { return { lang: 'python', text: taskRegistration('context') }; },

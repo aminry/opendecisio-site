@@ -2,1601 +2,1601 @@
  {
   "gold": "billing",
   "choice": "billing",
-  "top": 0.974688564138663,
+  "top": 0.9615438098839668,
   "certified": true,
   "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "shipping",
   "choice": "shipping",
-  "top": 0.9595793932702364,
+  "top": 0.9400553673108653,
   "certified": true,
   "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "billing",
-  "top": 0.799308968157579,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "access",
   "choice": "access",
-  "top": 0.9826540926145803,
+  "top": 0.6596448839232683,
   "certified": true,
   "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.9782717285924252,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "shipping",
   "choice": "shipping",
-  "top": 0.9915764019093074,
+  "top": 0.9869378781683914,
   "certified": true,
   "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "billing",
   "choice": "billing",
-  "top": 0.9717580100472221,
+  "top": 0.9639067151188281,
   "certified": true,
   "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "access",
   "choice": "access",
-  "top": 0.9836349310261,
+  "top": 0.975632726682979,
   "certified": true,
   "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "access",
   "choice": "billing",
-  "top": 0.7054089468889858,
+  "top": 0.6760438037835934,
   "certified": true,
   "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "billing",
   "choice": "shipping",
-  "top": 0.9008034389814832,
+  "top": 0.8864624963883608,
   "certified": true,
   "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "access",
   "choice": "access",
-  "top": 0.9852308733403079,
+  "top": 0.9767083403352742,
   "certified": true,
   "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "access",
   "choice": "access",
-  "top": 0.9846430913404787,
+  "top": 0.9761178469954576,
   "certified": true,
   "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "billing",
   "choice": "billing",
-  "top": 0.9758169798851603,
+  "top": 0.9619956413156492,
   "certified": true,
   "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "billing",
   "choice": "billing",
-  "top": 0.9756558435820172,
+  "top": 0.9678562719888837,
   "certified": true,
   "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "billing",
   "choice": "billing",
-  "top": 0.7639376303152527,
+  "top": 0.6767929032718883,
   "certified": true,
   "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "billing",
   "choice": "billing",
-  "top": 0.9730712377437669,
+  "top": 0.962921492489659,
   "certified": true,
   "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "billing",
   "choice": "billing",
-  "top": 0.6967875764048226,
+  "top": 0.8761888155698092,
   "certified": true,
   "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "billing",
   "choice": "billing",
-  "top": 0.9752644673642147,
+  "top": 0.9619891705963176,
   "certified": true,
   "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "billing",
   "choice": "billing",
-  "top": 0.5725073548768861,
+  "top": 0.637496824491739,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.8746949419325041,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.9763561450898186,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.9271183905402498,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "billing",
+  "top": 0.5345748703677377,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.9772816437116701,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.9647124282769588,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.9859648884684,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.9772816395663447,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.9876611575060397,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "shipping",
+  "top": 0.6556569663263534,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.9770543618837358,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.9256282663698766,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.750072853973242,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.9617872658167415,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "shipping",
+  "top": 0.5056586341922465,
   "certified": false,
   "reason": "below_threshold",
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "shipping",
   "choice": "shipping",
-  "top": 0.8095226205896674,
+  "top": 0.9868285194101901,
   "certified": true,
   "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.9822840112377357,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.9467772529543199,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "billing",
-  "top": 0.8208730049898396,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.9844153468935682,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "billing",
   "choice": "billing",
-  "top": 0.9766169766608437,
+  "top": 0.9621555733035594,
   "certified": true,
   "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "shipping",
   "choice": "shipping",
-  "top": 0.9909530657070431,
+  "top": 0.921512343035235,
   "certified": true,
   "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "access",
   "choice": "access",
-  "top": 0.9857534061970377,
+  "top": 0.976824370827024,
   "certified": true,
   "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "shipping",
   "choice": "shipping",
-  "top": 0.9924383481965742,
+  "top": 0.7910062273011298,
   "certified": true,
   "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "access",
   "choice": "access",
-  "top": 0.5838270483594297,
+  "top": 0.5779570256931424,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.977281640039491,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.9144066175363998,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.8948019065412177,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.9860099527825306,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.9089111666356071,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.9853120891684884,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.9767083500946132,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.9845824750276412,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "access",
+  "top": 0.5839622121332357,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.9467763959344941,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.8814231695167808,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.6273609606064146,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.9331596626762714,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "shipping",
+  "top": 0.6637053386175416,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.9750232025499792,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.940298072801733,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.8531997831609044,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.9617355618622065,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.5409374982584927,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.9865209278710358,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.9864208674579216,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "access",
+  "top": 0.7545953291226342,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.7430761603943091,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.9881283826283238,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.9353059063975244,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.9186713368904846,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.8049951101948764,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.7296987494723105,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.9629403348844077,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.8476930428767872,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "access",
+  "top": 0.5007753678514051,
   "certified": false,
   "reason": "below_threshold",
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "access",
   "choice": "access",
-  "top": 0.9848813543265621,
+  "top": 0.81463217155353,
   "certified": true,
   "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "billing",
   "choice": "billing",
-  "top": 0.9442710248804468,
+  "top": 0.7597709574373495,
   "certified": true,
   "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "billing",
+  "top": 0.7723610116454993,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.9864495530797424,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "shipping",
   "choice": "billing",
-  "top": 0.5959307438727903,
+  "top": 0.6442150824751691,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.673710059394639,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.9588747388098304,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.875365450070021,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.9630548860043486,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.9649001295532383,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.9562991866889966,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.8645145588402369,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.9859949622086253,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.9771683341144558,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.9854870794581317,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "billing",
+  "top": 0.8752926376037587,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "shipping",
+  "top": 0.9450898402605323,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.9731655521742032,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.7859406233535277,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.9748832271571778,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.987692254387313,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "access",
+  "top": 0.5431446862762702,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.9757550823904387,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.6609229909765278,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "shipping",
+  "top": 0.6791648614267418,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.9752854941026369,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.9413892537345808,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.9763561409316228,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.9769396945938981,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.9589623233913663,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.9630115769208358,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.9757550823700876,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.7262754195789229,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.7153981915661479,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.9575050917326834,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.9767083484450216,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.9884146077929775,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "billing",
+  "top": 0.7002907705226895,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.9011654445398872,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.9627792331070637,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.7487726965317556,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.9279644892384419,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.9502623150934485,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.711221525518358,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.9262571066908953,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.8168497809912192,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.5034330406722414,
   "certified": false,
   "reason": "below_threshold",
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.974131490125115,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "shipping",
-  "top": 0.739087529077591,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.9908265827838386,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.971999316740505,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.8958285491520666,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "access",
   "choice": "access",
-  "top": 0.986412050408413,
+  "top": 0.9772816403261771,
   "certified": true,
   "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.8345333244168973,
+  "choice": "billing",
+  "top": 0.7297101282934398,
   "certified": true,
   "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "access",
   "choice": "billing",
-  "top": 0.7725188813525009,
+  "top": 0.6880440490171349,
   "certified": true,
   "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "access",
   "choice": "access",
-  "top": 0.983784953928263,
+  "top": 0.9738417850493656,
   "certified": true,
   "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.945176330427676,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "billing",
   "choice": "billing",
-  "top": 0.7261779706143455,
+  "top": 0.9614178910262245,
   "certified": true,
   "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
-  "gold": "shipping",
+  "gold": "billing",
   "choice": "shipping",
-  "top": 0.9922780620908869,
+  "top": 0.9230804843405295,
   "certified": true,
   "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "billing",
   "choice": "billing",
-  "top": 0.9024945990070486,
+  "top": 0.9624062242399916,
   "certified": true,
   "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "shipping",
   "choice": "shipping",
-  "top": 0.9896897015919167,
+  "top": 0.9852154205530514,
   "certified": true,
   "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "access",
   "choice": "access",
-  "top": 0.9811896918755575,
+  "top": 0.5323581966475139,
   "certified": true,
   "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.9640980554001047,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.6319883219446726,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.9643085730160051,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "shipping",
   "choice": "shipping",
-  "top": 0.991701616040839,
+  "top": 0.8438758349919364,
   "certified": true,
   "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.9767083526515823,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.7804809911217641,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.9867317217029452,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.9405209906188468,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.9479734656162405,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "shipping",
+  "top": 0.6152309367514018,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.919421354459523,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.957664767909523,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
   "choice": "access",
-  "top": 0.627810103561366,
+  "top": 0.868035387229342,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.8300213058362306,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.9790060634296469,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.7039624031914347,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.9578374842447911,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.7672252057663779,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.9588278997103848,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.9734384328040948,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.780892398551477,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.9756036406184977,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.9872580959867169,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.9645352310923164,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.9615422241935088,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.7267321162166219,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "shipping",
+  "top": 0.7924353227851894,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.987112799103693,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.9606306052310192,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.9767083521965644,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.9756327251371825,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.9752612902658775,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.9383571939844513,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.9756423447985542,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.9767083463296273,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.9659131577434914,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.9871791453343153,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.8976863840612679,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.9134716646376634,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.987310322714177,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.9230886300352196,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.9343445693160468,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "billing",
+  "top": 0.5551689576442368,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.6428260500436164,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.9879314620486362,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.9864781100655868,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.7010179658415326,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.9075227621014026,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.9858437135464663,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.9783785125842078,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.9656333344712226,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.6419669462722916,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.9419100586563347,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.9742380845838964,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.9598232819851475,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.9638038735139539,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.9786950774766473,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.6817326899408407,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.9551754676696257,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "billing",
+  "top": 0.9221671146072195,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.9364214347208288,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.8729689212841168,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.4972997880840527,
   "certified": false,
   "reason": "below_threshold",
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "shipping",
   "choice": "shipping",
-  "top": 0.9643190183585321,
+  "top": 0.9304662546271292,
   "certified": true,
   "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "shipping",
   "choice": "shipping",
-  "top": 0.9039449108265601,
+  "top": 0.9865916844977138,
   "certified": true,
   "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.9859799347266136,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "access",
+  "top": 0.6786641787562513,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "shipping",
+  "top": 0.9864064797767366,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "access",
+  "choice": "billing",
+  "top": 0.6954634570587799,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "billing",
   "choice": "billing",
-  "top": 0.6427448728370875,
+  "top": 0.9646352290666554,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "shipping",
+  "choice": "billing",
+  "top": 0.5476728254622769,
+  "certified": true,
+  "reason": null,
+  "certificate": "ticket-queue#da125ad3ef9b"
+ },
+ {
+  "gold": "billing",
+  "choice": "shipping",
+  "top": 0.4825435599819328,
   "certified": false,
   "reason": "below_threshold",
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.9140142247920662,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "shipping",
-  "top": 0.8273479054579718,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "access",
   "choice": "access",
-  "top": 0.9846031112427193,
+  "top": 0.8947467603297471,
   "certified": true,
   "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.9208578480991012,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
  },
  {
   "gold": "billing",
   "choice": "billing",
-  "top": 0.7714112380330019,
+  "top": 0.9361741328844428,
   "certified": true,
   "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.9727070083447876,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "shipping",
-  "top": 0.5362702795346204,
-  "certified": false,
-  "reason": "below_threshold",
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.9919213142591615,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.9901730520503333,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "access",
-  "top": 0.8108901331948007,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.5330491822157749,
-  "certified": false,
-  "reason": "below_threshold",
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.9927759961730697,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.9629592788053525,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.9492819530917997,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.8665303217694357,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.7905140407518467,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.9721212252846678,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.8148826505114816,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.675157133887809,
-  "certified": false,
-  "reason": "below_threshold",
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.8931726653363768,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.8676680771530404,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "billing",
-  "top": 0.8315762205673849,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.9918280245172791,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "billing",
-  "top": 0.7581129704529371,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.5843844843680119,
-  "certified": false,
-  "reason": "below_threshold",
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.9728954715592282,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.9103731502925552,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.9716708236475274,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.9735863923516942,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.9704688150216287,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.7416860599964794,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.9926167549186403,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.9835084707043341,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.9917242697444952,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "billing",
-  "top": 0.843164799217077,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "shipping",
-  "top": 0.9419807877863192,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.9827097953023934,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.9017068626806117,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.984516700275808,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.9909629698470601,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.5641006929856053,
-  "certified": false,
-  "reason": "below_threshold",
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.984625862120298,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.7938175718945192,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "shipping",
-  "top": 0.493427415337916,
-  "certified": false,
-  "reason": "below_threshold",
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.9834546475605502,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.9481037231841719,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.9840236055297151,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.9810630601375023,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.971238245082107,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.9732384357368704,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.9836693120358455,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "shipping",
-  "top": 0.4822148533582957,
-  "certified": false,
-  "reason": "below_threshold",
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.7065491482033871,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.9703316582148069,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.9831606013023216,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.9899616377821613,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "billing",
-  "top": 0.7193034674582257,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.906378722015224,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.9751432177416922,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.8130795491771404,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.9180685247660917,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.9641071040669955,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.7324502383828317,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.9624892734016695,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.7443870030182248,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "access",
-  "top": 0.5340173814968123,
-  "certified": false,
-  "reason": "below_threshold",
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.9814926177235278,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "billing",
-  "top": 0.7138699529513426,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "billing",
-  "top": 0.7142761406673136,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.9831983272962084,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.9752848037938269,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "shipping",
-  "top": 0.9609212181765561,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.9776418025980855,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.9919129595235242,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "billing",
-  "top": 0.6270016513744903,
-  "certified": false,
-  "reason": "below_threshold",
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.9754717243883103,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.679460164749308,
-  "certified": false,
-  "reason": "below_threshold",
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.9767842972479318,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.667101695096897,
-  "certified": false,
-  "reason": "below_threshold",
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.9843037080689845,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.902706714803874,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.9922945567241985,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.955806741061669,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.9541224537950995,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "shipping",
-  "top": 0.5966174438320451,
-  "certified": false,
-  "reason": "below_threshold",
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.9378177289301564,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.92137827527899,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "access",
-  "top": 0.8397788284191571,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.8213499794408546,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.9852873902465045,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.7427813628555247,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.972383359865748,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.8205723075409301,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.9734985055752512,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.9846571865117074,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.9251643574201127,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.9844480534601322,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.9910664259281657,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.9735522697235387,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.9699426312387872,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "billing",
-  "top": 0.6671637917490251,
-  "certified": false,
-  "reason": "below_threshold",
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "shipping",
-  "top": 0.754823820163015,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.9912145783133859,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.9717580411988367,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.9828253460294659,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.9842394195569327,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.982815901293414,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.9438583115260539,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.9836354488610191,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.983015913908954,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.9734247578699775,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.9919941511087788,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.9279914000473284,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.9413656709965726,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.9912553310966833,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.8921068373300326,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.9290150456562998,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "billing",
-  "top": 0.5615108952475436,
-  "certified": false,
-  "reason": "below_threshold",
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.7382549468097321,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.9920867286909376,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.9915970662704943,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.5183036041348874,
-  "certified": false,
-  "reason": "below_threshold",
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.9410187762079655,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.9923666929855582,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.9807053418679385,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.9746280630008192,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "billing",
-  "top": 0.6906440576697304,
-  "certified": false,
-  "reason": "below_threshold",
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.9589735278315726,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.9799955602092533,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.9748620990032704,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.9726771826435633,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.9855824684864811,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.6919577204806209,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.9728043404441518,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.9255663137355232,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.9321270372355894,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.8984397559959425,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "billing",
-  "top": 0.5796074748739594,
-  "certified": false,
-  "reason": "below_threshold",
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.8612747249122065,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.9913732450934619,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.9911806319293873,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.6694965296248336,
-  "certified": false,
-  "reason": "below_threshold",
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "shipping",
-  "top": 0.9898254708588693,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "billing",
-  "top": 0.8387398998925663,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.9740213275487495,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "shipping",
-  "choice": "billing",
-  "top": 0.6749781600560956,
-  "certified": false,
-  "reason": "below_threshold",
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.5330492605866813,
-  "certified": false,
-  "reason": "below_threshold",
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "access",
-  "choice": "access",
-  "top": 0.8934453590643541,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
- },
- {
-  "gold": "billing",
-  "choice": "billing",
-  "top": 0.9589543018658677,
-  "certified": true,
-  "reason": null,
-  "certificate": "ticket-queue#7151e6bd7fd1"
+  "certificate": "ticket-queue#da125ad3ef9b"
  }
 ]

@@ -28,6 +28,7 @@ The current release is read from `upstream.json`.
 | `/docs/deploy/docker/` | With Docker |
 | `/docs/deploy/mac/` | On a Mac or a laptop |
 | `/docs/deploy/tuned-12b/` | Serve Decisio v3 |
+| `/docs/deploy/tuned-31b/` | Serve Decisio 31B |
 | `/docs/evaluation-card/` | Evaluate your task |
 | `/docs/flags/` | Server flags |
 | `/docs/glossary/` | Glossary |

@@ -3,9 +3,9 @@
 // shows one (by its marker text) and applies scripts/checks/recorded-rule.mjs: an output older than the pinned minor
 // stays if each page labels it with its release, card and date, and if every release since was read for a change to what
 // it shows (`reviews`, from the release notes). A recording is made again alongside new measurements on a GPU, not only to verify the site.
-// All three were recorded again on decisio 0.17.0 (src/lib/recorded.mjs), so the earlier recordings are retired: their
-// marks must appear on no page.
-import { certificate, session } from '../lib/recorded.mjs';
+// The decisions and the routing example were recorded again on decisio 0.17.0, and the worked certificate on decisio 0.61.0
+// (src/lib/recorded.mjs), so the earlier recordings are retired: their marks must appear on no page.
+import { certificate, certSession, session } from '../lib/recorded.mjs';
 import { recordedResponse } from '../lib/figures/core.mjs';
 import { oosReplay } from '../lib/teach-certify.mjs';
 
@@ -70,12 +70,14 @@ const r0580 = "0.58.0 serves the tuned Qwen3.5-4B from an MLX conversion on a Ma
 const r0581 = "0.58.1 renames the tuned 4B's repositories to Decisio-mini-4b-v1 and keeps the first names as aliases; the recordings here ran on other models, so none changes."
 const r0590 = "0.59.0 lets Qwen3.5-4B and the models tuned from it read pictures with --images on; these recordings used no such model and no images, so none changes."
 const r0600 = "0.60.0 serves the tuned 4B on a Mac in the calibrated flavor, adds --image-budget and Box questions for Qwen3.5-4B and the models tuned from it; the recordings here ran on other models and used no images, so none changes.";
-const since0280 = { 'v0.28.0': { changed: false, why: r0280 }, 'v0.28.1': { changed: false, why: r0281 }, 'v0.29.0': { changed: false, why: r0290 }, 'v0.30.0': { changed: false, why: r0300 }, 'v0.31.0': { changed: false, why: r0310 }, 'v0.32.0': { changed: false, why: r0320 }, 'v0.33.0': { changed: false, why: r0330 }, 'v0.34.0': { changed: false, why: r0340 }, 'v0.35.0': { changed: false, why: r0350 }, 'v0.36.0': { changed: false, why: r0360 }, 'v0.37.0': { changed: false, why: r0370 }, 'v0.38.0': { changed: false, why: r0380 }, 'v0.39.0': { changed: false, why: r0390 }, 'v0.39.1': { changed: false, why: r0391 }, 'v0.39.2': { changed: false, why: r0392 }, 'v0.40.0': { changed: false, why: r0400 }, 'v0.40.1': { changed: false, why: r0401 }, 'v0.41.0': { changed: false, why: r0410 }, 'v0.42.0': { changed: false, why: r0420 }, 'v0.43.0': { changed: false, why: r0430 }, 'v0.44.0': { changed: false, why: r0440 }, 'v0.45.0': { changed: false, why: r0450 }, 'v0.46.0': { changed: false, why: r0460 }, 'v0.47.0': { changed: false, why: r0470 }, 'v0.48.0': { changed: false, why: r0480 }, 'v0.49.0': { changed: false, why: r0490 }, 'v0.50.0': { changed: false, why: r0500 }, 'v0.50.1': { changed: false, why: r0501 }, 'v0.50.2': { changed: false, why: r0502 }, 'v0.51.0': { changed: false, why: r0510 }, 'v0.51.1': { changed: false, why: r0511 }, 'v0.52.0': { changed: false, why: r0520 }, 'v0.53.0': { changed: false, why: r0530 }, 'v0.54.0': { changed: false, why: r0540 }, 'v0.55.0': { changed: false, why: r0550 }, 'v0.56.0': { changed: false, why: r0560 }, 'v0.57.0': { changed: false, why: r0570 }, 'v0.58.0': { changed: false, why: r0580 }, 'v0.58.1': { changed: false, why: r0581 }, 'v0.59.0': { changed: false, why: r0590 }, 'v0.60.0': { changed: false, why: r0600 } };
+const r0610 = "0.61.0 adds the tuned 31B repositories to the registry and fits a task's calibration on the stock Gemma 4 31B for choice and yes/no tasks with at least 50 labelled examples; the recordings here that register no task on the 31B, or ran on other models, are not changed by it.";
+const since0280 = { 'v0.28.0': { changed: false, why: r0280 }, 'v0.28.1': { changed: false, why: r0281 }, 'v0.29.0': { changed: false, why: r0290 }, 'v0.30.0': { changed: false, why: r0300 }, 'v0.31.0': { changed: false, why: r0310 }, 'v0.32.0': { changed: false, why: r0320 }, 'v0.33.0': { changed: false, why: r0330 }, 'v0.34.0': { changed: false, why: r0340 }, 'v0.35.0': { changed: false, why: r0350 }, 'v0.36.0': { changed: false, why: r0360 }, 'v0.37.0': { changed: false, why: r0370 }, 'v0.38.0': { changed: false, why: r0380 }, 'v0.39.0': { changed: false, why: r0390 }, 'v0.39.1': { changed: false, why: r0391 }, 'v0.39.2': { changed: false, why: r0392 }, 'v0.40.0': { changed: false, why: r0400 }, 'v0.40.1': { changed: false, why: r0401 }, 'v0.41.0': { changed: false, why: r0410 }, 'v0.42.0': { changed: false, why: r0420 }, 'v0.43.0': { changed: false, why: r0430 }, 'v0.44.0': { changed: false, why: r0440 }, 'v0.45.0': { changed: false, why: r0450 }, 'v0.46.0': { changed: false, why: r0460 }, 'v0.47.0': { changed: false, why: r0470 }, 'v0.48.0': { changed: false, why: r0480 }, 'v0.49.0': { changed: false, why: r0490 }, 'v0.50.0': { changed: false, why: r0500 }, 'v0.50.1': { changed: false, why: r0501 }, 'v0.50.2': { changed: false, why: r0502 }, 'v0.51.0': { changed: false, why: r0510 }, 'v0.51.1': { changed: false, why: r0511 }, 'v0.52.0': { changed: false, why: r0520 }, 'v0.53.0': { changed: false, why: r0530 }, 'v0.54.0': { changed: false, why: r0540 }, 'v0.55.0': { changed: false, why: r0550 }, 'v0.56.0': { changed: false, why: r0560 }, 'v0.57.0': { changed: false, why: r0570 }, 'v0.58.0': { changed: false, why: r0580 }, 'v0.58.1': { changed: false, why: r0581 }, 'v0.59.0': { changed: false, why: r0590 }, 'v0.60.0': { changed: false, why: r0600 }, 'v0.61.0': { changed: false, why: r0610 } };
 const reviews = {
 	decisions: { 'v0.18.0': { changed: false, why: textRoute018 }, 'v0.18.1': { changed: false, why: recertify0181 }, 'v0.19.0': { changed: false, why: headers0190 }, 'v0.20.0': { changed: false, why: tuned0200 }, 'v0.21.0': { changed: false, why: think0210 }, 'v0.21.1': { changed: false, why: ci0212 }, 'v0.21.2': { changed: false, why: ci0212 }, 'v0.22.0': { changed: false, why: hub0220 }, 'v0.23.0': { changed: false, why: batch0230 }, 'v0.24.0': { changed: false, why: fp8_0240 }, 'v0.25.0': { changed: false, why: store0250 }, 'v0.26.0': plain0260, 'v0.27.0': { changed: false, why: opt0270 }, 'v0.27.1': { changed: false, why: text0271 }, ...since0280 },
 	example5: { 'v0.18.0': { changed: false, why: textRoute018 }, 'v0.18.1': { changed: false, why: recertify0181 }, 'v0.19.0': { changed: false, why: headers0190 }, 'v0.20.0': { changed: false, why: tuned0200 }, 'v0.21.0': { changed: false, why: think0210 }, 'v0.21.1': { changed: false, why: ci0212 }, 'v0.21.2': { changed: false, why: ci0212 }, 'v0.22.0': { changed: false, why: hub0220 }, 'v0.23.0': { changed: false, why: batch0230 }, 'v0.24.0': { changed: false, why: fp8_0240 }, 'v0.25.0': { changed: false, why: store0250 }, 'v0.26.0': plain0260, 'v0.27.0': { changed: false, why: opt0270 }, 'v0.27.1': { changed: false, why: text0271 }, ...since0280 },
 	certificate: { 'v0.18.0': { changed: false, why: `${textRoute018}; a server with no adapter keeps its certificates as before (docs/running.md), though any release change suspends a certificate until it is made again` }, 'v0.18.1': { changed: false, why: `${recertify0181}; the worked certificate is a first certification, not a re-certification` }, 'v0.19.0': { changed: false, why: headers0190 }, 'v0.20.0': { changed: false, why: tuned0200 }, 'v0.21.0': { changed: false, why: think0210 }, 'v0.21.1': { changed: false, why: ci0212 }, 'v0.21.2': { changed: false, why: ci0212 }, 'v0.22.0': { changed: false, why: hub0220 }, 'v0.23.0': { changed: false, why: batch0230 }, 'v0.24.0': { changed: false, why: fp8_0240 }, 'v0.25.0': { changed: false, why: store0250 }, 'v0.26.0': { ...plain0260, why: `${layout0260}; a task and its certificate are kept under the layout they were made on, and a server that loads a task fitted under plain holds plain` }, 'v0.27.0': { changed: false, why: opt0270 }, 'v0.27.1': { changed: false, why: text0271 }, ...since0280 },
 };
+
 
 export const recordedOutputs = [
 	{
@@ -97,11 +99,11 @@ export const recordedOutputs = [
 	},
 	{
 		name: "docs/tasks.md's worked certificate, on the 31B",
-		version: () => session().decisio,
+		version: () => certSession().decisio,
 		marker: certificate().certificate.id,
-		card,
-		date: () => session().date,
-		reviews: reviews.certificate,
+		card: () => certSession().card.replace(/^NVIDIA /, '').replace(/ Blackwell.*$/, ''),
+		date: () => certSession().date,
+		reviews: {},
 	},
 	{
 		name: 'the out-of-scope fix, replayed through the monitor (Teach and certify, Demos)',

@@ -285,6 +285,8 @@ export const plan = [
 	{ page: '/docs/deploy/tuned-12b/', n: 1, mode: 'shown', expect: 'python3.12 -m venv .venv', why: 'it needs Linux with one NVIDIA card and room for 22 GB of bf16 weights, which this check does not have' },
 	{ page: '/docs/deploy/tuned-12b/', n: 2, mode: 'shown', expect: 'pip install "decisio[serve]', why: 'it needs Linux with an NVIDIA card that supports FP8, which this check does not have' },
 	{ page: '/docs/deploy/tuned-12b/', n: 3, mode: 'shown', expect: 'pip install "decisio[mlx-images]', why: 'it needs a Mac with Apple silicon, which this check does not have' },
+	{ page: '/docs/deploy/tuned-31b/', n: 1, mode: 'shown', expect: 'python3.12 -m venv .venv', why: 'it needs Linux with an NVIDIA card that supports FP8 and room for 33 GB of weights, which this check does not have' },
+	{ page: '/docs/deploy/tuned-31b/', n: 2, mode: 'shown', expect: 'pip install "decisio[mlx-images]', why: 'it needs a Mac with Apple silicon and 64 GB, which this check does not have' },
 	// Serve Decisio-mini-4b-v1: the cards' commands on a card or a Mac, which this check does not have; the Ollama pull and request are run against the listing by scripts/verify-ollama.mjs (site-written: src/lib/site-blocks.mjs).
 	{ page: '/docs/deploy/decisio-mini/', n: 1, mode: 'shown', expect: 'python3.12 -m venv .venv', why: 'it needs Linux with one NVIDIA card and room for 9.3 GB of bf16 weights, which this check does not have' },
 	{ page: '/docs/deploy/decisio-mini/', n: 2, mode: 'shown', expect: 'pip install "decisio[mlx-images]', why: 'it needs a Mac with Apple silicon, which this check does not have' },
@@ -396,7 +398,7 @@ export const plan = [
 			if (c.alpha !== 0.05 || typeof c.n !== 'number' || !('threshold' in c)) throw new Error('the registration did not answer with a certificate at 0.05');
 		},
 	},
-	{ page: '/docs/tasks/certify/', n: 2, mode: 'output', expect: '{\n "certificate": {\n  "id": "ticket-queue#7151e6bd7fd1"' },
+	{ page: '/docs/tasks/certify/', n: 2, mode: 'output', expect: '{\n "certificate": {\n  "id": "ticket-queue#da125ad3ef9b"' },
 	{ page: '/docs/tasks/certify/', n: 3, mode: 'output', expect: '[\n {\n  "ticket":' },
 	{
 		page: '/docs/tasks/certify/', n: 4, mode: 'python', expect: 'import json\nimport urllib.request', show: asPrinted,

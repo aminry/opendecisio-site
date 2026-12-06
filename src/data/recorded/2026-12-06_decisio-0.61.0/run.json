@@ -1,0 +1,6 @@
+{
+ "what": "docs/tasks.md's worked certificate on the Gemma 4 31B, recorded again on decisio 0.61.0 in one session on one card (certify/). Every file but this one and files.json is copied unchanged from the session's records; files.json holds their sha256.",
+ "date": "2026-12-06",
+ "power_limit_w": 600,
+ "certify": {"of": "docs/tasks.md's worked example (a three-queue ticket question, 400 labelled tickets, alpha 0.15, delta 0.1, half the tickets mixed), on the stock FP8 Gemma 4 31B, decisio's runs/2026-10-14_certified-answers/restart_check.py at v0.61.0 (commit a09ed42), one start and one restart of each kind"}
+}
