@@ -562,6 +562,19 @@ export const sourced = [
 		['watch physical_footprint_bytes', running, '`physical_footprint_bytes`'],
 		['--revision v0.15.0 serves the build that was measured', running, "`--revision v0.15.0` names the repository's tag of the build that was measured"],
 	]),
+	// Decisio 31B: decisio's README ("The 31B") and docs/running.md ("The tuned 31B") at the pinned release
+	...fromPage('/docs/deploy/tuned-31b/', [
+		["On held-out questions it answers 84.8% right on a mixed set of 800 against 81.5% for Decisio v3, both as served with the calculator on, and 71.3% against 66.4% on 4,848 questions in other languages", 'README.md', "On held-out questions it answers 84.8% right on a mixed set of 800 against 81.5% for Decisio v3, both as served with the calculator on, and 71.3% against 66.4% on 4,848 questions in other languages"],
+		["The training data is not disclosed.", 'README.md', "The training data is not disclosed."],
+		["about 1.3 times the latency and 8 GiB more memory", 'README.md', "at about 1.3 times the latency of the 12B and 8 GiB more memory on a GPU"],
+		["tachara-ai/Decisio-31b-tuned-v1-fp8-calibrated 33 GB", 'README.md', "| FP8 | `tachara-ai/Decisio-31b-tuned-v1-fp8-calibrated` (or `-commit`) | 33 GB | NVIDIA GPU, measured on 96 GB; decisio 0.60.0 or later |"],
+		["tachara-ai/Decisio-31b-tuned-v1-mlx-calibrated 25 GB", 'README.md', "| MLX 6-bit | `tachara-ai/Decisio-31b-tuned-v1-mlx-calibrated` (or `-commit`) | 25 GB | Mac with Apple silicon and 64 GB; 26.8 to 38.7 GB in use, by text length |"],
+		["aminroudaki/decisio-31b-tuned-v1 (q4_k_m, q8_0) 19.9 / 33.8 GB", 'README.md', "| Ollama | `aminroudaki/decisio-31b-tuned-v1` (`q4_k_m`, `q8_0`) | 19.9 / 33.8 GB |"],
+		["q8_0 needs more than 64 GB, so on a 64 GB Mac use q4_k_m or MLX 6-bit", 'README.md', "`q8_0` needs more than 64 GB, so on a 64 GB Mac use `q4_k_m` or MLX 6-bit"],
+		["The model takes 26.8 GB after loading and up to 38.7 GB with a 32,000-token text.", 'docs/running.md', "the model takes 26.8 GB after loading and up to 38.7 GB with a 32,000-token text"],
+		["The residual head and label review are for the 12B only", 'docs/running.md', "except the residual head and label review, which are for the 12B only"],
+		["The Modelfile sets num_ctx 16384", 'docs/running.md', "The Modelfile sets `num_ctx 16384`"],
+	]),
 	// Decisio v3: decisio's README at the pinned release
 	...fromPage('/docs/deploy/tuned-12b/', [
 		["when it says 80%, it is right about 80% of the time", 'README.md', "calibrated so that 80% means right about 80% of the time"],

@@ -1,0 +1,35 @@
+[
+ {
+  "ticket": "Urgent: the refund has not reached my bank account. Can you check today? (ref 70816)",
+  "answer": {
+   "type": "choice",
+   "choice": "billing",
+   "confidence": 0.9423157148259502,
+   "probabilities": {
+    "billing": 0.9615438098839668,
+    "shipping": 0.014651486781852071,
+    "access": 0.023804703334181245
+   },
+   "certified": true,
+   "certificate": "ticket-queue#da125ad3ef9b",
+   "certificate_kind": "gold"
+  }
+ },
+ {
+  "ticket": "Hey, I need a copy of the invoice for my subscription. Also: my order is late and I need it this week. It is for my company account. (ref 93661)",
+  "answer": {
+   "type": "choice",
+   "choice": "shipping",
+   "confidence": 0.2584879512883698,
+   "probabilities": {
+    "billing": 0.4516323445408171,
+    "shipping": 0.5056586341922465,
+    "access": 0.042709021266936445
+   },
+   "certified": false,
+   "certificate": "ticket-queue#da125ad3ef9b",
+   "certificate_kind": "gold",
+   "certified_reason": "below_threshold"
+  }
+ }
+]
