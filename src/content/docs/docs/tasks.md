@@ -69,6 +69,7 @@ When the server declines a correction, the question is answered exactly as befor
 
 As you label live traffic, decisio can improve the probabilities your task serves by updating its temperature and per-option biases.
 Register the task with `"labels": true` or full traffic label settings, then [label the answers the server draws](/docs/tasks/certify/#certify-from-traffic-labels).
+
 The server tries a fit at 50 eligible traffic labels and each time that count doubles.
 It combines the original fitting examples with sampled traffic labels and keeps the current calibration unless the new fit passes a paired test on separate audit labels.
 

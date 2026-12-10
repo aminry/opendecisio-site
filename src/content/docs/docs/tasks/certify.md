@@ -97,6 +97,7 @@ The estimate was within about 1.5 times either way in most cases tested.
 
 The count is unavailable on unsupported models or certificate settings, while certification is suspended or showing an alert, or while the samples are too small.
 The estimate from examples is also unavailable with a fast table, the residual head, or the yes/no commit rule.
+
 If the estimate falls outside the evaluated label range, the count is unavailable.
 When unavailable, `status.labels_needed` gives a reason and omits the count.
 
