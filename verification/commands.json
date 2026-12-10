@@ -70,14 +70,14 @@
 			"status": "cpu",
 			"tag": "v0.63.0",
 			"date": "2026-12-10",
-			"runtime": "node v25.9.0",
+			"runtime": "node v22.23.5",
 			"note": "the answers are the stand-in's, not the default model's"
 		},
 		"f5693561afedf502": {
 			"status": "cpu",
 			"tag": "v0.63.0",
 			"date": "2026-12-10",
-			"runtime": "node v25.9.0",
+			"runtime": "node v22.23.5",
 			"note": "the answers are the stand-in's, not the default model's"
 		},
 		"4a4acf27add92e82": {
