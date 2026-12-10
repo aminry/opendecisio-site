@@ -15,7 +15,12 @@ uv run python -c "from importlib.metadata import version; print(version('decisio
 
 ::figure{name="release-timeline"}
 
-## The latest release: 0.59.0
+## The latest release: 0.62.0
+
+Released on 2026-12-10.
+See [how many labels you may need for a certificate](/docs/tasks/certify/#estimate-how-many-labels-you-need) and [update task calibration as you label traffic](/docs/tasks/#update-calibration-from-traffic).
+
+## 0.59.0
 
 Released on 2026-11-30.
 Decisio-mini-4b-v1, a small Qwen3.5-4B tuned for decisions, serves on a GPU and on a Mac, and reads pictures.
