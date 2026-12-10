@@ -45,6 +45,8 @@ Here, :value{name="certify-result"}.
 
 ::source{value="certify-recorded"}
 
+<p class="src-note">Recorded with decisio 0.61.0. The certificate ID includes the installed version, so your ID will differ.</p>
+
 If no threshold can keep the promise, `threshold` is `null` and the task works as before, with every answer marked not certified.
 Give a choice task an "other" option: a message that fits none of the options gets a wrong answer, and that answer can be certified.
 The server warns when a choice task has no such option.
