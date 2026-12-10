@@ -95,7 +95,9 @@ The estimate was within about 1.5 times either way in most cases tested.
   The estimate uses separate samples for request scores and labels in the certification region.
   It needs at least 50 labelled answers in that region and counts only labels in that region.
 
-Unsupported models or settings, too little data, a certification alert or suspension, and targets outside the range the estimator evaluated can leave the count unavailable.
+The count is unavailable on unsupported models or certificate settings, while certification is suspended or showing an alert, or while the samples are too small.
+The estimate from examples is also unavailable with a fast table, the residual head, or the yes/no commit rule.
+If the estimate falls outside the evaluated label range, the count is unavailable.
 When unavailable, `status.labels_needed` gives a reason and omits the count.
 
 ## Keep it valid
