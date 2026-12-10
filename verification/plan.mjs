@@ -205,6 +205,10 @@ export const plan = [
 	{ page: '/docs/images/', n: 4, mode: 'shown', expect: 'python -m decisio.serve.vllm_engine --base qwen3.6-35b-a3b', why: 'it needs Linux with one NVIDIA card, which this check does not have' },
 	{ page: '/docs/images/', n: 5, mode: 'shown', expect: '{"state": "The photo: PHOTO"', why: 'it needs a Gemma server started with --images on, on one NVIDIA card, and a photo of your own' },
 	{ page: '/docs/images/', n: 6, mode: 'shown', expect: '{"mug": {"type": "box"', why: 'it is the shape of an answer from a Gemma server started with --images on, on one NVIDIA card' },
+	// The original release announcement keeps its historical install command.
+	{ page: '/news/images-gpu-mac-ollama/', n: 1, mode: 'shown', expect: 'pip install "decisio[serve]==0.61.0"', why: 'it needs Linux with one NVIDIA card, which this check does not have' },
+	{ page: '/news/images-gpu-mac-ollama/', n: 2, mode: 'same-as', expect: '{"state": "The photo: PHOTO"', of: ['/docs/images/', 5] },
+	{ page: '/news/images-gpu-mac-ollama/', n: 3, mode: 'same-as', expect: 'uv sync --extra mlx-images', of: ['/docs/images/', 3] },
 	// The use-case recipes, on the stand-in: each asks its question and routes on the certificate (src/lib/use-cases.mjs);
 	// the stand-in certifies nothing, so every answer takes the person's branch, which the assertion accepts like the other.
 	{
