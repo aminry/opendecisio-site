@@ -15,7 +15,12 @@ uv run python -c "from importlib.metadata import version; print(version('decisio
 
 ::figure{name="release-timeline"}
 
-## The latest release: 0.62.0
+## The latest release: 0.63.0
+
+Released on 2026-12-10.
+Use the [task error report](/docs/tasks/#find-common-errors) to see which labels your task confuses and which examples to review first.
+
+## 0.62.0
 
 Released on 2026-12-10.
 See [how many labels you may need for a certificate](/docs/tasks/certify/#estimate-how-many-labels-you-need) and [update task calibration as you label traffic](/docs/tasks/#update-calibration-from-traffic).

@@ -5,7 +5,7 @@ description: Teach decisio a question you ask again and again, from your own lab
 
 <!-- Site-written: the first of the three Teach and trust guides, rewritten from decisio's docs/tasks.md at the pinned release, whose commands it shows (::upstream); what teaching did is EVAL_CARD.md section 7.2's, through src/lib/teach.mjs; the other facts are docs/tasks.md's (src/config/sourced.mjs checks them). -->
 
-::covers{links="docs/tasks.md README.md#teach-it-your-question docs/tasks.md#what-a-task-is=1-check-that-it-is-a-task docs/tasks.md#why-register-one=what-it-does docs/tasks.md#what-you-need=2-gather-your-examples docs/tasks.md#walk-through=3-register docs/tasks.md#3-read-the-response=4-read-what-it-kept docs/tasks.md#5-list-export-reload-delete=6-keep-it-across-restarts docs/tasks.md#saved-to-disk---tasks-dir=6-keep-it-across-restarts docs/tasks.md#what-you-get=what-it-does docs/tasks.md#when-it-helps-and-when-it-does-not=what-it-does docs/tasks.md#what-it-costs=what-it-costs docs/tasks.md#label-review=check-the-flagged-labels"}
+::covers{links="docs/tasks.md README.md#teach-it-your-question docs/tasks.md#what-a-task-is=1-check-that-it-is-a-task docs/tasks.md#why-register-one=what-it-does docs/tasks.md#what-you-need=2-gather-your-examples docs/tasks.md#walk-through=3-register docs/tasks.md#3-read-the-response=4-read-what-it-kept docs/tasks.md#5-list-export-reload-delete=6-keep-it-across-restarts docs/tasks.md#saved-to-disk---tasks-dir=6-keep-it-across-restarts docs/tasks.md#what-you-get=what-it-does docs/tasks.md#when-it-helps-and-when-it-does-not=what-it-does docs/tasks.md#what-it-costs=what-it-costs docs/tasks.md#label-review=check-the-flagged-labels docs/tasks.md#find-common-errors"}
 
 Register the question once, with labelled examples, and every later request that asks it is answered with what the server learned.
 Run this from the root of a release checkout, with your server running.
@@ -78,7 +78,7 @@ If a new fit takes effect, the status also records when and how many traffic lab
 A task store keeps the fit across restarts.
 
 Automatic refits apply only to tasks that serve this calibration directly, without a head or a table that learns from traffic.
-Register tasks from before 0.62.0 again to save the fitting examples' readouts.
+If the status says automatic refits need re-registration, register the task again to save the fitting examples' readouts.
 Traffic certificates continue to use label-free scores.
 
 ### Check the flagged labels
@@ -89,6 +89,21 @@ A flag means the model, fitted on your other examples, is at least 90% sure of a
 decisio never drops or changes a label, so check each flagged example, correct it if it is wrong, and register again.
 A flag is a reason to look, not proof, and no flag does not mean every label is right.
 Label review covers choice tasks of 3 or more options and yes/no tasks with at least 20 labelled examples on Gemma 4 12B and Decisio v3; elsewhere the field says why there is no review.
+
+### Find common errors
+
+See which labels your task confuses most often and which examples to check first.
+Call `GET /v1/tasks/{id}/report` with your task ID to get the report.
+It shows confusion counts, precision and recall for each label, references for the most common errors, and the label review result when a review ran.
+
+Use the request ID and question name to look up a traffic example in your own system, or use the position in your original list to find a registration example.
+Each precision and recall measure includes its sample size (`n`).
+A sample size under 20 is marked `too_few`.
+
+The report stores and returns no example text.
+Register older tasks again to get the registration part of the report.
+
+See the [HTTP API report fields](/docs/api/#task-error-report) for details.
 
 ## 5. Ask, and check that it applied
 
