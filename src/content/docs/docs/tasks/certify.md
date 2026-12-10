@@ -5,7 +5,7 @@ description: Get answers the server stands behind. You choose the error rate; th
 
 <!-- Site-written: the second Teach and trust guide, rewritten from decisio's docs/tasks.md ("Certified answers") at the pinned release; its worked example's request is decisio's (::upstream) and the certificate and answers are that example recorded on the pinned release on the 31B, as is example 5's line by hand (src/lib/recorded.mjs), with the manual threshold and abstention from the former Use the probability guide and docs/api.md. The slider is the teach-and-certify runs' support inbox (src/lib/figures/tasks.mjs); the facts are docs/tasks.md's (src/config/sourced.mjs checks them). -->
 
-::covers{links="docs/tasks.md#certified-answers docs/tasks.md#what-certified-means=1-know-the-promise docs/tasks.md#a-worked-example=2-teach-the-task-with-a-certificate docs/tasks.md#how-many-examples-it-takes=4-have-enough-examples docs/tasks.md#where-it-stops=limits docs/api.md#abstention=let-the-server-abstain docs/tasks.md#labels-from-traffic-opt-in=certify-from-traffic-labels"}
+::covers{links="docs/tasks.md#certified-answers docs/tasks.md#what-certified-means=1-know-the-promise docs/tasks.md#a-worked-example=2-teach-the-task-with-a-certificate docs/tasks.md#how-many-examples-it-takes=4-have-enough-examples docs/tasks.md#where-it-stops=limits docs/api.md#abstention=let-the-server-abstain docs/tasks.md#labels-from-traffic-opt-in=certify-from-traffic-labels docs/tasks.md#estimated-labels-needed=estimate-how-many-labels-you-need"}
 
 Add a `certify` block when you teach a task, and every answer says whether it is certified.
 Pick how often a certified answer may be wrong; the server finds the threshold that keeps that promise:
@@ -79,6 +79,23 @@ That floor is for a task the model always gets right; yours needs more.
 With 75 examples, four of five test tasks certified nothing at 5% or 10%.
 Set `certify.min_examples` above the floor to refuse a certificate that thin.
 
+## Estimate how many labels you need
+
+For supported Gemma 4 12B tasks, check `status.labels_needed` on `GET /v1/tasks/{id}` to see the estimated total label count for your target certified share.
+Set `certify.target_share` to 0.10, 0.30 (the default) or 0.50 and use `delta: 0.1`.
+The estimate was within about 1.5 times either way in most cases tested.
+
+- **From examples.** Use `alpha` 0.10 or 0.05 with 50, 100 or 200 labelled examples split evenly between fit and holdout.
+  Supply at least 300 representative answer scores through live requests or by sending up to 1,000 unlabelled text states in `coverage_examples` at registration.
+  Use distinct states that are separate from the labelled examples.
+  When those states give enough scores and an estimate is available, registration also returns `labels_needed`.
+- **From traffic.** Use `alpha` 0.05 with a single certification look.
+  The estimate uses separate samples for request scores and labels in the certification region.
+  It needs at least 50 labelled answers in that region and counts only labels in that region.
+
+Unsupported models or settings, too little data, a certification alert or suspension, and targets outside the range the estimator evaluated can leave the count unavailable.
+When unavailable, `status.labels_needed` gives a reason and omits the count.
+
 ## Keep it valid
 
 <span class="fp-anchor" id="5-keep-it-valid"></span>
@@ -105,6 +122,8 @@ At alpha 0.01 and 0.005, none of those multilingual tasks reached a certificate 
 - **Fast table:** a task with a fast table keeps its certificate from examples, since the table's answers have no label-free score.
 
 Erasing an answer in the current traffic certificate's cohort withdraws that certificate at once. The server recomputes it, counting the erased answer as wrong at confidence 1. Answers that age out under `ttl_days` are dropped from the cohort before recomputing.
+
+The same labelling workflow can [update calibration in the background](/docs/tasks/#update-calibration-from-traffic) for eligible tasks.
 
 With `"certify": {"mode": "average_error"}` a task that takes labels marks windows of its answers instead, and never certifies them.
 Its promise at alpha 0.05:

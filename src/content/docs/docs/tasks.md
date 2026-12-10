@@ -41,6 +41,8 @@ With a server running ([Get started](/docs/) starts one) and from the root of th
 
 ::upstream{file="docs/tasks.md" section="2. Register" block="1"}
 
+To [estimate how many labels you need for a certificate](/docs/tasks/certify/#estimate-how-many-labels-you-need) from examples, you can also send a separate set of unlabelled text states in `coverage_examples`.
+
 Registering the same `id` again replaces the task.
 
 ## 4. Read what it kept
@@ -62,6 +64,21 @@ When the server declines a correction, the question is answered exactly as befor
 - **Too few examples:** add more, up to 20 for the correction or 10 per option for the head, and register again. When the head is declined for this, `short_options` names the options that have too few, each with its count.
 - **The plain answer is already as good:** common for a clear yes/no question.
 - **Labels that disagree:** two people labelling the same kind of input differently look like noise, and the server declines.
+
+### Update calibration from traffic
+
+As you label live traffic, decisio can improve the probabilities your task serves by updating its temperature and per-option biases.
+Register the task with `"labels": true` or full traffic label settings, then [label the answers the server draws](/docs/tasks/certify/#certify-from-traffic-labels).
+The server tries a fit at 50 eligible traffic labels and each time that count doubles.
+It combines the original fitting examples with sampled traffic labels and keeps the current calibration unless the new fit passes a paired test on separate audit labels.
+
+Read the current fit in `calibration` and the last completed fit's time and label counts in `status.calibration` on `GET /v1/tasks/{id}`.
+If a new fit takes effect, the status also records when and how many traffic labels it used.
+A task store keeps the fit across restarts.
+
+Automatic refits apply only to tasks that serve this calibration directly, without a head or a table that learns from traffic.
+Register tasks from before 0.62.0 again to save the fitting examples' readouts.
+Traffic certificates continue to use label-free scores.
 
 ### Check the flagged labels
 

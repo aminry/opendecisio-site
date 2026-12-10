@@ -20,6 +20,25 @@ const cli = 'docs/cli.md';
 const fromPage = (page, rows) => rows.map(([says, file, source]) => ({ page, says, file, source }));
 
 export const sourced = [
+	...fromPage('/docs/tasks/certify/', [
+		['The estimate was within about 1.5 times either way in most cases tested.', tasksDoc, 'It was within about 1.5 times either way in most evaluation cases.'],
+		['Set certify.target_share to 0.10, 0.30 (the default) or 0.50 and use delta: 0.1.', tasksDoc, 'For either route, set `certify.target_share` to 0.10, 0.30 or 0.50. The estimate uses delta 0.1.'],
+		['Use alpha 0.10 or 0.05 with 50, 100 or 200 labelled examples split evenly between fit and holdout.', tasksDoc, 'at alpha 0.10 or 0.05 with a half-and-half split of 50, 100 or 200 labelled examples'],
+		['Supply at least 300 representative answer scores through live requests or by sending up to 1,000 unlabelled text states in coverage_examples at registration.', tasksDoc, 'It needs at least 300 separate, representative answer scores. These can come from live requests or from up to 1,000 unlabelled text states sent as `coverage_examples` at registration.'],
+		['Use alpha 0.05 with a single certification look.', tasksDoc, 'at alpha 0.05 for a single certification look'],
+		['It needs at least 50 labelled answers in that region and counts only labels in that region.', tasksDoc, 'It needs at least 50 labelled answers in that region, and its estimate counts labels in that region.'],
+		['When unavailable, status.labels_needed gives a reason and omits the count.', tasksDoc, 'If the estimate is unavailable, the status gives a reason and omits the count.'],
+	]),
+	...fromPage('/docs/tasks/', [
+		['The server tries a fit at 50 eligible traffic labels and each time that count doubles.', tasksDoc, 'It tries a fit at 50 eligible traffic labels and each time that count doubles.'],
+		['Automatic refits apply only to tasks that serve this calibration directly, without a head or a table that learns from traffic.', tasksDoc, 'This applies to tasks that serve that calibration directly, without a head or a table that learns from traffic.'],
+		["Register tasks from before 0.62.0 again to save the fitting examples' readouts.", tasksDoc, "If the status says automatic refits need re-registration, register the task again to save the fitting examples' readouts."],
+	]),
+	...fromPage('/docs/api/', [
+		['Optional sample of up to 1,000 distinct unlabelled text states, separate from examples', api, 'a separate sample of up to 1,000 distinct unlabelled text states'],
+		['If the estimate is unavailable, it reports a reason and omits estimate.', api, 'An unavailable estimate has a `reason` and omits `estimate`.'],
+		['calibration shows the current fit and status.calibration reports the time and label counts of the last completed fit.', tasksDoc, 'shows the current fit in `calibration` and the time and label counts of the last completed fit in `status.calibration`'],
+	]),
 	...fromPage('/docs/api/', [["min_saving Minimum mean saving, default 0.10, from 0.01 to 0.90", "docs/api.md", "from 0.01 to 0.90, default 0.10"]]),
 	...fromPage('/docs/api/', [["alpha Error target; default 0.05", "docs/api.md", "\"alpha\": 0.05"]]),
 	...fromPage('/docs/api/', [["delta Allowed chance the bound does not hold; default 0.1", "docs/api.md", "\"delta\": 0.1"]]),

@@ -75,6 +75,7 @@ Use [Teach a task](/docs/tasks/) for a complete registration and [Certify answer
 | --- | --- |
 | `id` | The task name; registering the same id replaces it |
 | `examples` | Labelled examples, each with a one-question `request` and its desired `answer` |
+| `coverage_examples` | Optional sample of up to 1,000 distinct unlabelled text states, separate from `examples`, for the [label estimate](/docs/tasks/certify/#estimate-how-many-labels-you-need) from examples |
 | `question` | The question for a table that learns from traffic, instead of labelled examples |
 | `context` | A fixed string, object or array read before each changing state; see [fixed context](/docs/tasks/context/) |
 | `layout` | `plain` or `header`, otherwise the server's layout; the task applies under that layout |
@@ -97,7 +98,7 @@ Every key in `certify` is optional.
 | `holdout` | Share of the registration examples held back, default 0.5 |
 | `suspend_on_alert` | Suspend certification while the monitor alerts, default `true` |
 | `examples` | Separate labelled certification examples, never used for fitting |
-| `target_share` | For a task that takes labels: the certified share to aim at, which sets the region labels are drawn from |
+| `target_share` | The certified share to aim at for the label estimate and for drawing labels from traffic |
 | `looks` | For a task that takes labels: the counts of labelled answers at which a certificate is made, default `[300]` |
 | `mode` | `certificate`, the default, or `average_error`, which marks windows of a task's answers and never certifies them |
 | `window` | In `average_error` mode, the answers per window, default 250 |
@@ -108,6 +109,12 @@ A `null` threshold certifies nothing.
 Each decision says `certified`, `certificate`, `certificate_kind` and, when relevant, `certified_reason`; check these fields in your application.
 
 A task that takes labels and asks for a certificate certifies from its traffic labels by default, and its response carries `traffic_certification`; a task with a fast table keeps its certificate from examples.
+
+On `GET /v1/tasks/{task_id}`, `status.labels_needed` reports the estimated total count (`estimate`), `route`, `alpha` and `target_share` when available.
+If the estimate is unavailable, it reports a `reason` and omits `estimate`.
+Registration also returns `labels_needed` at the top level when the estimate is available.
+
+For tasks that [update calibration from traffic](/docs/tasks/#update-calibration-from-traffic), `calibration` shows the current fit and `status.calibration` reports the time and label counts of the last completed fit.
 
 Each answer of a task that takes labels has a `request_id`, which `x-decisio-request-id` also gives for the first question, and `label_requested: true` when the server drew it for a label; send the request's language as `meta.lang` or `x-decisio-lang`.
 
