@@ -20,6 +20,33 @@ const cli = 'docs/cli.md';
 const fromPage = (page, rows) => rows.map(([says, file, source]) => ({ page, says, file, source }));
 
 export const sourced = [
+	...fromPage('/docs/tasks/', [
+		['Call GET /v1/tasks/{id}/report with your task ID to get the report.', tasksDoc, 'Call `GET /v1/tasks/{id}/report`'],
+		['Use the request ID and question name to look up a traffic example in your own system, or use the position in your original list to find a registration example.', tasksDoc, 'The references give zero-based positions in your original `examples` or `certify.examples` list.'],
+		['A sample size under 20 is marked too_few.', tasksDoc, 'When n is under 20, `too_few` is true.'],
+		['The report stores and returns no example text.', tasksDoc, 'The report says `text not stored` because the traffic log keeps hashes of the text.'],
+		['Register older tasks again to get the registration part of the report.', tasksDoc, 'Older tasks can get these counts by re-registering.'],
+	]),
+	...fromPage('/docs/api/', [
+		['Send GET /v1/tasks/{task_id}/report to read the report for one task.', tasksDoc, 'Call `GET /v1/tasks/{id}/report`'],
+		['Confusion counts pair the supplied label with the predicted label.', tasksDoc, 'Each confusion count gives the supplied `label`, the `predicted` label, and the number of matches for that pair.'],
+		['top_confusions lists up to five incorrect pairs by count, with up to five example references per pair.', tasksDoc, 'The `top_confusions` list shows up to five wrong pairs by count and up to five example references for each.'],
+		['Precision measures how often predictions of a label were correct. Recall measures how often examples with that label were predicted correctly.', tasksDoc, 'For each label, precision is the share of predictions of that label that were correct, and recall is the share of examples with that label that were predicted correctly.'],
+		['Both measures include a sample size (n) for each label.', tasksDoc, 'Read `n` beside each measure as its sample size.'],
+		['For n under 20, too_few is true. At zero, the measure is null.', tasksDoc, 'When n is under 20, `too_few` is true. When n is zero, the value is null.'],
+		["traffic covers retained requests with labels, using each request's latest label.", tasksDoc, 'The `traffic` section uses retained requests that have a matching label and counts each request with its latest label.'],
+		['References give the request ID and question name.', tasksDoc, 'The references give the request id and question name'],
+		['The counts describe the labelled sample, which may differ from all traffic.', tasksDoc, 'These counts describe the labelled sample, which may differ from all traffic.'],
+		['registration includes fit counts from before fitting, held_out counts from the certificate examples, and the label review result if it ran.', tasksDoc, "The `fit` counts use the model's top label before the task was fitted, and the `held_out` counts use the task's predictions on the examples used for its certificate."],
+		['References give zero-based positions in examples or certify.examples.', tasksDoc, 'The references give zero-based positions in your original `examples` or `certify.examples` list.'],
+		['The report stores and returns no example text.', tasksDoc, 'The report says `text not stored` because the traffic log keeps hashes of the text.'],
+		['Register older tasks again to get registration counts.', tasksDoc, 'Older tasks can get these counts by re-registering.'],
+		['Reading the report leaves answers, calibration and certificates unchanged.', tasksDoc, 'The report does not change answers, calibration, or certificates.'],
+	]),
+	...fromPage('/news/decisio-0-63-0/', [
+		['Call GET /v1/tasks/{id}/report to see confusion counts and per-label precision and recall from labelled traffic and registration examples.', tasksDoc, 'Call `GET /v1/tasks/{id}/report`'],
+		['Register older tasks again to get the registration part.', tasksDoc, 'Older tasks can get these counts by re-registering.'],
+	]),
 	...fromPage('/docs/tasks/certify/', [
 		['The estimate was within about 1.5 times either way in most cases tested.', tasksDoc, 'It was within about 1.5 times either way in most evaluation cases.'],
 		['Set certify.target_share to 0.10, 0.30 (the default) or 0.50 and use delta: 0.1.', tasksDoc, 'For either route, set `certify.target_share` to 0.10, 0.30 or 0.50. The estimate uses delta 0.1.'],
@@ -32,7 +59,7 @@ export const sourced = [
 	...fromPage('/docs/tasks/', [
 		['The server tries a fit at 50 eligible traffic labels and each time that count doubles.', tasksDoc, 'It tries a fit at 50 eligible traffic labels and each time that count doubles.'],
 		['Automatic refits apply only to tasks that serve this calibration directly, without a head or a table that learns from traffic.', tasksDoc, 'This applies to tasks that serve that calibration directly, without a head or a table that learns from traffic.'],
-		["Register tasks from before 0.62.0 again to save the fitting examples' readouts.", tasksDoc, "If the status says automatic refits need re-registration, register the task again to save the fitting examples' readouts."],
+		["If the status says automatic refits need re-registration, register the task again to save the fitting examples' readouts.", tasksDoc, "If the status says automatic refits need re-registration, register the task again to save the fitting examples' readouts."],
 	]),
 	...fromPage('/docs/api/', [
 		['Optional sample of up to 1,000 distinct unlabelled text states, separate from examples', api, 'a separate sample of up to 1,000 distinct unlabelled text states'],

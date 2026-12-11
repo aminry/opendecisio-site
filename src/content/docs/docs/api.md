@@ -53,6 +53,7 @@ Use [Teach a task](/docs/tasks/) for a complete registration and [Certify answer
 | `POST /v1/tasks` | Register or replace a task using the fields below |
 | `GET /v1/tasks` | List task records and their status; `?full=1` includes the complete export |
 | `GET /v1/tasks/{task_id}` | Inspect one task and its live status |
+| `GET /v1/tasks/{task_id}/report` | [Find common label errors](#task-error-report) and which examples to check first |
 | `DELETE /v1/tasks/{task_id}` | Remove the task; 404 when it does not exist |
 | `POST /v1/tasks/import` | Import an exported object with a `tasks` array |
 | `POST /v1/tasks/{task_id}/certify` | Certify again with new `examples`; optionally set `alpha`, `delta`, `min_examples` and `suspend_on_alert` |
@@ -68,6 +69,28 @@ Use [Teach a task](/docs/tasks/) for a complete registration and [Certify answer
 | `DELETE /v1/tasks/{task_id}/labels/callback` | Turn off delivery. The marks stay in the status and export |
 | `DELETE /v1/tasks/{task_id}/labels/{request_id}` | Erase one request's logged answers and labels |
 | `DELETE /v1/tasks/{task_id}/labels` | With `?before=<seconds since the epoch>`, erase every answer served and every label received before that time |
+
+### Task error report
+
+See which labels the task confuses and which examples to check first.
+Send `GET /v1/tasks/{task_id}/report` to read the report for one task.
+
+- Confusion counts pair the supplied `label` with the `predicted` label.
+- `top_confusions` lists up to five incorrect pairs by count, with up to five example references per pair.
+- Precision measures how often predictions of a label were correct.
+  Recall measures how often examples with that label were predicted correctly.
+  Both measures include a sample size (`n`) for each label.
+  For `n` under 20, `too_few` is true.
+  At zero, the measure is `null`.
+- `traffic` covers retained requests with labels, using each request's latest label.
+  References give the request ID and question name.
+  The counts describe the labelled sample, which may differ from all traffic.
+- `registration` includes `fit` counts from before fitting, `held_out` counts from the certificate examples, and the label review result if it ran.
+  References give zero-based positions in `examples` or `certify.examples`.
+
+The report stores and returns no example text.
+Register older tasks again to get registration counts.
+Reading the report leaves answers, calibration and certificates unchanged.
 
 ### Registration fields
 
