@@ -38,6 +38,8 @@ curl -s http://127.0.0.1:8000/health
 | NVIDIA, 32 GB | Gemma 4 12B, bf16 | does not start on vLLM's defaults | 4,096 tokens, at 0.95 of the card | yes, an RTX 5090 |
 | NVIDIA, 32 GB | Gemma 4 12B, FP8 | 12.74 GiB of weights | 65,536 tokens at the default share | yes, an RTX 5090 |
 | NVIDIA, 96 GB | Qwen3.6-35B-A3B, FP8 | 33.3 GiB of weights | 32,768 tokens | yes |
+| NVIDIA, 96 GB | Qwen3.5-9B, bf16 and Qwen3.8-27B, FP8 | individual minimums unmeasured | 32,768 tokens in the image comparison | yes, an RTX PRO 6000 Blackwell |
+| Mac, 64 GB | Qwen3.5-9B, 6-bit MLX with vision weights | 11.4 GB peak MLX memory (18.3 GiB process footprint) | full context unmeasured | one-token generation without HTTP serving |
 | Mac, 64 GB | Gemma 4 31B, 6-bit MLX | 24.9 GB of weights; 33.7 GB at its peak | 16,383 tokens | yes, an Apple M5 Pro |
 | Mac, 48 GB | Gemma 4 31B, 4-bit MLX | 19.2 GB of weights; 28.0 GB at its peak | 16,383 tokens | read on the 64 GB Mac |
 | Mac, 32 GB | Decisio v3, 8-bit MLX | 12 GB of weights | not measured | its speed, on a 64 GB Apple M5 Pro |
@@ -57,6 +59,8 @@ curl -s http://127.0.0.1:8000/health
 | On a Mac, with pictures | the `mlx-images` extra |
 | With Ollama | Ollama 0.40.4 or later for the Gemma and Decisio-mini-4b-v1 listings; the Qwen listing needs 0.35.1 through 0.40.3 |
 
+[Choose an image model](/docs/images/#choose-an-image-model) has the image-specific commands and the configuration for sharing an NVIDIA card between two servers.
+
 The guides have the commands: [on a cloud GPU](/docs/deploy/cloud-gpu/), [with Docker](/docs/deploy/docker/), [on a Mac or a laptop](/docs/deploy/mac/) and [for development](/docs/deploy/development/).
 
 <span id="2-how-long-a-text-and-how-many-options" aria-hidden="true"></span>
@@ -70,6 +74,7 @@ The guides have the commands: [on a cloud GPU](/docs/deploy/cloud-gpu/), [with D
 | Gemma 4 12B in FP8 | the largest that fits the card, 32,768 to 65,536 tokens | 65,536 |
 | Qwen3.6-35B-A3B | 32,768 tokens | 32,768 |
 | Qwen3.5-4B and Decisio-mini-4b-v1 | 32,768 tokens | 32,768 |
+| Qwen3.5-9B and Qwen3.8-27B | 32,768 tokens in the measured NVIDIA setup | 32,768 |
 
 - At start, the server asks the engine for the longest request that fits the card, and serves the largest multiple of 8,192 under it and under the ceiling.
 - If not even 32,768 fits, the server does not start, and says what length would fit.

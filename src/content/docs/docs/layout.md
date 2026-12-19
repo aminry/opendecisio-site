@@ -9,7 +9,7 @@ description: Choose whether a request's questions come before its text, as on th
 
 On the Gemma models the prompt lists every question of the request, then the text, then the question being answered.
 The model reads the text knowing what will be asked, and the 31B answered more accurately that way on most of what was measured.
-The Qwen model keeps the plain layout, the text then the question.
+Qwen3.6-35B-A3B keeps the plain layout, the text then the question.
 
 ::figure{name="request-layout"}
 
@@ -17,7 +17,7 @@ Each request can choose its layout, so one server serves both kinds of client.
 
 | Layout | The prompt | The server's default on | Choose it for |
 | --- | --- | --- | --- |
-| `header` | the request's questions, then the text, then the question | Gemma 4 31B, Gemma 4 12B and the 12B in FP8 | a request that brings all its questions at once, and each text asked about once |
+| `header` | the request's questions, then the text, then the question | Gemma 4 31B, Gemma 4 12B and the 12B in FP8, Qwen3.5-4B, Qwen3.5-9B and Qwen3.8-27B | a request that brings all its questions at once, and each text asked about once |
 | `plain` | the text, then the question | Qwen3.6-35B-A3B, and a Gemma server that holds tasks taught on plain | a series of different questions about one text, and tasks or adapters fitted on plain |
 
 This reads the layout your server gives a request that names none, and why:
@@ -114,7 +114,7 @@ For a request that names no layout, the server decides the layout once, at start
 
 1. **`--layout plain` or `--layout header`**, when given, wins.
 2. **A tuned model or an adapter** is served on the layout it records, and on plain when it records none.
-3. **Otherwise the model's default:** header for the Gemma models, plain for Qwen.
+3. **Otherwise the model's default:** header for the Gemma models and dense Qwen bases, plain for Qwen3.6-35B-A3B.
 4. **A header default is held at plain** while tasks fitted under plain apply to the server, from a directory, a shared store or a file.
 
 So an upgrade changes nothing that was taught.

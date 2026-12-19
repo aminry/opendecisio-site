@@ -40,6 +40,9 @@ The text length and the cache type are part of what a certificate covers: change
 Choose the group that matches the setting you need.
 The tables are taken from the pinned server reference.
 
+For Qwen3.5-9B and Qwen3.8-27B, use `--images on` with the pinned native model class (`--model-class view`) and the default image budget of 16,384.
+On the 27B at a GPU share of 0.49 or less, `max_num_seqs` defaults to 128 and larger values are refused ([shared-card start](/docs/images/#qwen38-27b)).
+
 ::upstream{file="docs/cli.md" section="Model and engine" heading="keep" depth="3"}
 
 ::upstream{file="docs/cli.md" section="The prompt" heading="keep" depth="3"}

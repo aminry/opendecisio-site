@@ -20,6 +20,78 @@ const cli = 'docs/cli.md';
 const fromPage = (page, rows) => rows.map(([says, file, source]) => ({ page, says, file, source }));
 
 export const sourced = [
+	...fromPage('/docs/measured/', [
+		['RTX PRO 6000 Blackwell with 96 GB, vLLM 0.31.0, torch 2.13.0 and transformers 5.17.0.', card, 'with vLLM 0.31.0, torch 2.13.0 and transformers 5.17.0 on one RTX PRO 6000 Blackwell (96 GB).'],
+		["The 9B's 6-bit MLX diagnostic on a 64 GB Mac used its own conversion tokenizer and vision processor, without HTTP serving.", card, 'on a 64 GB Mac, with its own conversion tokenizer and vision processor, running one-token generation without an HTTP server.'],
+	]),
+	...fromPage('/docs/flags/', [
+		['For Qwen3.5-9B and Qwen3.8-27B, use --images on with the pinned native model class (--model-class view) and the default image budget of 16,384.', 'docs/reference/flags.md', 'the default for qwen3.5-9b and qwen3.8-27b'],
+		['On the 27B at a GPU share of 0.49 or less, max_num_seqs defaults to 128 and larger values are refused', 'docs/reference/flags.md', 'qwen3.8-27b at a GPU share of 0.49 or less defaults to max_num_seqs 128 and refuses an explicit larger setting'],
+	]),
+	...fromPage('/docs/deploy/tuned-12b/', [
+		['The FP8 calibrated checkpoint was measured on image questions and remains our recommended image model', card, 'The tuned 12B remains the recommended model for image decisions.'],
+	]),
+	...fromPage('/docs/images/', [
+		['The tuned 12B (Decisio v3) remains the recommended model for images.', running, 'The tuned 12B remains the recommended image model.'],
+		['The models were measured on an RTX PRO 6000 Blackwell (96 GB) with vLLM 0.31.0, a 32,768-token context and up to six images per request.', card, 'Both used one-token letter reads, thinking off, deterministic compile on, context length 32,768 and at most six images per request.'],
+		['RTX PRO 6000 Blackwell (96 GB) with vLLM 0.31.0', card, 'with vLLM 0.31.0, torch 2.13.0 and transformers 5.17.0 on one RTX PRO 6000 Blackwell (96 GB).'],
+		['Qwen3.5-9B is a small image model with a 6-bit MLX conversion for Apple silicon.', running, 'Qwen3.5-9B is a smaller image model that also runs on a Mac with a 6-bit MLX conversion.'],
+		["88.0% and the tuned 12B's was 86.5% (+1.43 points, paired 95% interval +0.31 to +2.55).", card, '| Pooled image questions | 2,584 | 86.5% | 88.0% | +1.43 (+0.31, +2.55) |'],
+		['EuroSAT satellite images 318 44.7% 58.8% +14.15 (+9.12, +19.18)', card, '| EuroSAT satellite images | 318 | 44.7% | 58.8% | +14.15 (+9.12, +19.18) |'],
+		['German questions 216 87.0% 95.8% +8.80 (+4.63, +12.96)', card, '| German questions | 216 | 87.0% | 95.8% | +8.80 (+4.63, +12.96) |'],
+		['Printed-number reading 592 93.1% 98.0% +4.90 (+2.87, +6.93)', card, '| Printed-number reading | 592 | 93.1% | 98.0% | +4.90 (+2.87, +6.93) |'],
+		['CORD receipts (Indonesian) 362 -5.52 (-8.01, -3.31)', card, '| CORD receipts (Indonesian) | 362 | 100.0% | 94.5% | -5.52 (-8.01, -3.31) |'],
+		['Score questions 71 -8.45 (-16.90, -1.41)', card, 'Score questions fell 8.45 points (n=71, interval -16.90 to -1.41)'],
+		['Generated scenes 208 -4.33 (-7.69, -0.96)', card, 'the generated-scene set fell 4.33 points (n=208, -7.69 to -0.96).'],
+		['Fashion-MNIST clothing images 321 -3.74 (-8.72, +0.93)', card, '| Fashion-MNIST clothing images | 321 | 71.3% | 67.6% | -3.74 (-8.72, +0.93) |'],
+		['In 100 first reads of one image question at concurrency eight, median vLLM latency was 1,648.4 ms and p90 was 7,144.6 ms.', card, 'On 100 cold one-question reads at concurrency eight, the vLLM median latency was 1,648.4 ms and p90 7,144.6 ms'],
+		['Single-question latency at concurrency one has yet to be measured on vLLM.', card, 'Single-question latency at concurrency one has yet to be measured for this base on vLLM.'],
+		['On a 64 GB Mac, all 100 top answers in the conversion check agreed with vLLM, median latency was 509.5 ms and p90 was 17,122.1 ms.', running, 'The 6-bit conversion on a 64 GB Mac agreed with the vLLM top answer on all 100 image prompts in the conversion check, with median latency 509.5 ms, p90 17,122.1 ms'],
+		['Peak MLX memory was 11.4 GB, and peak process footprint was 18.3 GiB.', card, 'peak MLX memory 11.4 GB and peak physical footprint 18.3 GiB.'],
+		['HTTP latency and full-context memory have yet to be measured.', running, 'HTTP serving latency and the memory required at a full 32,768-token context have yet to be measured on this conversion.'],
+		['Qwen3.8-27B FP8 is an option for better-calibrated image probabilities on an NVIDIA card.', running, 'Qwen3.8-27B FP8 is an option for better-calibrated image probabilities'],
+		['0.0124 for the 27B and 0.0247 for the tuned 12B (paired 95% interval for the difference -0.0234 to -0.0004).', running, 'ECE was 0.0124 against 0.0247, a difference of -0.0123 (paired 95% interval -0.0234 to -0.0004).'],
+		['All image questions 2,584 86.5% 88.7% +2.13 (+1.01, +3.25)', card, '| Pooled image questions | 2,584 | 86.5% | 88.7% | +2.13 (+1.01, +3.25) |'],
+		['EuroSAT satellite images 318 44.7% 64.8% +20.13 (+14.47, +25.79)', card, '| EuroSAT satellite images | 318 | 44.7% | 64.8% | +20.13 (+14.47, +25.79) |'],
+		['German questions 216 87.0% 96.3% +9.26 (+5.56, +13.43)', card, '| German questions | 216 | 87.0% | 96.3% | +9.26 (+5.56, +13.43) |'],
+		['Printed-number reading 592 93.1% 97.6% +4.56 (+2.53, +6.76)', card, '| Printed-number reading | 592 | 93.1% | 97.6% | +4.56 (+2.53, +6.76) |'],
+		['On 321 Fashion-MNIST clothing images, accuracy was 62.3% for the 27B and 71.3% for the tuned 12B (-9.03 points, paired 95% interval -13.71 to -4.36).', card, '| Fashion-MNIST clothing images | 321 | 71.3% | 62.3% | -9.03 (-13.71, -4.36) |'],
+		['On a 96 GB GPU, the 27B image server can share the card with the tuned 12B text server.', running, 'To share a 96 GB GPU with the tuned 12B text server'],
+		['At a GPU share of 0.49 or less the 27B defaults to 128 sequences and refuses a larger explicit max_num_seqs.', running, 'At an image share of 0.49 or less, the server defaults to 128 sequences and refuses an explicit `max_num_seqs` greater than 128'],
+		['With 128, both servers ran and the text server stayed healthy.', card, 'With `max_num_seqs=128` the engines fit (95,366 of 97,887 MiB combined), the text server stayed healthy'],
+		['The combined allocation was 95,366 of 97,887 MiB.', running, 'the combined allocation was 95,366 of 97,887 MiB'],
+		['First image read 155.9 / 383.6 ms 757.1 / 3,094.4 ms', card, '| Cold image | 100 | 155.9 / 383.6 ms | 757.1 / 3,094.4 ms |'],
+		['Cached image 105.6 / 271.1 ms 114.2 / 288.6 ms', card, '| Cached image | 100 | 105.6 / 271.1 ms | 114.2 / 288.6 ms |'],
+		['The 6-bit Mac conversion was stopped by the memory guard before any reads on a 64 GB Mac.', running, 'The 6-bit Mac conversion was stopped by the memory guard before any reads on a 64 GB Mac, so this base is vLLM-only.'],
+		['Text-only accuracy, Box accuracy and image probability calibration at the smaller budget on the held-apart questions have yet to be measured.', card, 'text-only accuracy, Box accuracy and reporting-half calibration at the smaller image budget have yet to be measured.'],
+		['Printed-number recognition is a narrower ability than general document understanding.', card, 'it measures a narrower ability than general document understanding.'],
+		['Use --images on for these models. --image-model is refused.', running, 'The `--image-model` option uses a different prompt for the Qwen MoE and is refused for these two new bases.'],
+		['16,384, their default, at most 16,777,216 pixels. Set --image-budget 560 for a cap of 573,440 pixels.', running, "The measured default is the checkpoint's upper pixel bound of 16,777,216 pixels (16,384 tokens maximum), with `--image-budget 560` as the smaller alternative (573,440 pixels)."],
+		['1.2014 and 1.0753 respectively (rounded)', running, 'The default image temperature scale is 1.20136293325129'],
+		['1.2014 and 1.0753 respectively (rounded)', running, 'The default image temperature scale is 1.0753299664088496, fitted at the default size on the 2,370 labelled calibration questions.'],
+	]),
+	...fromPage('/docs/bases/', [
+		['Qwen3.5-9B qwen3.5-9b bf16 NVIDIA (measured on 96 GB), Mac (6-bit MLX conversion on 64 GB)', card, 'The Mac diagnostic used `mlx-community/Qwen3.5-9B-6bit`'],
+		['Qwen3.5-9B Qwen/Qwen3.5-9B, bf16', card, '`Qwen/Qwen3.5-9B` at revision `c202236235762e1c871ad0ccb60c8ee5ba337b9a` in bf16'],
+		['Qwen3.8-27B Qwen/Qwen3.8-27B-FP8', card, '`Qwen/Qwen3.8-27B-FP8` at `c3a462cc3d38cf351f3b26cbd763469eeb74ef81`'],
+		['The tuned 12B remains recommended for images.', running, 'The tuned 12B remains the recommended image model.'],
+	]),
+	...fromPage('/docs/limits/', [
+		['11.4 GB peak MLX memory (18.3 GiB process footprint)', card, 'peak MLX memory 11.4 GB and peak physical footprint 18.3 GiB.'],
+		['32,768 tokens in the image comparison', card, 'context length 32,768 and at most six images per request.'],
+	]),
+	...fromPage('/docs/deploy/mac/', [
+		['a 6-bit MLX conversion with vision weights, checked on a 64 GB Mac.', running, 'The 6-bit conversion on a 64 GB Mac'],
+		['Qwen3.8-27B is vLLM-only.', card, 'The base is vLLM-only.'],
+	]),
+	...fromPage('/docs/deploy/cloud-gpu/', [
+		['image options measured on a 96 GB card at a 32,768-token context.', card, 'context length 32,768 and at most six images per request.'],
+	]),
+	...fromPage('/news/decisio-0-64-0/', [
+		['Qwen3.5-9B reads pictures on an NVIDIA card and on Apple silicon with a 6-bit MLX conversion.', running, 'Qwen3.5-9B is a smaller image model that also runs on a Mac with a 6-bit MLX conversion.'],
+		['Qwen3.8-27B FP8 is an NVIDIA option for better-calibrated image probabilities.', running, 'Qwen3.8-27B FP8 is an option for better-calibrated image probabilities'],
+		['The tuned 12B remains the recommended model for images', running, 'The tuned 12B remains the recommended image model.'],
+	]),
 	...fromPage('/docs/tasks/', [
 		['Call GET /v1/tasks/{id}/report with your task ID to get the report.', tasksDoc, 'Call `GET /v1/tasks/{id}/report`'],
 		['Use the request ID and question name to look up a traffic example in your own system, or use the position in your original list to find a registration example.', tasksDoc, 'The references give zero-based positions in your original `examples` or `certify.examples` list.'],
@@ -256,7 +328,7 @@ export const sourced = [
 	// Choose the prompt layout
 	...fromPage('/docs/layout/', [
 		["the prompt lists every question of the request, then the text, then the question being answered", running, '`--layout header` lists the request\'s questions before the state: `Questions that will be asked about the context:`, one `- <question>` line per question in the request\'s order, a blank line, then the state and the question exactly as the plain layout writes them'],
-		['The Qwen model keeps the plain layout, the text then the question.', running, 'The Qwen base, and everything that was fitted or trained on the earlier layout, keeps the plain one, the state then the question'],
+		['Qwen3.6-35B-A3B keeps the plain layout, the text then the question.', running, 'The Qwen base, and everything that was fitted or trained on the earlier layout, keeps the plain one, the state then the question'],
 		['+5.03 [2.87, 6.94]', running, '| Decision Index sample, the kit\'s index (2,000 rows) | 55.41 | 60.44 | **+5.03** [2.87, 6.94] |'],
 		['+4.38 [2.32, 6.44]', running, '| H776, one question per request | 80.67 | 85.05 | **+4.38** [2.32, 6.44] |'],
 		['+7.44 [3.08, 11.79]', running, '| hard390 | 52.31 | 59.74 | **+7.44** [3.08, 11.79] |'],
@@ -645,7 +717,7 @@ export const sourced = [
 		["Mac M5 Pro (64 GB), MLX 8-bit 12 GB 2 min 51 s 0.90 / 1.07 s", 'README.md', "| Mac M5 Pro (64 GB), MLX 8-bit | 12 GB | 2 min 51 s | 0.90 / 1.07 s |"],
 		["One request at a time over 500 held-out texts of mixed length (100 on the Mac)", 'README.md', "One request at a time over 500 held-out texts of mixed length (100 on the Mac)"],
 		["Ollama answers the same /v1/systemone route with the model's own temperatures; the calculator comes only with decisio's own server.", 'README.md', "Ollama answers the same `/v1/systemone` route with the model's own temperatures; the calculator comes only with decisio's own server"],
-		["Decisio v3 was trained on text; it reads images through the base's image path, unmeasured.", 'README.md', "Decisio v3 was trained on text; it reads images through the base's image path, unmeasured."],
+		["Decisio v3 was trained on text.", 'README.md', "Decisio v3 was trained on text; it reads images through the base's image path, unmeasured."],
 		["Decisio-12b-tuned-v3-calibrated", 'README.md', "\"model\": \"Decisio-12b-tuned-v3-calibrated\""],
 	]),
 	// Serve Decisio-mini-4b-v1
