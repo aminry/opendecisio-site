@@ -15,7 +15,13 @@ uv run python -c "from importlib.metadata import version; print(version('decisio
 
 ::figure{name="release-timeline"}
 
-## The latest release: 0.63.0
+## The latest release: 0.64.0
+
+Released on 2026-12-18.
+[Choose an image model](/docs/images/#choose-an-image-model) describes Qwen3.5-9B on NVIDIA and Apple silicon, and Qwen3.8-27B FP8 on NVIDIA.
+The tuned 12B remains recommended for images.
+
+## 0.63.0
 
 Released on 2026-12-10.
 Use the [task error report](/docs/tasks/#find-common-errors) to see which labels your task confuses and which examples to review first.

@@ -205,6 +205,10 @@ export const plan = [
 	{ page: '/docs/images/', n: 4, mode: 'shown', expect: 'python -m decisio.serve.vllm_engine --base qwen3.6-35b-a3b', why: 'it needs Linux with one NVIDIA card, which this check does not have' },
 	{ page: '/docs/images/', n: 5, mode: 'shown', expect: '{"state": "The photo: PHOTO"', why: 'it needs a Gemma server started with --images on, on one NVIDIA card, and a photo of your own' },
 	{ page: '/docs/images/', n: 6, mode: 'shown', expect: '{"mug": {"type": "box"', why: 'it is the shape of an answer from a Gemma server started with --images on, on one NVIDIA card' },
+	{ page: '/docs/images/', n: 7, mode: 'shown', expect: 'python -m decisio.serve.vllm_engine --base qwen3.5-9b', why: 'it needs Linux with an NVIDIA card with room for the checkpoint' },
+	{ page: '/docs/images/', n: 8, mode: 'shown', expect: 'uv sync --extra mlx-images', why: 'it needs an Apple silicon Mac with room for the vision conversion; the conversion check ran outside the HTTP server' },
+	{ page: '/docs/images/', n: 9, mode: 'shown', expect: 'python -m decisio.serve.vllm_engine --base qwen3.8-27b', why: 'it needs Linux with an NVIDIA card with room for the checkpoint' },
+	{ page: '/docs/images/', n: 10, mode: 'shown', expect: 'python -m decisio.serve.vllm_engine --base tachara-ai/Decisio-12b-tuned-v3-fp8-calibrated', why: 'start the two servers in separate terminals on the same NVIDIA card; the measured allocation was on a 96 GB card' },
 	// The original release announcement keeps its historical install command.
 	{ page: '/news/images-gpu-mac-ollama/', n: 1, mode: 'shown', expect: 'pip install "decisio[serve]==0.61.0"', why: 'it needs Linux with one NVIDIA card, which this check does not have' },
 	{ page: '/news/images-gpu-mac-ollama/', n: 2, mode: 'same-as', expect: '{"state": "The photo: PHOTO"', of: ['/docs/images/', 5] },

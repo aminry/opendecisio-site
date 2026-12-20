@@ -115,7 +115,8 @@ Tasks and certificates are per model and per flavor: register and certify your t
 
 ## Good to know
 
-- **Decisio v3 was trained on text;** it reads images through the base's image path, unmeasured.
+- **Decisio v3 was trained on text.**
+  The FP8 calibrated checkpoint was measured on image questions and remains our recommended image model ([Choose an image model](/docs/images/#choose-an-image-model)).
 - **The accuracy figures are on held-out questions of the training distribution;** your questions may differ, so check it on yours with [Evaluate your task](/docs/evaluation-card/).
 
 ## What next

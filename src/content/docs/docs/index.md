@@ -132,6 +132,8 @@ With no flag a decisio server serves Gemma 4 31B; the commands above name Decisi
 | Decisio-mini-4b-v1 | A small Qwen3.5-4B tuned for decisions | You want a small, fast model, with pictures | yes | yes | yes |
 | Gemma 4 12B | The untrained model | You want the model as Google published it | yes | yes | yes |
 | Gemma 4 31B | The larger untrained model | You have the memory for a larger model | yes | yes | no |
+| Qwen3.5-9B | Small image base | [Satellite pictures or printed numbers](/docs/images/#qwen35-9b) | yes | yes | no |
+| Qwen3.8-27B | FP8 image base | [Image probability calibration](/docs/images/#qwen38-27b) | yes | no | no |
 
 [Serve Decisio v3](/docs/deploy/tuned-12b/) has its accuracy, its repositories for each machine and what the two flavors change; [Serve Decisio-mini-4b-v1](/docs/deploy/decisio-mini/) has the small model's.
 
@@ -144,8 +146,12 @@ With no flag a decisio server serves Gemma 4 31B; the commands above name Decisi
 | Decisio-mini-4b-v1 | `tachara-ai/Decisio-mini-4b-v1` |
 | Gemma 4 12B | `gemma-4-12b` |
 | Gemma 4 31B | `gemma-4-31b` |
+| Qwen3.5-9B | `qwen3.5-9b` |
+| Qwen3.8-27B | `qwen3.8-27b` |
 
 On a Mac, add `--backend mlx` and name an MLX build: `tachara-ai/Decisio-12b-tuned-v3-mlx8-calibrated` or `-mlx8-commit` for Decisio v3, `tachara-ai/Decisio-mini-4b-v1-mlx8-calibrated` for Decisio-mini-4b-v1, and the untrained models as in [On a Mac](/docs/deploy/mac/).
+For the Qwen3.5-9B conversion and the NVIDIA image commands, see [Choose an image model](/docs/images/#choose-an-image-model).
+
 On Ollama, `aminroudaki/decisio-v3` is Decisio v3, `aminroudaki/decisio-mini-4b-v1` is Decisio-mini-4b-v1 and `aminroudaki/decisio-gemma` the untrained 12B.
 [Choosing a model](/docs/bases/) has every setting.
 
@@ -159,7 +165,11 @@ Choose the workflow for your task and include your hardware or endpoint in the p
 - A request the server cannot read gets status 422, with a `detail` that names what is wrong.
 - The `model` field does not choose a model: a server serves the one model it was started with.
 - Tasks and certificates belong to one model and setting: teach and certify again after you switch.
-- `--images on` is the picture switch for the Gemma models and Qwen3.5-4B, on a GPU and on a Mac, and every command here sets it; [Ask about images](/docs/images/) shows a request. Ollama reads pictures through the listing's own projector, with no flag, and the Qwen3.6 base reads them through `--image-model`. Decisio v3 and Decisio-mini-4b-v1 were trained on text; how well Decisio v3 reads pictures is not measured.
+- `--images on` is the picture switch for the Gemma models and Qwen3.5-4B, on a GPU and on a Mac, and every command here sets it.
+  [Ask about images](/docs/images/) shows a request.
+  Qwen3.5-9B and Qwen3.8-27B also use `--images on`, with the 27B on NVIDIA only.
+  Ollama reads pictures through the listing's own projector, with no flag, and the Qwen3.6 base reads them through `--image-model`.
+  The tuned 12B is the recommended image model ([image comparison](/docs/images/#choose-an-image-model)).
 - The words used here are defined in the [glossary](/docs/glossary/).
 
 ## What next

@@ -82,6 +82,10 @@ Measured through the Mac server on one Apple silicon Mac with 64 GB, as the medi
 All three placed a square right in 8 of 8 questions, at budgets 280 and 560.
 Against decisio on vLLM, on 60 held-out items, neither MLX build changed an answer, though their probabilities differ from vLLM's because they are quantized builds.
 
+For satellite images or reading printed numbers, [Qwen3.5-9B](/docs/images/#qwen35-9b) has a 6-bit MLX conversion with vision weights, checked on a 64 GB Mac.
+The linked start command pins the conversion, and its memory figure comes from one-token generation without an HTTP server.
+The tuned 12B remains recommended for images, and Qwen3.8-27B is vLLM-only.
+
 <span class="fp-anchor" id="3-mind-the-memory"></span>
 
 ## Mind the memory

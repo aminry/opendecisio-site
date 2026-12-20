@@ -38,6 +38,8 @@ curl -s http://127.0.0.1:8000/v1/models
 | Gemma 4 12B in FP8 | `decisio-gemma-4-12b-it-fp8-letters` |
 | Qwen3.6-35B-A3B | `decisio-qwen3.6-35b-a3b-letters` |
 
+For the image bases Qwen3.5-9B and Qwen3.8-27B, read `GET /v1/models` on the server you started with the commands in [Choose an image model](/docs/images/#choose-an-image-model).
+
 ## 3. Check what answers
 
 `GET /health` names the model the server runs, its checkpoint and its revision:

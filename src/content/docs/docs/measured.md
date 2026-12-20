@@ -31,6 +31,14 @@ Read a figure with its row, and do not expect it on your own workload.
 | The previous tuned 12B on a Mac | the tuned 12B, MLX 8-bit and 6-bit | one Apple M5 Pro, 64 GB | decisio's MLX engine, 1,894 held-out questions against the bf16 tuned model with the same settings | not dated |
 :::
 
+## Image model measurements
+
+On 2026-12-17, [the image comparison](/docs/images/#choose-an-image-model) used Qwen3.5-9B in bf16, Qwen3.8-27B in FP8 and the tuned 12B in FP8 on one RTX PRO 6000 Blackwell with 96 GB, vLLM 0.31.0, torch 2.13.0 and transformers 5.17.0.
+Image temperatures and sizes were selected on a separate labelled set and the models read one-token letter answers with thinking off and deterministic compile on.
+The 9B's 6-bit MLX diagnostic on a 64 GB Mac used its own conversion tokenizer and vision processor, without HTTP serving.
+
+::source[decisio 0.64.0 evaluation card, sections 10.13 and 10.14.]
+
 ## How to read it
 
 - One card and one run per configuration.

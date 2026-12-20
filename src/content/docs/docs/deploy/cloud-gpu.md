@@ -35,6 +35,7 @@ It serves Gemma 4 31B at `http://127.0.0.1:8000`, ready once `/health` answers.
 | Qwen3.6-35B-A3B | 33.3 GiB, FP8; about 36 GB to download | one 96 GB card | 32,768 tokens |
 
 Start another model with `--base gemma-4-12b`, `--base gemma-4-12b-fp8` or `--base qwen3.6-35b-a3b`.
+The tuned 12B is recommended for images, and [Qwen3.5-9B and Qwen3.8-27B](/docs/images/#choose-an-image-model) are image options measured on a 96 GB card at a 32,768-token context.
 [Choosing a model](/docs/bases/) compares them; [Requirements and limits](/docs/limits/) has every machine.
 
 <span class="fp-anchor" id="2-start-the-server"></span>

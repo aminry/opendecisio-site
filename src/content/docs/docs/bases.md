@@ -28,6 +28,11 @@ Every command above turns pictures on with `--images on`, except the Qwen3.6 bas
 | Gemma 4 12B | `gemma-4-12b` | 22.8 GiB, bf16 | an NVIDIA card with 96 GB; a 32 GB Mac; a Mac, Linux or Windows machine with Ollama | smaller machines |
 | Gemma 4 31B in bf16 | `gemma-4-31b-bf16` | 57.91 GiB, bf16 | an NVIDIA card larger than 96 GB | the 31B without quantization; not measured |
 | Gemma 4 12B in FP8 | `gemma-4-12b-fp8` | 12.74 GiB, FP8 | an NVIDIA card with 32 GB, at its full 65,536 tokens; not a Mac | a 32 GB card, and a faster read than the 12B in bf16 |
+| Qwen3.5-9B | `qwen3.5-9b` | bf16 | NVIDIA (measured on 96 GB), Mac (6-bit MLX conversion on 64 GB) | [satellite images and printed numbers](/docs/images/#qwen35-9b) |
+| Qwen3.8-27B | `qwen3.8-27b` | FP8 | NVIDIA (measured on 96 GB) | [image probability calibration](/docs/images/#qwen38-27b) |
+
+The tuned 12B remains recommended for images.
+[Choose an image model](/docs/images/#choose-an-image-model) has the new bases’ start commands, measured gains and limitations.
 
 [Requirements and limits](/docs/limits/) has each machine's memory and longest text; [Benchmarks](/benchmarks/) compares the three.
 
@@ -36,7 +41,8 @@ Every command above turns pictures on with `--images on`, except the Qwen3.6 bas
 <span class="fp-anchor" id="2-what---base-sets"></span>
 
 - The model's checkpoint, at a pinned revision, and every setting it was measured with as one configuration.
-- The [prompt layout](/docs/layout/): the Gemma models list the request's questions before the text; Qwen reads the text, then the question.
+- The [prompt layout](/docs/layout/): the Gemma models and the dense Qwen bases list the request’s questions before the text.
+  Qwen3.6-35B-A3B reads the text, then the question.
 - A flag you give explicitly overrides the model's value.
 - A checkpoint named with `--model` and no `--base` brings the model its `config.json` declares.
 
@@ -51,6 +57,8 @@ Every command above turns pictures on with `--images on`, except the Qwen3.6 bas
 | Gemma 4 12B | `google/gemma-4-12B-it`, from Google |
 | Gemma 4 31B in bf16 | `google/gemma-4-31B-it`, from Google, as published |
 | Gemma 4 12B in FP8 | `google/gemma-4-12B-it`, quantized to FP8 as it loads, or [`tachara-ai/decisio-gemma-4-12b-fp8`](https://huggingface.co/tachara-ai/decisio-gemma-4-12b-fp8), the same conversion stored |
+| Qwen3.5-9B | `Qwen/Qwen3.5-9B`, bf16, from the Qwen team |
+| Qwen3.8-27B | `Qwen/Qwen3.8-27B-FP8`, from the Qwen team |
 
 Each is an official checkpoint at a pinned revision, with no training or fine-tuning by us.
 The weights are under Apache-2.0: Alibaba's Qwen3.6-35B-A3B and Google's Gemma 4 12B and 31B, and the `tachara-ai/decisio-*` repositories redistribute them with their licence and provenance files.
@@ -86,7 +94,7 @@ How a flavor is served:
 - **On the 12B, every flavor starts.** The calibrated temperatures are yes/no 4.84 in bf16 and 4.72 in FP8 and score 7.85; choice stays at the model's 3.592. They were fitted on items that share no text with a public benchmark's test set.
 - **On the 31B, `calibrated` and `commit` do not start yet:** its calibrated temperatures are not fitted. Its `read-enhanced` serves the model's own temperatures until they are. The flavor `read-enhanced` says `pending` wherever the flavor is reported: it has no question cap until its timing run.
 - **Thinking is not a flavor:** [`--think`](/docs/think/) turns it on for any server.
-- **Tasks and certificates are per flavor.** The Qwen model and the 31B in bf16 have no flavors, and a server without `--flavor` is what it was.
+- **Tasks and certificates are per flavor.** The Qwen bases and the 31B in bf16 have no flavors, and a server without `--flavor` is what it was.
 - **A tuned model carries its own settings:** [Decisio v3](/docs/deploy/tuned-12b/) ships as `Decisio-12b-tuned-v3-calibrated` and `Decisio-12b-tuned-v3-commit`.
 
 ## The 31B in bf16

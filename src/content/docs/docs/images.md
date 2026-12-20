@@ -1,11 +1,11 @@
 ---
 title: Ask about images
-description: Ask yes/no, choice and score questions about pictures, and find an object in one with a Box question, on a Gemma 4 server started with images on.
+description: Ask yes/no, choice and score questions about pictures, and find an object in one with a Box question, on a server started with images on.
 ---
 
 <!-- Site-written: the Ask about images guide. Its facts are decisio's docs/api.md, docs/box.md, docs/running.md, docs/upgrading.md, docs/reference/flags.md and EVAL_CARD.md at the pinned release (src/config/sourced.mjs checks them). -->
 
-::covers{links="docs/api.md#images=2-send-the-images docs/api.md#images-on-gemma-4---images-on=start-a-server-for-images docs/box.md=ask-where-something-is"}
+::covers{links="docs/api.md#images=2-send-the-images docs/api.md#images-on-gemma-4---images-on=start-a-server-for-images docs/box.md=ask-where-something-is docs/running.md#images-on-qwen35-9b---images-on=qwen35-9b docs/running.md#images-on-qwen38-27b---images-on=qwen38-27b EVAL_CARD.md#1013-qwen35-9b-image-decisions=qwen35-9b EVAL_CARD.md#1014-qwen38-27b-image-decisions=qwen38-27b"}
 
 A picture goes in the request, and the answer is the one you already read for text.
 This script sends one photo as a data URL and asks whether the parcel in it is damaged:
@@ -44,6 +44,8 @@ There is no second engine and no second copy of the weights:
 
 - Gemma 4 12B, including Decisio v3 and the FP8 repositories, and Gemma 4 31B take `--images on`, on the vLLM server or on a Mac.
 - So do Qwen3.5-4B and [Decisio-mini-4b-v1](/docs/deploy/decisio-mini/#read-pictures), which take `--image-budget` too, at 1120 unless set: a picture costs one token per 32 by 32 pixels, up to the budget.
+- [Qwen3.5-9B and Qwen3.8-27B](#choose-an-image-model) also read pictures with `--images on`.
+  The 27B is NVIDIA-only.
 - `--images on` does not combine with `--image-model`, `--one-engine` or `--mode packed`.
 - `--max-images` is the most images one request may carry, 16 unless set.
 
@@ -59,7 +61,7 @@ On Ollama, the untrained Gemma listing `aminroudaki/decisio-gemma` reads images 
 Ollama puts the images before the state and has no Box question.
 [On a Mac or a laptop](/docs/deploy/mac/) has the commands.
 
-The Qwen base serves images through a second engine instead, started with `--image-model`:
+The Qwen3.6-35B-A3B base serves images through a second engine instead, started with `--image-model`:
 
 ::site-block{name="images-qwen-start"}
 
@@ -115,10 +117,114 @@ The answer:
 A Box question needs a Gemma server or a Decisio-mini-4b-v1 server started with `--images on`, on vLLM; Decisio-mini-4b-v1 answers it on a Mac too.
 It is not served on a Mac with a Gemma base or by the Ollama listings.
 
+## Choose an image model
+
+The tuned 12B ([Decisio v3](/docs/deploy/tuned-12b/)) remains the recommended model for images.
+Two other bases are available for satellite imagery, German questions and reading printed numbers on pages.
+The models were measured on an RTX PRO 6000 Blackwell (96 GB) with vLLM 0.31.0, a 32,768-token context and up to six images per request.
+
+The reference is the FP8 calibrated tuned 12B at image budget 560.
+The two new bases were measured at their default image budget of 16,384 tokens.
+
+### Qwen3.5-9B
+
+Qwen3.5-9B is a small image model with a 6-bit MLX conversion for Apple silicon.
+On 2,584 labelled image questions held apart from temperature fitting, its accuracy was 88.0% and the tuned 12B’s was 86.5% (+1.43 points, paired 95% interval +0.31 to +2.55).
+
+| Image questions | Number | Tuned 12B | Qwen3.5-9B | Accuracy change (points, paired 95% interval) |
+| --- | ---: | ---: | ---: | --- |
+| EuroSAT satellite images | 318 | 44.7% | 58.8% | +14.15 (+9.12, +19.18) |
+| German questions | 216 | 87.0% | 95.8% | +8.80 (+4.63, +12.96) |
+| Printed-number reading | 592 | 93.1% | 98.0% | +4.90 (+2.87, +6.93) |
+
+::source[Image comparison, 2026-12-17, decisio 0.64.0 evaluation card, section 10.13.]
+
+Start it on an NVIDIA server from the pinned bf16 checkpoint:
+
+::upstream{file="docs/running.md" section="Images on Qwen3.5-9B (--images on)" block="1"}
+
+On a Mac, use the conversion with its vision weights from a release checkout:
+
+::upstream{file="docs/running.md" section="Images on Qwen3.5-9B (--images on)" block="2"}
+
+Accuracy fell on receipts, score questions and generated scenes.
+
+| Image questions | Number | Accuracy change (points, paired 95% interval) |
+| --- | ---: | --- |
+| CORD receipts (Indonesian) | 362 | -5.52 (-8.01, -3.31) |
+| Score questions | 71 | -8.45 (-16.90, -1.41) |
+| Generated scenes | 208 | -4.33 (-7.69, -0.96) |
+| Fashion-MNIST clothing images | 321 | -3.74 (-8.72, +0.93) |
+
+The interval for clothing images includes zero.
+
+In 100 first reads of one image question at concurrency eight, median vLLM latency was 1,648.4 ms and p90 was 7,144.6 ms.
+Single-question latency at concurrency one has yet to be measured on vLLM.
+
+On a 64 GB Mac, all 100 top answers in the conversion check agreed with vLLM, median latency was 509.5 ms and p90 was 17,122.1 ms.
+Peak MLX memory was 11.4 GB, and peak process footprint was 18.3 GiB.
+
+The conversion check ran one-token generation without HTTP serving.
+HTTP latency and full-context memory have yet to be measured.
+
+### Qwen3.8-27B
+
+Qwen3.8-27B FP8 is an option for better-calibrated image probabilities on an NVIDIA card.
+Expected calibration error (ECE) measures how closely stated probabilities match observed correctness.
+On the same image questions after temperature fitting, ECE (10 bins) was 0.0124 for the 27B and 0.0247 for the tuned 12B (paired 95% interval for the difference -0.0234 to -0.0004).
+
+| Image questions | Number | Tuned 12B | Qwen3.8-27B | Accuracy change (points, paired 95% interval) |
+| --- | ---: | ---: | ---: | --- |
+| All image questions | 2,584 | 86.5% | 88.7% | +2.13 (+1.01, +3.25) |
+| EuroSAT satellite images | 318 | 44.7% | 64.8% | +20.13 (+14.47, +25.79) |
+| German questions | 216 | 87.0% | 96.3% | +9.26 (+5.56, +13.43) |
+| Printed-number reading | 592 | 93.1% | 97.6% | +4.56 (+2.53, +6.76) |
+
+::source[Image comparison, 2026-12-17, decisio 0.64.0 evaluation card, section 10.14.]
+
+Start the server with the pinned FP8 checkpoint:
+
+::upstream{file="docs/running.md" section="Images on Qwen3.8-27B (--images on)" block="1"}
+
+On a 96 GB GPU, the 27B image server can share the card with the tuned 12B text server.
+Start these two commands in separate terminals on the same card, then send image questions to port 8001:
+
+::upstream{file="docs/running.md" section="Images on Qwen3.8-27B (--images on)" block="2"}
+
+At a GPU share of 0.49 or less the 27B defaults to 128 sequences and refuses a larger explicit `max_num_seqs`.
+At the measured allocation, 256 sequences failed to fit.
+With 128, both servers ran and the text server stayed healthy.
+
+The combined allocation was 95,366 of 97,887 MiB.
+
+| One-question latency at concurrency one (100 reads each) | Tuned 12B median / p90 | Qwen3.8-27B median / p90 |
+| --- | ---: | ---: |
+| First image read | 155.9 / 383.6 ms | 757.1 / 3,094.4 ms |
+| Cached image | 105.6 / 271.1 ms | 114.2 / 288.6 ms |
+
+On 321 Fashion-MNIST clothing images, accuracy was 62.3% for the 27B and 71.3% for the tuned 12B (-9.03 points, paired 95% interval -13.71 to -4.36).
+Its first image read takes substantially longer at the selected budget.
+
+The 6-bit Mac conversion was stopped by the memory guard before any reads on a 64 GB Mac.
+This base is vLLM-only.
+
+### Limits of the two bases
+
+Both bases use their own multimodal class with thinking off and have no intent head.
+Text-only accuracy, Box accuracy and image probability calibration at the smaller budget on the held-apart questions have yet to be measured.
+Printed-number recognition is a narrower ability than general document understanding.
+
+Use `--images on` for these models.
+`--image-model` is refused.
+
 ## Choose the image budget
 
 `--image-budget` is the soft tokens one image may take: 70, 140, 280, 560 or 1120.
-The picture is scaled to fill it, so a bigger budget gives small objects more tokens and costs more per image.
+On a Gemma base the picture is scaled to fill it, so a bigger budget gives small objects more tokens and costs more per image.
+
+Qwen3.5-9B and Qwen3.8-27B also accept 16,384, their default, at most 16,777,216 pixels.
+Set `--image-budget 560` for a cap of 573,440 pixels.
+The dense Qwen bases use the budget as an upper bound.
 
 | Model | Default budget | What to know |
 | --- | --- | --- |
@@ -150,7 +256,10 @@ Gemma 4 31B multiplies its text temperature by 1.376, fitted on images at budget
 Gemma 4 12B reads images at its text temperatures.
 
 The Qwen route reads at 0.80, fitted on its layout.
-An adapter keeps its own temperatures, and how well a tuned model reads pictures was measured for the previous tuned 12B only: Decisio v3 was trained on text, and its pictures are not measured.
+Qwen3.5-9B and Qwen3.8-27B multiply their text temperature of 1.0 by 1.2014 and 1.0753 respectively (rounded), fitted at their default image size on 2,370 labelled questions.
+
+An adapter keeps its own temperatures.
+The image figures above use the FP8 calibrated Decisio v3 checkpoint at budget 560 as the tuned 12B reference.
 
 ## Limits
 
