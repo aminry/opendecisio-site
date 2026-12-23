@@ -970,6 +970,15 @@ export const sourced = [
 		["Both monitoring endpoints require no credentials", "docs/monitoring.md", "The endpoints require no credentials."],
 		["Hardware readings are sampled on scrape and cached for two seconds.", "docs/monitoring.md", "Hardware readings are sampled on a scrape and cached for two seconds."],
 		["Tensor-parallel ranks report aggregate engine statistics", "docs/monitoring.md", "Tensor-parallel ranks together form one engine from the frontend's perspective, so the exported engine statistics are aggregate."],
+		["DecisioEngineDead Engine reports dead or the scrape target is down for 30 seconds.", "docs/monitoring/alerts.yml", "decisio_engine_alive == 0 or up{job=\"decisio\"} == 0\n        for: 30s"],
+		["DecisioQueueGrowing Queue exceeds 3 and is growing over 5 minutes, for 2 minutes.", "docs/monitoring/alerts.yml", "decisio_engine_queue_waiting > 3 and delta(decisio_engine_queue_waiting[5m]) > 0\n        for: 2m"],
+		["DecisioKVCacheNearFull vLLM KV cache occupancy exceeds 90% for 2 minutes.", "docs/monitoring/alerts.yml", "vllm:kv_cache_usage_perc > 0.9\n        for: 2m"],
+		["DecisioGPUHot GPU temperature exceeds 85°C for 2 minutes.", "docs/monitoring/alerts.yml", "decisio_gpu_temperature_celsius > 85\n        for: 2m"],
+		["DecisioGPUThrottled Power or thermal throttling persists for 2 minutes.", "docs/monitoring/alerts.yml", "decisio_gpu_throttled > 0\n        for: 2m"],
+		["DecisioErrorRate Errors exceed 5% of requests over 5 minutes, for 2 minutes.", "docs/monitoring/alerts.yml", "sum by(instance)(rate(decisio_errors_total[5m])) / clamp_min(sum by(instance)(rate(decisio_requests_total[5m])), 0.001) > 0.05\n        for: 2m"],
+		["DecisioCertificateSuspended At least one certificate is suspended.", "docs/monitoring/alerts.yml", "decisio_certificates_suspended > 0"],
+		["DecisioFastTableSuspended At least one fast table is suspended.", "docs/monitoring/alerts.yml", "decisio_fast_tables_suspended > 0"],
+		["DecisioTaskStoreUnavailable Shared store is unreachable for 30 seconds.", "docs/monitoring/alerts.yml", "decisio_task_store_ok == 0\n        for: 30s"],
 	]),
 	// Operate
 	...fromPage('/docs/operating/', [
