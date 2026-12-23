@@ -64,6 +64,18 @@ On the 27B at a GPU share of 0.49 or less, `max_num_seqs` defaults to 128 and la
 <span id="committed-yesno-answers---noul-commit"></span>
 <span id="the-compact-layout---prompt-tail-compact"></span>
 
+## Monitoring
+
+| Flag | Default | What it does |
+| --- | --- | --- |
+| `--metrics` | on | Serve metrics and summary |
+| `--metrics-port` | API port | Use a separate monitoring port |
+| `--metrics-task-labels` | on | Export individual task series |
+| `--vllm-metrics` | on | Export native vLLM statistics |
+| `--log-format` | text | Set to json for structured request logs |
+
+See [Monitoring](/docs/monitoring/) for examples and the metric reference.
+
 ## Good to know
 
 Use [Scale](/docs/scale/), [prompt layouts](/docs/layout/), [thinking](/docs/think/) and [certification](/docs/tasks/certify/) for worked guidance on behavior settings.

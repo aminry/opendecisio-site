@@ -154,6 +154,8 @@ The weights are Apache-2.0, as the base's, and the training data is not disclose
 
 ## What next
 
+- [Monitoring](/docs/monitoring/) for service metrics, dashboards and request logs.
+
 - [Teach a task](/docs/tasks/): fit your own task on Decisio-mini-4b-v1.
 - [Exact arithmetic](/docs/calculator/): what the calculator adds to bills, invoices, payslips and dates.
 - [Ask about images](/docs/images/): the request for a picture.

@@ -44,7 +44,7 @@ curl -s http://127.0.0.1:8000/v1/tasks/ticket-routing \
 
 ## How do you alert on it?
 
-`GET /metrics` serves Prometheus text for certified tasks:
+Filter the server's Prometheus metrics to see individual certified tasks:
 
 ```bash
 curl -s http://127.0.0.1:8000/metrics | grep '^decisio_task_'
@@ -69,6 +69,8 @@ The only direct check that the promise holds on live traffic is to label a sampl
 - **To report without suspending**, certify with `"suspend_on_alert": false` in the `certify` block.
 
 ## What next
+
+- [Monitoring](/docs/monitoring/) for service metrics, dashboards and request logs.
 
 - [Certify answers](/docs/tasks/certify/): the promise these checks protect, and how to certify again.
 - [Operate](/docs/operating/): health, the exit code and what else to watch in production.

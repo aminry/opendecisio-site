@@ -481,6 +481,14 @@ export const plan = [
 
 	{ page: '/docs/releases/', n: 2, mode: 'verbatim', expect: 'uv run python -m decisio.serve.vllm_engine --base qwen3.6-35b-a3b', needs: 'an NVIDIA card, and for the container the NVIDIA Container Toolkit' },
 
+	// Monitoring: use the already-running CPU stand-in for both read-only endpoints.
+	{ page: '/docs/monitoring/', n: 1, mode: 'shown', expect: 'python -m decisio.serve.vllm_engine --metrics on', why: 'the default model requires an NVIDIA card; the CPU stand-in exercises the endpoints below' },
+	{ page: '/docs/monitoring/', n: 2, mode: 'run', expect: 'curl -fsS http://127.0.0.1:8000/metrics', assert(stdout) { if (!/^decisio_engine_alive 1(?:\.0)?$/m.test(stdout)) throw new Error('engine alive metric missing'); } },
+	{ page: '/docs/monitoring/', n: 3, mode: 'run', expect: 'curl -fsS http://127.0.0.1:8000/v1/metrics/summary', assert(stdout) { if (json(stdout).engine_alive !== true) throw new Error('summary engine not alive'); } },
+	{ page: '/docs/monitoring/', n: 4, mode: 'example', expect: 'scrape_configs:' },
+	{ page: '/docs/monitoring/', n: 5, mode: 'example', expect: '{' },
+	{ page: '/docs/monitoring/', n: 6, mode: 'example', expect: '{"endpoint":' },
+
 	// Shapes and recorded output.
 	{ page: '/docs/api/', n: 2, mode: 'example', expect: '{"model": "decisio-gemma-4-31b-it-letters",' },
 	// Move from System One: decisio's docs/migrating.md blocks, TypeSafe's SDK against the stand-in, then the two reads.

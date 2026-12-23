@@ -140,6 +140,8 @@ The Qwen listing, `aminroudaki/decisio`, needs Ollama 0.35.1 through 0.40.3; on 
 
 ## What next
 
+- [Monitoring](/docs/monitoring/) for service metrics, dashboards and request logs.
+
 - [Get started](/docs/#3-ask-your-first-question): send your first question and read the answer.
 - [Requirements and limits](/docs/limits/): every machine, the context length and what was measured on what.
 - [Teach a task](/docs/tasks/): teach a question you ask again and again, and certify its answers.

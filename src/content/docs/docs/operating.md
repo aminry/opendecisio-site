@@ -43,7 +43,7 @@ When its engine dies, the server exits with code 70 and leaves the restart to wh
 | Server time | the `x-decisio-server-ms` header | the server's time for the request, without the network |
 | Queueing | `wait` in the `x-decisio-stages` header | a growing `wait` is requests queueing behind the one engine |
 | What answered | the `x-decisio-tasks` and `x-decisio-adapter` headers | which taught task answered, and the adapter if the server serves one (`--adapter`) |
-| Certified tasks | `GET /metrics` | see [Watch for drift](/docs/tasks/drift/) |
+| Engine, service and certified tasks | `GET /metrics` | see [Monitoring](/docs/monitoring/) and [Watch for drift](/docs/tasks/drift/) |
 
 Ask one question and print what it cost:
 
@@ -55,7 +55,7 @@ curl -s -D - -o /dev/null http://127.0.0.1:8000/v1/systemone \
 ```
 
 - The server runs one engine; concurrent requests queue behind it and are answered in turn, first come, first served, with no queue limit. [Batch concurrent requests](/docs/concurrency/) scores the waiting ones together instead.
-- There are no engine metrics and no structured log: take latency and queueing from the headers, in your client or your proxy's log.
+- [Monitoring](/docs/monitoring/) covers service, engine, latency, feature and hardware metrics, with JSON request logs available via `--log-format json`.
 - After a deploy, read `/health` for the model, its checkpoint and revision, and `max_model_len` with its source.
 
 ## Respond to failures

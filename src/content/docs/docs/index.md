@@ -174,6 +174,8 @@ Choose the workflow for your task and include your hardware or endpoint in the p
 
 ## What next
 
+- [Monitoring](/docs/monitoring/) for service metrics, dashboards and request logs.
+
 - [Call it from your code](/docs/use-from/): typed questions from Python, JavaScript, TypeScript and frameworks.
 - [Choose a question type](/docs/concepts/questions/): add a yes or no question or an ordered score.
 - [Use the probabilities](/docs/concepts/probabilities/): decide when to route and when to review.

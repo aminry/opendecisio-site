@@ -94,6 +94,8 @@ After loading, retraining or changing an adapter, certify affected base tasks ag
 
 ## What next
 
+- [Monitoring](/docs/monitoring/) for service metrics, dashboards and request logs.
+
 - [Server flags](/docs/flags/#every-flag): `--adapter` and `--adapter-temperatures` in full.
 - [The HTTP API](/docs/api/): the `adapter` field and its errors.
 - [Certify answers](/docs/tasks/certify/): certify a task again on the new setup.

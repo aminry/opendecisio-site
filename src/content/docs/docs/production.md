@@ -82,6 +82,8 @@ Choose its memory budget before starting another process that needs the same mem
 
 ## What next
 
+- [Monitoring](/docs/monitoring/) for service metrics, dashboards and request logs.
+
 - [Certify answers](/docs/tasks/certify/): what a certificate covers, and how to keep it valid.
 - [Operate](/docs/operating/): watch the server and secure it.
 - [Requirements and limits](/docs/limits/): the machine and the longest text.

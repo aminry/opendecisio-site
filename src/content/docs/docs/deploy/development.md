@@ -52,6 +52,8 @@ The site checks every one of its commands this way.
 
 ## What next
 
+- [Monitoring](/docs/monitoring/) for service metrics, dashboards and request logs.
+
 - [On a cloud GPU](/docs/deploy/cloud-gpu/): serve the default model, Gemma 4 31B, for real answers.
 - [On a Mac or a laptop](/docs/deploy/mac/): run a real model on Apple silicon or with Ollama.
 - [Call it from your code](/docs/use-from/): the same request from your language.

@@ -222,7 +222,10 @@ The body names what is running; it can gain fields between releases.
 | `image_engine` | Image engine when configured |
 | `reason`, `exit_code` | Failure details when the engine is dead |
 
-`GET /metrics` returns Prometheus text for certified tasks.
+`GET /metrics` returns Prometheus metrics for service, engine, features, hardware and certified tasks.
+`GET /v1/metrics/summary` returns recent latency, feature, cache and engine statistics as JSON.
+
+See [Monitoring](/docs/monitoring/) for setup, settings and metric names.
 See [Operate](/docs/operating/) for supervision and latency headers, and [Watch for drift](/docs/tasks/drift/) for task metrics.
 
 <span id="where-this-route-differs-from-system-one"></span>
