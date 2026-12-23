@@ -224,6 +224,7 @@ The body names what is running; it can gain fields between releases.
 
 `GET /metrics` returns Prometheus metrics for service, engine, features, hardware and certified tasks.
 `GET /v1/metrics/summary` returns recent latency, feature, cache and engine statistics as JSON.
+
 See [Monitoring](/docs/monitoring/) for setup, settings and metric names.
 See [Operate](/docs/operating/) for supervision and latency headers, and [Watch for drift](/docs/tasks/drift/) for task metrics.
 
