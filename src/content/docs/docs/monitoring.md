@@ -56,7 +56,9 @@ Start here after a deployment or when callers see errors.
 
 The `route` label is `text`, `image` or `none`.
 A value of `none` covers requests without a selected decision route, such as health, registration and monitoring requests or early refusals.
-The dashboard calls that route `other`.
+
+The **Requests per second** and **Latency p50/p95** panels show that route as `other`.
+The latency panel labels each line with its route and percentile, such as `text p95`.
 
 ### Latency
 
@@ -223,13 +225,28 @@ rule_files:
 In Grafana, add your Prometheus data source, open Dashboards and choose Import.
 Download the [dashboard JSON](https://github.com/aminry/decisio/blob/v0.65.0/docs/monitoring/grafana-decisio.json), upload it and select your Prometheus data source.
 
-<a href="/media/grafana-monitoring.webp"><img src="/media/grafana-monitoring.webp" width="1600" height="2808" loading="lazy" alt="Live Grafana dashboard with request rate, latency, stage timings, queue, errors, feature use, cache, GPU readings, suspended tasks and process memory." /></a>
+<a href="/media/grafana-monitoring.webp"><img src="/media/grafana-monitoring.webp" width="1600" height="2960" loading="lazy" alt="Live Grafana dashboard with request rate, latency percentiles, stage timings, engine queue, Alive status, errors, question rate, cumulative feature bars, cache hit ratio, GPU readings, KV cache, no suspended certificates, one suspended table, process RSS and a shared store marked Not configured." /></a>
 
-::source[Live Grafana capture from decisio monitoring, 2026-12-22. Legends containing instance labels are obscured.]
+::source[Live Grafana capture from decisio 0.65.0 monitoring, 2026-12-22.]
+
+In this capture, one fast table was suspended, which the Suspended tables tile shows in red.
 
 Open the image for a closer view.
-The supplied dashboard shows feature answers since startup and omits the frequently counted `calculator_declined` series from that panel so other features remain visible.
-The series is still available in Prometheus, and the shared-store stat displays `Not configured` when the store metric is absent.
+Start with **Requests per second**, **Latency p50/p95**, **Stages p95** and **Engine queue** to see traffic and where requests wait.
+The **Engine alive** stat shows `Alive` or `Down`, and **Errors** shows error rates by reason.
+
+The **Feature answers since start** panel is a horizontal bar list of cumulative answer counts.
+It omits the frequently counted `calculator_declined` series so other features remain visible.
+That series remains available in Prometheus.
+
+**Questions** shows the question rate by type, and **Cache hit ratio** shows the share of prompt tokens reported as cached.
+
+The **GPU utilization**, **GPU memory**, **GPU temperature** and **GPU power** panels identify each device by its GPU number.
+**KV cache** shows occupancy by engine, and **Process RSS** shows the server's resident memory.
+
+**Suspended certificates** and **Suspended tables** display `None` when their counts are zero.
+The **Shared store** stat shows `Reachable` or `Unavailable` according to the reported store state.
+It displays `Not configured` when the store metric is absent.
 
 ## Alerts
 
