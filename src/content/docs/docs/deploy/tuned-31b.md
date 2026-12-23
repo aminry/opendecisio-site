@@ -79,6 +79,8 @@ Against Decisio v3 on one RTX PRO 6000, one request at a time, the 31B costs abo
 
 ## What next
 
+- [Monitoring](/docs/monitoring/) for service metrics, dashboards and request logs.
+
 - [Teach a task](/docs/tasks/): fit your own task on Decisio 31B.
 - [Exact arithmetic](/docs/calculator/): what the calculator adds to bills, invoices, payslips and dates.
 - [Choosing a model](/docs/bases/): the untrained models and their flavors.

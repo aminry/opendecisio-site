@@ -71,6 +71,7 @@ export const docsGroups = [
 		collapsed: true,
 		items: [
 			{ slug: 'docs/operating', label: 'Operate', shape: 'guide' },
+			{ slug: 'docs/monitoring', label: 'Monitoring', shape: 'reference' },
 			{ slug: 'docs/production', label: 'Set up for production', shape: 'reference' },
 			{ slug: 'docs/scale', label: 'Scale', shape: 'guide' },
 			{ slug: 'docs/concurrency', label: 'Batch concurrent requests', shape: 'guide' },

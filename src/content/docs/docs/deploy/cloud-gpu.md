@@ -100,6 +100,8 @@ On Kubernetes, one GPU, the weights on a volume, and `/health` as the startup an
 
 ## What next
 
+- [Monitoring](/docs/monitoring/) for service metrics, dashboards and request logs.
+
 - [With Docker](/docs/deploy/docker/): the same server from the release image, with Compose.
 - [Requirements and limits](/docs/limits/): every machine, the context length and what was measured on what.
 - [Operate](/docs/operating/): health, monitoring and what to watch in production.

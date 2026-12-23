@@ -40,6 +40,7 @@ The current release is read from `upstream.json`.
 | `/docs/measured/` | What was measured on what |
 | `/docs/migrating/` | Move from System One |
 | `/docs/operating/` | Operate |
+| `/docs/monitoring/` | Monitoring |
 | `/docs/production/` | Set up for production |
 | `/docs/releases/` | Release notes |
 | `/docs/scale/` | Scale |

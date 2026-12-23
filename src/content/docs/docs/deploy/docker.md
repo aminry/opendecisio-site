@@ -88,6 +88,8 @@ This builds the image from decisio's own `Dockerfile` and `compose.yaml`, with n
 
 ## What next
 
+- [Monitoring](/docs/monitoring/) for service metrics, dashboards and request logs.
+
 - [On a cloud GPU](/docs/deploy/cloud-gpu/): the same server without a container, under systemd or Kubernetes.
 - [Requirements and limits](/docs/limits/): every machine, the context length and what was measured on what.
 - [Operate](/docs/operating/): health, monitoring and what to watch in production.
