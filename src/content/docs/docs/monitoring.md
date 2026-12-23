@@ -298,7 +298,7 @@ Both monitoring endpoints require no credentials, so restrict access to your mon
 These endpoints belong to the decisio server described in this guide.
 
 - On a Mac, vLLM and NVML GPU series are absent, while MLX allocation, unified memory and process readings are available.
-- A second image engine does not register its own native vLLM metrics because vLLM replaces the previous engine's registry entries.
+- When text and image engines run separately, only the primary engine registers native vLLM metrics because vLLM replaces the previous engine’s registry entries.
 - Tensor-parallel ranks report aggregate engine statistics, while each physical GPU visible to NVML has its own hardware readings.
 - A hardware field is omitted when the device cannot report it.
 - Stages and queue depth appear only when the engine or serving path measures them.
