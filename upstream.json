@@ -1,7 +1,7 @@
 {
   "repository": "aminry/decisio",
-  "tag": "v0.65.0",
-  "commit": "17ad840c25519a08edb569835f4fe3780a112e68",
-  "image": "ghcr.io/aminry/decisio@sha256:1745623495453ba9c41fa871115db70212921bb1657ff93f511ba558d4b3f61b",
-  "tableImage": "ghcr.io/aminry/decisio@sha256:bef6329b45878a31feab28c7373ed8b3b3641a4e56c96a12b3807bb085613b3c"
+  "tag": "v0.66.0",
+  "commit": "22c1abc583c340f96a76675263d062db7e357414",
+  "image": "ghcr.io/aminry/decisio@sha256:f01faadc9536eb553cc4ae08b84c8153ee8378a86a2aef71bef7dea1ba19d183",
+  "tableImage": "ghcr.io/aminry/decisio@sha256:fcee323a3415314d12acabdb2c69d6564208ab56e409fa143a21c3ac23e82e57"
 }

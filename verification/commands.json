@@ -1,30 +1,30 @@
 {
-	"tag": "v0.65.0",
-	"commit": "17ad840c25519a08edb569835f4fe3780a112e68",
-	"date": "2026-12-23",
-	"runner": "darwin-arm64",
+	"tag": "v0.66.0",
+	"commit": "22c1abc583c340f96a76675263d062db7e357414",
+	"date": "2026-12-25",
+	"runner": "linux-x64",
 	"blocks": {
 		"87cf43477ec84dea": {
 			"status": "shown",
 			"why": "personal installation changes your own skill directory; the package tests exercise user scope in isolated homes"
 		},
-		"33f10b842edb5548": {
+		"0764af7ca95129de": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
 			"note": "the clone is the pinned release, as the check has it; the install and the server start"
 		},
 		"8f11af2eabc6bbfe": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
 			"stdout": "{\n \"ok\": true,\n \"base\": \"qwen3.6-35b-a3b\"\n}",
 			"trimmed": true
 		},
 		"8f3660795cc9c978": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
 			"note": "the answers are the stand-in's, not the default model's"
 		},
 		"5698cbe5c5a0f1c8": {
@@ -32,8 +32,8 @@
 		},
 		"101554bb804ef889": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
 			"note": "the answer is the stand-in's, not a model-quality measurement"
 		},
 		"da8897d1117f1d9f": {
@@ -41,8 +41,8 @@
 		},
 		"6d6e75ce38e8e3b5": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
 			"note": "the answer is the stand-in's, not a model-quality measurement"
 		},
 		"90a3d30635c157ef": {
@@ -50,45 +50,45 @@
 		},
 		"25a39b2b77f85c16": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
 			"note": "the answers are the stand-in's, not the default model's"
 		},
 		"90b13e10044eeac3": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
 			"note": "the answers are the stand-in's, not the default model's"
 		},
 		"aa0e9055672c7f29": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
 			"note": "with TypeSafe's Python SDK 0.7.2, the version the page names"
 		},
 		"a998f9b93c821e60": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
 			"runtime": "node v22.24.0",
 			"note": "the answers are the stand-in's, not the default model's"
 		},
 		"f5693561afedf502": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
 			"runtime": "node v22.24.0",
 			"note": "the answers are the stand-in's, not the default model's"
 		},
 		"4a4acf27add92e82": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23"
+			"tag": "v0.66.0",
+			"date": "2026-12-25"
 		},
 		"b8b87bd11208dbf6": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
 			"note": "with langchain-typesafe 0.0.1a3, the version the page names"
 		},
 		"a920b699008ced94": {
@@ -105,39 +105,39 @@
 		},
 		"4d1a31105a234994": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
 			"note": "with pipecat-ai 1.12.0, the version the page names"
 		},
 		"3c0166dc27189fc1": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
-			"stdout": "answers: 50\nserver ms: 6831.1"
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
+			"stdout": "answers: 50\nserver ms: 34937.6"
 		},
 		"72182c644904351a": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
 			"stdout": "options answered: 120"
 		},
 		"020e37d4612cef85": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
-			"stdout": "first question: 200.5 ms\na different question about the same text: 216.1 ms"
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
+			"stdout": "first question: 685.8 ms\na different question about the same text: 702.2 ms"
 		},
 		"f88514bde0c31e5b": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
 			"stdout": "{\n \"id\": \"ticket-routing\",\n \"n_examples\": 120,\n \"calibration\": {\n  \"applied\": false,\n  \"reason\": \"cross-validation on the labelled examples does not show a clear gain\"\n },\n \"head\": {\n  \"applied\": true,\n  \"reason\": \"cross-validated gain\"\n }\n}",
 			"trimmed": true
 		},
 		"ce980db4b26b4b6e": {
 			"status": "example"
 		},
-		"c2b0b2d5ae37d294": {
+		"67742a58c0bc1e17": {
 			"status": "shown",
 			"why": "it needs Linux with one NVIDIA card, which this check does not have"
 		},
@@ -179,8 +179,8 @@
 		},
 		"db49b9e27d64e082": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
 			"stdout": "to a person, billing suggested"
 		},
 		"ac16c6ac0e4ef20a": {
@@ -189,8 +189,8 @@
 		},
 		"2a3b6cec012157ab": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
 			"stdout": "ask"
 		},
 		"40625e2debbf2061": {
@@ -199,8 +199,8 @@
 		},
 		"d0f0b1ea496d0f7c": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
 			"stdout": "to a maintainer, bug suggested"
 		},
 		"7ab89823539697ec": {
@@ -209,8 +209,8 @@
 		},
 		"f1c22df8be7e47f2": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
 			"stdout": "to a moderator"
 		},
 		"a86b299cccbff2bb": {
@@ -219,8 +219,8 @@
 		},
 		"68ddbf1c068fbd58": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
 			"stdout": "to a larger model or a person"
 		},
 		"2dc39729940ae211": {
@@ -229,8 +229,8 @@
 		},
 		"728418219caf3a0e": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
 			"stdout": "to a person"
 		},
 		"ff2de0a0835ae72f": {
@@ -239,57 +239,57 @@
 		},
 		"f6db6123f6c620a4": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23"
+			"tag": "v0.66.0",
+			"date": "2026-12-25"
 		},
 		"886fa7f7cc2d6a6c": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
-			"stdout": "x-decisio-server-ms: 137.1\nx-decisio-route: text\nx-decisio-stages: prepare=0.3;warm=0.0;engine=136.5;wait=0.0",
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
+			"stdout": "x-decisio-server-ms: 679.2\nx-decisio-route: text\nx-decisio-stages: prepare=0.6;warm=0.0;engine=678.1;wait=0.0",
 			"trimmed": true
 		},
 		"cebbdb4a5cd60b45": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
-			"stdout": "200\n{\"enabled\":true,\"head_engine\":true,\"fingerprint\":\"{\\\"desnake_labels\\\": true, \\\"hide_index_keys\\\": true, \\\"model\\\": \\\"Qwen3-0.6B-Base\\\", \\\"pad_to\\\": \\\"block\\\", \\\"pad_where\\\": \\\"front\\\", \\\"prompt_format\\\": {\\\"slot\\\": \\\"prefill\\\", \\\"tail\\\": \\\"spaced\\\", \\\"variants\\\": \\\"single\\\"}, \\\"served_name\\\": \\\"decisio-qwen3.6-35b-a3b-letters\\\"}\",\"store\":{\"saved_to\":{\"backend\":\"dir\",\"path\":\"decisio-tasks\"},\"readout\":{\"loaded\":1,\"applied\":1,\"other_stack\":0},\"abstention\":{\"loaded\":0,\"applied\":0,\"other_model\":0},\"at_start\":{\"saved_to\":{\"backend\":\"dir\",\"path\":\"decisio-tasks\"},\"from_dir\":{\"readout\":0,\"abstention\":0},\"from_file\":{\"readout\":0,\"abstention\":0},\"usable\":0}},\"tasks\":[{\"format\":\"decisio-task/1\",\"id\":\"ticket-routing\",\"key\":\"090e8cdb70d68b239d07a0dda892976980e4bc669a722b37a24ecfd58fa94368\",\"type\":\"choice\",\"options\":[\"billing\",\"refund\",\"payment_failed\",\"login\",\"password_reset\",\"account_closure\",\"bug\",\"feature_request\",\"performance\",\"data_export\",\"integration\",\"device_delivery\"],\"fingerprint\":\"{\\\"desnake_labels\\\": true, \\\"hide_index_keys\\\": true, \\\"model\\\": \\\"Qwen3-0.6B-Base\\\", \\\"pad_to\\\": \\\"block\\\", \\\"pad_where\\\": \\\"front\\\", \\\"prompt_format\\\": {\\\"slot\\\": \\\"prefill\\\", \\\"tail\\\": \\\"spaced\\\", \\\"variants\\\": \\\"single\\\"}, \\\"served_name\\\": \\\"decisio-qwen3.6-35b-a3b-letters\\\"}\",\"calibration\":{\"format\":\"decisio-task-prior/1\",\"task_id\":\"ticket-routing\",\"fingerprint\":\"{\\\"desnake_labels\\\": true, \\\"hide_index_keys\\\": true, \\\"model\\\": \\\"Qwen3-0.6B-Base\\\", \\\"pad_to\\\": \\\"block\\\", \\\"pad_where\\\": \\\"front\\\", \\\"prompt_format\\\": {\\\"slot\\\": \\\"prefill\\\", \\\"tail\\\": \\\"spaced\\\", \\\"variants\\\": \\\"single\\\"}, \\\"served_name\\\": \\\"decisio-qwen3.6-35b-a3b-letters\\\"}\",\"K\":12,\"n_examples\":120,\"bias\":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],\"applied\":false,\"temperature\":1.37,\"cv_logloss_plain\":2.40036,\"cv_logloss_fitted\":2.37137,\"cv_acc_plain\":0.2667,\"cv_acc_fitted\":0.2583,\"cv_t\":-2.306,\"reason\":\"cross-validation on the labelled examples does not show a clear gain\",\"inputs_sha256\":\"8057dc214755351178a2e33ab3ca8316d7fc3f8a55c487a6914d33e05524918d\"},\"head\":{\"format\":\"decisio-intent-head/1\",\"task_id\":\"ticket-routing\",\"fingerprint\":\"{\\\"desnake_labels\\\": true, \\\"hide_index_keys\\\": true, \\\"model\\\": \\\"Qwen3-0.6B-Base\\\", \\\"pad_to\\\": \\\"block\\\", \\\"pad_where\\\": \\\"front\\\", \\\"prompt_format\\\": {\\\"slot\\\": \\\"prefill\\\", \\\"tail\\\": \\\"spaced\\\", \\\"variants\\\": \\\"single\\\"}, \\\"served_name\\\": \\\"decisio-qwen3.6-35b-a3b-letters\\\"}\",\"K\":12,\"options\":[\"billing\",\"refund\",\"payment_failed\",\"login\",\"password_reset\",\"account_closure\",\"bug\",\"feature_request\",\"performance\",\"data_export\",\"integration\",\"device_delivery\"],\"options_sha256\":\"c1cc9a5d741840dd23eeb3146aa445f21e69a31bdc98652e24b614499129229e\",\"n_examples\":120,\"min_per_option\":10,\"applied\":true,\"cv_logloss\":{\"none\":2.42554,\"100.0\":2.42214,\"10.0\":2.39179,\"1.0\":2.11252,\"0.1\":1.00911,\"0.01\":0.45439,\"0.001\":0.28943,\"0.0001\":0.23452},\"temperature\":0.766363,\"temperature_cv\":{\"n\":120,\"log_loss\":{\"without\":0.23452,\"with\":0.22105},\"ece\":{\"without\":0.01955,\"with\":0.02235}},\"lambda\":0.0001,\"reason\":\"cross-validated gain\",\"A\":{\"shape\":[1024,12]},\"c\":{\"shape\":[12]},\"inputs_sha256\":\"fcb88257edc9ca4e7ee436559a62d9832ae176760833144d2996cf37049e846c\"},\"head_v2\":{\"format\":\"decisio-residual-head/1\",\"applied\":false,\"layer\":36,\"fingerprint\":\"{\\\"desnake_labels\\\": true, \\\"hide_index_keys\\\": true, \\\"model\\\": \\\"Qwen3-0.6B-Base\\\", \\\"pad_to\\\": \\\"block\\\", \\\"pad_where\\\": \\\"front\\\", \\\"prompt_format\\\": {\\\"slot\\\": \\\"prefill\\\", \\\"tail\\\": \\\"spaced\\\", \\\"variants\\\": \\\"single\\\"}, \\\"served_name\\\": \\\"decisio-qwen3.6-35b-a3b-letters\\\"}\",\"task_id\":\"ticket-routing\",\"K\":12,\"reason\":\"the residual head is tested on Gemma 4 12B only; this server runs qwen3.6-35b-a3b\"},\"n_examples\":120,\"n_request\":120,\"per_option_min\":10}]}"
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
+			"stdout": "200\n{\"enabled\":true,\"head_engine\":true,\"fingerprint\":\"{\\\"desnake_labels\\\": true, \\\"hide_index_keys\\\": true, \\\"model\\\": \\\"Qwen3-0.6B-Base\\\", \\\"pad_to\\\": \\\"block\\\", \\\"pad_where\\\": \\\"front\\\", \\\"prompt_format\\\": {\\\"slot\\\": \\\"prefill\\\", \\\"tail\\\": \\\"spaced\\\", \\\"variants\\\": \\\"single\\\"}, \\\"served_name\\\": \\\"decisio-qwen3.6-35b-a3b-letters\\\"}\",\"store\":{\"saved_to\":{\"backend\":\"dir\",\"path\":\"decisio-tasks\"},\"readout\":{\"loaded\":1,\"applied\":1,\"other_stack\":0},\"abstention\":{\"loaded\":0,\"applied\":0,\"other_model\":0},\"at_start\":{\"saved_to\":{\"backend\":\"dir\",\"path\":\"decisio-tasks\"},\"from_dir\":{\"readout\":0,\"abstention\":0},\"from_file\":{\"readout\":0,\"abstention\":0},\"usable\":0}},\"tasks\":[{\"format\":\"decisio-task/1\",\"id\":\"ticket-routing\",\"key\":\"090e8cdb70d68b239d07a0dda892976980e4bc669a722b37a24ecfd58fa94368\",\"type\":\"choice\",\"options\":[\"billing\",\"refund\",\"payment_failed\",\"login\",\"password_reset\",\"account_closure\",\"bug\",\"feature_request\",\"performance\",\"data_export\",\"integration\",\"device_delivery\"],\"fingerprint\":\"{\\\"desnake_labels\\\": true, \\\"hide_index_keys\\\": true, \\\"model\\\": \\\"Qwen3-0.6B-Base\\\", \\\"pad_to\\\": \\\"block\\\", \\\"pad_where\\\": \\\"front\\\", \\\"prompt_format\\\": {\\\"slot\\\": \\\"prefill\\\", \\\"tail\\\": \\\"spaced\\\", \\\"variants\\\": \\\"single\\\"}, \\\"served_name\\\": \\\"decisio-qwen3.6-35b-a3b-letters\\\"}\",\"calibration\":{\"format\":\"decisio-task-prior/1\",\"task_id\":\"ticket-routing\",\"fingerprint\":\"{\\\"desnake_labels\\\": true, \\\"hide_index_keys\\\": true, \\\"model\\\": \\\"Qwen3-0.6B-Base\\\", \\\"pad_to\\\": \\\"block\\\", \\\"pad_where\\\": \\\"front\\\", \\\"prompt_format\\\": {\\\"slot\\\": \\\"prefill\\\", \\\"tail\\\": \\\"spaced\\\", \\\"variants\\\": \\\"single\\\"}, \\\"served_name\\\": \\\"decisio-qwen3.6-35b-a3b-letters\\\"}\",\"K\":12,\"n_examples\":120,\"bias\":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],\"applied\":false,\"temperature\":1.37,\"cv_logloss_plain\":2.40036,\"cv_logloss_fitted\":2.37137,\"cv_acc_plain\":0.2667,\"cv_acc_fitted\":0.2583,\"cv_t\":-2.306,\"reason\":\"cross-validation on the labelled examples does not show a clear gain\",\"inputs_sha256\":\"0ad18e58d2e00c87c61bd8cd5e96b7e295c266c073764d594f06b63def5c6f1a\"},\"head\":{\"format\":\"decisio-intent-head/1\",\"task_id\":\"ticket-routing\",\"fingerprint\":\"{\\\"desnake_labels\\\": true, \\\"hide_index_keys\\\": true, \\\"model\\\": \\\"Qwen3-0.6B-Base\\\", \\\"pad_to\\\": \\\"block\\\", \\\"pad_where\\\": \\\"front\\\", \\\"prompt_format\\\": {\\\"slot\\\": \\\"prefill\\\", \\\"tail\\\": \\\"spaced\\\", \\\"variants\\\": \\\"single\\\"}, \\\"served_name\\\": \\\"decisio-qwen3.6-35b-a3b-letters\\\"}\",\"K\":12,\"options\":[\"billing\",\"refund\",\"payment_failed\",\"login\",\"password_reset\",\"account_closure\",\"bug\",\"feature_request\",\"performance\",\"data_export\",\"integration\",\"device_delivery\"],\"options_sha256\":\"c1cc9a5d741840dd23eeb3146aa445f21e69a31bdc98652e24b614499129229e\",\"n_examples\":120,\"min_per_option\":10,\"applied\":true,\"cv_logloss\":{\"none\":2.42554,\"100.0\":2.42214,\"10.0\":2.39179,\"1.0\":2.11252,\"0.1\":1.00911,\"0.01\":0.45439,\"0.001\":0.28943,\"0.0001\":0.23453},\"temperature\":0.766388,\"temperature_cv\":{\"n\":120,\"log_loss\":{\"without\":0.23453,\"with\":0.22105},\"ece\":{\"without\":0.01955,\"with\":0.02235}},\"lambda\":0.0001,\"reason\":\"cross-validated gain\",\"A\":{\"shape\":[1024,12]},\"c\":{\"shape\":[12]},\"inputs_sha256\":\"d1dcbc42847fd88f6e114981aab6416aa9859a3cbf4cc4ac76a2c1675c0359ba\"},\"head_v2\":{\"format\":\"decisio-residual-head/1\",\"applied\":false,\"layer\":36,\"fingerprint\":\"{\\\"desnake_labels\\\": true, \\\"hide_index_keys\\\": true, \\\"model\\\": \\\"Qwen3-0.6B-Base\\\", \\\"pad_to\\\": \\\"block\\\", \\\"pad_where\\\": \\\"front\\\", \\\"prompt_format\\\": {\\\"slot\\\": \\\"prefill\\\", \\\"tail\\\": \\\"spaced\\\", \\\"variants\\\": \\\"single\\\"}, \\\"served_name\\\": \\\"decisio-qwen3.6-35b-a3b-letters\\\"}\",\"task_id\":\"ticket-routing\",\"K\":12,\"reason\":\"the residual head is tested on Gemma 4 12B only; this server runs qwen3.6-35b-a3b\"},\"n_examples\":120,\"n_request\":120,\"per_option_min\":10}]}"
 		},
 		"3208b474e79319f8": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
 			"stdout": "{\n \"mode\": \"serial\"\n}"
 		},
-		"354db718dfcf8ea9": {
+		"d35af390ac9daa30": {
 			"status": "shown",
 			"why": "it needs Linux with one NVIDIA card, which this check does not have"
 		},
-		"669c830f3c5195b4": {
+		"625d805a10519d7f": {
 			"status": "shown",
 			"why": "it needs Linux with one NVIDIA card and room for 22 GB of bf16 weights, which this check does not have"
 		},
-		"0117fba8426e64e5": {
+		"173d7fc6f0e2abd5": {
 			"status": "shown",
 			"why": "it needs Linux with an NVIDIA card that supports FP8, which this check does not have"
 		},
-		"22ec58a1b49953b4": {
+		"2bfa50c536519a30": {
 			"status": "shown",
 			"why": "it needs a Mac with Apple silicon, which this check does not have"
 		},
-		"acef53391581495f": {
+		"b9612e37924855f9": {
 			"status": "shown",
 			"why": "it needs Linux with an NVIDIA card that supports FP8 and room for 33 GB of weights, which this check does not have"
 		},
-		"ac5f5b3c26598e39": {
+		"6d262720536ebe47": {
 			"status": "shown",
 			"why": "it needs a Mac with Apple silicon and 64 GB, which this check does not have"
 		},
-		"d901915631e86421": {
+		"11e97a2a1eef603c": {
 			"status": "shown",
 			"why": "it needs Linux with one NVIDIA card and room for 9.3 GB of bf16 weights, which this check does not have"
 		},
-		"5ff9f74937b02032": {
+		"aecf06f9c9fe9159": {
 			"status": "shown",
 			"why": "it needs a Mac with Apple silicon, which this check does not have"
 		},
@@ -321,17 +321,17 @@
 		},
 		"5a3798025c8159b5": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
 			"stdout": "{\n \"value\": \"plain\",\n \"why\": \"the default of the base\",\n \"default\": \"plain\",\n \"held_by\": [],\n \"notes\": []\n}"
 		},
 		"19268eb059d77d24": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
-			"stdout": "{\n \"model\": \"decisio-qwen3.6-35b-a3b-letters\",\n \"answers\": {\n  \"urgent\": {\n   \"type\": \"noul\",\n   \"noul\": 0.5064793666503382\n  }\n },\n \"usage\": {\n  \"input_tokens\": 45,\n  \"output_tokens\": 1\n }\n}"
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
+			"stdout": "{\n \"model\": \"decisio-qwen3.6-35b-a3b-letters\",\n \"answers\": {\n  \"urgent\": {\n   \"type\": \"noul\",\n   \"noul\": 0.5064799997938652\n  }\n },\n \"usage\": {\n  \"input_tokens\": 45,\n  \"output_tokens\": 1\n }\n}"
 		},
-		"5e1f7c49157f9dc9": {
+		"d80820693a02aa2e": {
 			"status": "shown",
 			"why": "it needs Linux with one NVIDIA card, which this check does not have"
 		},
@@ -345,7 +345,7 @@
 			"status": "shown",
 			"why": "it needs a model whose repository records the calculator format, such as Decisio v3, on a GPU or a Mac; the CPU development model records none"
 		},
-		"e88bf9545c2a6345": {
+		"00591b4c329aca2f": {
 			"status": "shown",
 			"why": "it needs Linux with one NVIDIA card, which this check does not have"
 		},
@@ -355,17 +355,17 @@
 		},
 		"87ba75daed54b929": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
 			"stdout": "{\n \"default\": false,\n \"factor\": 1.0,\n \"budget\": 512,\n \"requests\": 0,\n \"questions\": 0,\n \"unavailable\": 0,\n \"tokens\": 0,\n \"ms\": 0.0\n}"
 		},
 		"9c604218bbea81c7": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
 			"stdout": "{\n \"temperatures\": {\n  \"choice\": 2.141,\n  \"noul\": 3.075,\n  \"score\": 4.185\n },\n \"choice_bands\": {\n  \"2-10\": 1.9,\n  \"11-26\": 2.6,\n  \"27-255\": 3.1\n },\n \"think_temperatures\": {},\n \"layout\": null,\n \"fit\": null,\n \"file\": \"decisio_adapter.json\"\n}"
 		},
-		"70d0f95051531de1": {
+		"08dfa6ccb3f9d936": {
 			"status": "shown",
 			"why": "it needs Linux with one NVIDIA card and a LoRA adapter, which this check does not have"
 		},
@@ -383,24 +383,24 @@
 		},
 		"8d3fec404adc4b9c": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
-			"stdout": "0.65.0"
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
+			"stdout": "0.66.0"
 		},
 		"b1b57b2e75a2a8d6": {
 			"status": "example"
 		},
 		"8c2a5b518155ccb3": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
-			"stdout": "120 examples, 12 labels, 10 to 10 per label\ntask 'ticket-routing': 120 examples, 12 options, at least 10 per option, registered in 56 s\n  calibration: not applied (cross-validation on the labelled examples does not show a clear gain); cross-validated log loss 2.40036 -> 2.37137, accuracy 0.2667 -> 0.2583\n  head: applied (cross-validated gain); penalty 0.0001; cross-validated log loss by penalty {\"none\": 2.42554, \"100.0\": 2.42214, \"10.0\": 2.39179, \"1.0\": 2.11252, \"0.1\": 1.00911, \"0.01\": 0.45439, \"0.001\": 0.28943, \"0.0001\": 0.23452}"
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
+			"stdout": "120 examples, 12 labels, 10 to 10 per label\ntask 'ticket-routing': 120 examples, 12 options, at least 10 per option, registered in 314 s\n  calibration: not applied (cross-validation on the labelled examples does not show a clear gain); cross-validated log loss 2.40036 -> 2.37137, accuracy 0.2667 -> 0.2583\n  head: applied (cross-validated gain); penalty 0.0001; cross-validated log loss by penalty {\"none\": 2.42554, \"100.0\": 2.42214, \"10.0\": 2.39179, \"1.0\": 2.11252, \"0.1\": 1.00911, \"0.01\": 0.45439, \"0.001\": 0.28943, \"0.0001\": 0.23453}"
 		},
 		"065093b062639c13": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
-			"stdout": "My card keeps getting declined when I renew.\n  choice payment_failed; x-decisio-tasks: ticket-routing; route text, 225.2 ms\n  payment_failed 1.000, bug 0.000, billing 0.000"
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
+			"stdout": "My card keeps getting declined when I renew.\n  choice payment_failed; x-decisio-tasks: ticket-routing; route text, 1293.5 ms\n  payment_failed 1.000, bug 0.000, billing 0.000"
 		},
 		"c89c894c0355c141": {
 			"status": "shown",
@@ -408,20 +408,20 @@
 		},
 		"90faef1641a6f6fa": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
 			"note": "on the stand-in started with --tasks-dir decisio-tasks, after the task above was registered",
 			"stdout": "{\n \"saved_to\": {\n  \"backend\": \"dir\",\n  \"path\": \"decisio-tasks\"\n },\n \"readout\": {\n  \"loaded\": 1,\n  \"applied\": 1,\n  \"other_stack\": 0\n },\n \"abstention\": {\n  \"loaded\": 0,\n  \"applied\": 0,\n  \"other_model\": 0\n },\n \"at_start\": {\n  \"saved_to\": {\n   \"backend\": \"dir\",\n   \"path\": \"decisio-tasks\"\n  },\n  \"from_dir\": {\n   \"readout\": 0,\n   \"abstention\": 0\n  },\n  \"from_file\": {\n   \"readout\": 0,\n   \"abstention\": 0\n  },\n  \"usable\": 0\n }\n}"
 		},
 		"3ef7d4649178b987": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23"
+			"tag": "v0.66.0",
+			"date": "2026-12-25"
 		},
 		"4748d632bd74918c": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
 			"stdout": "{\n \"alpha\": 0.05,\n \"n\": 60,\n \"threshold\": null,\n \"certified_n\": 0,\n \"errors_at_threshold\": null,\n \"summary\": \"Nothing is certified: on the 60 held-out examples no confidence threshold keeps the wrong answers above it at 5% or fewer with probability 90%. The task works as before, and every answer carries certified: false. (Without the bound, 57% of the examples would have met 5% on these examples themselves; that is not a promise.) Warning: This task has no option for a message that fits none of its labels (such as 'other' or 'out of scope'), so such a message gets a wrong answer that can be certified. Add one, or rely on the traffic monitor, which watches the answer mix and the confidences.\"\n}"
 		},
 		"9eca42946bd8d24f": {
@@ -432,49 +432,49 @@
 		},
 		"ef2912eee837d05a": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
 			"stdout": "escalate: the likeliest is access at 0.509"
 		},
 		"bb17b0196b886334": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
 			"stdout": "{\n \"state\": \"ok\",\n \"text\": \"ok\"\n}"
 		},
 		"dbc9e6843b4e4fdd": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
-			"stdout": "decisio_task_state{task=\"ticket-routing\",state=\"ok\"} 1\ndecisio_task_state{task=\"ticket-routing\",state=\"traffic_changed\"} 0\ndecisio_task_state{task=\"ticket-routing\",state=\"suspended\"} 0\ndecisio_task_answers_total{task=\"ticket-routing\"} 0\ndecisio_task_certified_answers_total{task=\"ticket-routing\"} 0\ndecisio_task_mix_alerts_total{task=\"ticket-routing\"} 0\ndecisio_task_window_answers{task=\"ticket-routing\"} 0\ndecisio_task_mix_line{task=\"ticket-routing\"} 0.31470133333333256\ndecisio_task_confidence_statistic{task=\"ticket-routing\"} 0.0\ndecisio_task_confidence_limit{task=\"ticket-routing\"} 8.979853946498896\ndecisio_task_confidence_alerts_total{task=\"ticket-routing\"} 0",
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
+			"stdout": "decisio_task_state{task=\"ticket-routing\",state=\"ok\"} 1\ndecisio_task_state{task=\"ticket-routing\",state=\"traffic_changed\"} 0\ndecisio_task_state{task=\"ticket-routing\",state=\"suspended\"} 0\ndecisio_task_answers_total{task=\"ticket-routing\"} 0\ndecisio_task_certified_answers_total{task=\"ticket-routing\"} 0\ndecisio_task_mix_alerts_total{task=\"ticket-routing\"} 0\ndecisio_task_window_answers{task=\"ticket-routing\"} 0\ndecisio_task_mix_line{task=\"ticket-routing\"} 0.2986733333333332\ndecisio_task_confidence_statistic{task=\"ticket-routing\"} 0.0\ndecisio_task_confidence_limit{task=\"ticket-routing\"} 9.008802971671631\ndecisio_task_confidence_alerts_total{task=\"ticket-routing\"} 0",
 			"trimmed": true
 		},
 		"c8ce725f58ac4f6f": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23"
+			"tag": "v0.66.0",
+			"date": "2026-12-25"
 		},
 		"f88fa3df9b1a592f": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
 			"stdout": "48 examples, 12 labels, 4 to 4 per label\n{\n \"alpha\": 0.1,\n \"n\": 48,\n \"threshold\": null,\n \"certified_n\": 0\n}"
 		},
 		"19ca27e30a6dc573": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
 			"stdout": "{\n \"id\": \"ticket-routing\",\n \"status\": {\n  \"state\": \"ok\",\n  \"text\": \"ok\"\n }\n}",
 			"trimmed": true
 		},
-		"c75178ddef23255a": {
+		"8464d3ed4ada64c6": {
 			"status": "shown",
 			"why": "it needs Linux with one NVIDIA card, which this check does not have; decisio's README timed the same install, of decisio 0.11.0, on 2026-10-09"
 		},
 		"0a2e2a3655848d65": {
 			"status": "output"
 		},
-		"5423b4a983da583b": {
+		"4593fc6e59f828fe": {
 			"status": "shown",
 			"why": "it needs Linux with one NVIDIA card, which this check does not have"
 		},
@@ -486,32 +486,32 @@
 			"status": "shown",
 			"why": "decisio wrote it for its docs and has not run it; the options are systemd's documented ones"
 		},
-		"363f0817888eb1a2": {
+		"b8044ff8f6ad0363": {
 			"status": "shown",
 			"why": "decisio wrote it for its docs, with the release image in place of its placeholder, and has not run it; the probes read /health as measured"
 		},
-		"0ba5b511c02cca60": {
+		"1368a0fc767add1c": {
 			"status": "shown",
 			"why": "it needs a GPU host with the NVIDIA Container Toolkit, which this check does not have"
 		},
-		"ca98d793fe199cb7": {
+		"210d67ab58e8436a": {
 			"status": "shown",
 			"why": "decisio's compose.yaml, with the release image in place of its local build; not run at this release (an image built from decisio's main came up with the file on a card on 2026-10-01)",
 			"record": "runs/2026-10-01_docker-first-gpu-start/"
 		},
-		"53c5fb4c107efa46": {
+		"f71b1ff9a5df3432": {
 			"status": "shown",
 			"why": "it needs a GPU host with the NVIDIA Container Toolkit, which this check does not have"
 		},
-		"42b601a98fc910a7": {
+		"9cb26d4a2455e6ac": {
 			"status": "shown",
 			"why": "it builds a 10 GB image on the release image, which this check does not pull; decisio builds the variant in CI on every pull request"
 		},
-		"c341ac3494ab4042": {
+		"ac523a719083f065": {
 			"status": "shown",
 			"why": "it needs a GPU host with the NVIDIA Container Toolkit, which this check does not have"
 		},
-		"88b0ddc53697ee7a": {
+		"adb73255598346c8": {
 			"status": "shown",
 			"why": "it needs a Mac with Apple silicon, which this check does not have"
 		},
@@ -556,13 +556,13 @@
 		},
 		"e09dde5d46f66496": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23"
+			"tag": "v0.66.0",
+			"date": "2026-12-25"
 		},
 		"1f75f8895ec405b8": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23"
+			"tag": "v0.66.0",
+			"date": "2026-12-25"
 		},
 		"3254509970859c03": {
 			"status": "example"
@@ -578,21 +578,21 @@
 		},
 		"fe30a8fa5922e73e": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
 			"note": "sets the variables the SDK reads"
 		},
 		"ae09613642196a2f": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
 			"note": "with TypeSafe's Python SDK 0.7.2, the version the page names",
-			"stdout": "access 0.31542991929312164"
+			"stdout": "access 0.31542890111724287"
 		},
 		"ebacf4f532e09ea5": {
 			"status": "cpu",
-			"tag": "v0.65.0",
-			"date": "2026-12-23",
+			"tag": "v0.66.0",
+			"date": "2026-12-25",
 			"stdout": "{\n \"models\": [\n  {\n   \"name\": \"decisio-qwen3.6-35b-a3b-letters\",\n   \"description\": \"letters readout, served default\",\n   \"release_date\": \"2026-09-27\"\n  }\n ]\n}"
 		}
 	}
