@@ -15,7 +15,21 @@ uv run python -c "from importlib.metadata import version; print(version('decisio
 
 ::figure{name="release-timeline"}
 
-## The latest release: 0.65.0
+## The latest release: 0.67.0
+
+Released on 2026-12-25.
+[Image tasks](/docs/tasks/#image-tasks) teach and certify a question about pictures from labelled pictures, on a base that reads images itself.
+
+Calibration is kept by a no-harm check on your own labels, and [certificates](/docs/tasks/certify/#image-tasks) work as for text tasks.
+Text tasks are unchanged.
+
+## 0.66.0
+
+Released on 2026-12-25.
+`--base qwen3.8-27b` now downloads `tachara-ai/decisio-qwen3.8-27b`, a byte-for-byte copy of `Qwen/Qwen3.8-27B-FP8`, so answers do not change.
+Registered tasks keep serving, and `--model Qwen/Qwen3.8-27B-FP8` keeps downloading Qwen's repository.
+
+## 0.65.0
 
 Released on 2026-12-22.
 [Monitoring](/docs/monitoring/) explains how to track service health, latency, engine and hardware metrics, feature use and request logs.

@@ -182,7 +182,8 @@ On the same image questions after temperature fitting, ECE (10 bins) was 0.0124 
 
 ::source[Image comparison, 2026-12-17, decisio 0.64.0 evaluation card, section 10.14.]
 
-Start the server with the pinned FP8 checkpoint:
+Start the server with the pinned FP8 checkpoint.
+`--base qwen3.8-27b` downloads it from `tachara-ai/decisio-qwen3.8-27b`, a byte-for-byte copy of Qwen's `Qwen/Qwen3.8-27B-FP8`, and `--model Qwen/Qwen3.8-27B-FP8` serves Qwen's repository instead, with the same tensors:
 
 ::upstream{file="docs/running.md" section="Images on Qwen3.8-27B (--images on)" block="1"}
 
@@ -261,6 +262,12 @@ Qwen3.5-9B and Qwen3.8-27B multiply their text temperature of 1.0 by 1.2014 and 
 An adapter keeps its own temperatures.
 The image figures above use the FP8 calibrated Decisio v3 checkpoint at budget 560 as the tuned 12B reference.
 
+## Teach and certify a question about pictures
+
+A question you ask about your own pictures again and again can be taught from labelled pictures, as a text question is.
+The server keeps a calibration only if it does no harm on your labels, and a certificate marks the answers you can act on without a review.
+[Image tasks](/docs/tasks/#image-tasks) has the registration, and [Certify answers](/docs/tasks/certify/#image-tasks) the certificate.
+
 ## Limits
 
 - **The 31B's text answers can shift with images on.**
@@ -268,7 +275,8 @@ The image figures above use the FP8 calibrated Decisio v3 checkpoint at budget 5
   On 100 BANKING77 questions the right answers moved from 73 to 69 at budget 280, beyond the spread between two images-off starts.
   A deployment that serves mostly text on the 31B can keep images off, or serve images from a separate server.
 - **The 12B refuses budget 1120.**
-- **No registered task applies to a request with images:** no certificate, no intent head, no fast table and no thinking when unsure.
+- **Only image tasks apply to a request with images.**
+  An [image task](/docs/tasks/#image-tasks), registered from labelled pictures, brings calibration and a certificate; no text task, intent head, fast table or thinking when unsure is applied.
 - **Box needs a vLLM server, or Decisio-mini-4b-v1 on a Mac.**
   It is not answered on a Mac with a Gemma base, by the Ollama listings or on the `--image-model` route.
 - **The Qwen route's figures were measured on its earlier layout.**
