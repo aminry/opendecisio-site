@@ -5,7 +5,7 @@ description: Teach decisio a question you ask again and again, from your own lab
 
 <!-- Site-written: the first of the three Teach and trust guides, rewritten from decisio's docs/tasks.md at the pinned release, whose commands it shows (::upstream); what teaching did is EVAL_CARD.md section 7.2's, through src/lib/teach.mjs; the other facts are docs/tasks.md's (src/config/sourced.mjs checks them). -->
 
-::covers{links="docs/tasks.md README.md#teach-it-your-question docs/tasks.md#what-a-task-is=1-check-that-it-is-a-task docs/tasks.md#why-register-one=what-it-does docs/tasks.md#what-you-need=2-gather-your-examples docs/tasks.md#walk-through=3-register docs/tasks.md#3-read-the-response=4-read-what-it-kept docs/tasks.md#5-list-export-reload-delete=6-keep-it-across-restarts docs/tasks.md#saved-to-disk---tasks-dir=6-keep-it-across-restarts docs/tasks.md#what-you-get=what-it-does docs/tasks.md#when-it-helps-and-when-it-does-not=what-it-does docs/tasks.md#what-it-costs=what-it-costs docs/tasks.md#label-review=check-the-flagged-labels docs/tasks.md#find-common-errors"}
+::covers{links="docs/tasks.md README.md#teach-it-your-question docs/tasks.md#what-a-task-is=1-check-that-it-is-a-task docs/tasks.md#why-register-one=what-it-does docs/tasks.md#what-you-need=2-gather-your-examples docs/tasks.md#walk-through=3-register docs/tasks.md#3-read-the-response=4-read-what-it-kept docs/tasks.md#5-list-export-reload-delete=6-keep-it-across-restarts docs/tasks.md#saved-to-disk---tasks-dir=6-keep-it-across-restarts docs/tasks.md#what-you-get=what-it-does docs/tasks.md#when-it-helps-and-when-it-does-not=what-it-does docs/tasks.md#what-it-costs=what-it-costs docs/tasks.md#label-review=check-the-flagged-labels docs/tasks.md#find-common-errors docs/tasks.md#image-tasks=image-tasks"}
 
 Register the question once, with labelled examples, and every later request that asks it is answered with what the server learned.
 Run this from the root of a release checkout, with your server running.
@@ -134,6 +134,132 @@ To move a task to another machine, export it and import it there, or start the s
 - A Gemma server that loads tasks taught under the plain layout keeps plain as its default and says so, so the tasks keep applying; requests may still ask for the header.
 - Renaming, adding or reordering an option makes a new task: teach it again.
 - To reproduce a task exactly, export and import it rather than registering it again.
+
+## Image tasks
+
+You ask the same question about your own pictures again and again: which land cover a satellite image shows, or whether a receipt's total reaches an amount.
+Teach it from labelled pictures, and the server answers it with confidence checked on your own labels.
+Add a certificate, and the answers it certifies are the ones you can act on without a review.
+
+### Which servers take one
+
+| Base | Where |
+| --- | --- |
+| Gemma 4 12B and 31B, Decisio v3 included | the vLLM server and a Mac |
+| Qwen3.5-4B | the vLLM server and a Mac |
+| Qwen3.5-9B | the vLLM server and a Mac |
+| Qwen3.8-27B | the vLLM server only |
+
+Start the server with `--images on` ([Ask about images](/docs/images/#start-a-server-for-images) has the commands).
+The `--image-model` route, a second engine, applies no registered task.
+
+### Register an image task
+
+Each example is an ordinary request with its pictures and one question, plus the answer you want, as for text:
+
+::upstream{file="docs/tasks.md" section="Image tasks" block="1"}
+
+- **Pictures in the state.** Send them in `images` with `[image 1]` in the state, in `assets`, or as a `data:image` URL in the state.
+  A question that carries a picture of its own, in its instructions or options, is refused.
+- **Choice or yes/no.** A score question is refused.
+- **Pictures in every example.** A task is text or image, not both, so a registration that mixes examples with and without pictures is refused with 422.
+  The same question can have a text task and an image task side by side.
+- **The server's own layout.** `layout` is refused on an image task's registration and its examples.
+
+To register your own pictures, list them in `labels.csv`, one `path,label` row each (for example `photos/0001.jpg,forest`), and run this from the folder that holds them:
+
+```python
+import base64
+import csv
+import json
+import urllib.request
+
+question = {
+    "type": "choice",
+    "instructions": "Which land cover is shown?",
+    "criteria": {"forest": None, "river": None, "pasture": None},
+}
+
+
+def data_url(path):
+    kind = "png" if path.lower().endswith(".png") else "jpeg"
+    with open(path, "rb") as f:
+        return f"data:image/{kind};base64," + base64.b64encode(f.read()).decode()
+
+
+def example(path, label):
+    request = {"state": "[image 1]", "images": [data_url(path)], "questions": {"q": question}}
+    return {"request": request, "answer": label}
+
+
+with open("labels.csv", newline="") as f:
+    rows = [row for row in csv.reader(f) if row]
+
+body = {
+    "id": "land-cover",
+    "examples": [example(path, label) for path, label in rows],
+    "certify": {"alpha": 0.1},
+}
+request = urllib.request.Request(
+    "http://127.0.0.1:8000/v1/tasks",
+    data=json.dumps(body).encode(),
+    headers={"Content-Type": "application/json"},
+)
+with urllib.request.urlopen(request) as response:
+    task = json.load(response)
+
+calibration = task["calibration"]
+certificate = task.get("certificate") or {}
+shown = {
+    "route": task["route"],
+    "calibration": {k: calibration.get(k) for k in ("applied", "reason", "gate")},
+    "certificate": {k: certificate.get(k) for k in ("alpha", "n", "threshold", "certified_n")},
+}
+print(json.dumps(shown, indent=1))
+```
+
+The task's record says `"route": "image"`, in this response, in `GET /v1/tasks` and in an export.
+
+### What the gate does
+
+On pictures, calibration does not always help: on the image tasks measured so far it improved the weaker choice tasks, and on near-perfect yes/no tasks it made log loss and calibration error about twice as bad, with the same accuracy.
+So the server keeps an image task's calibration only if it does no harm on your own labels.
+It needs no extra labels.
+
+1. It deals the examples it fits on into 5 folds.
+2. It fits the calibration on four folds and applies it to the fifth, in turn.
+3. It keeps the calibration if, on those answers, its mean log loss is lower than the model's own confidence and its calibration error is no higher.
+
+When the calibration does not pass, the task serves the model's own confidence and says so in the response's `calibration`:
+
+| Field | What it says |
+| --- | --- |
+| `applied` | `false` when the gate kept the model's own confidence |
+| `reason` | starts with "no-harm gate" when the gate decided it |
+| `gate` | the figures: `base` and `calibrated`, each with `log_loss` and `ece`, then `folds`, `n`, `passed` and `reason` |
+
+Text tasks keep their own rule, measured on text: the gate is not applied to them.
+
+### Ask a question about a picture
+
+Ask the question exactly as registered, with the pictures, and the image task answers it, as `x-decisio-tasks` says.
+To name the task, send `"task": "land-cover"` on the request.
+
+Naming a text task on a request with pictures, or an image task on one without, is a 422 that says which.
+A text task never answers a request with pictures, and an image task never answers one without.
+
+[Certify answers](/docs/tasks/certify/#image-tasks) has what a certificate on pictures promises and how many labels it takes.
+
+### What an image task does not have
+
+These are refused at registration with 422, or not served on a request with pictures:
+- the intent head and the residual head: an image task has calibration only;
+- a fast table, labels from traffic, the `average_error` mode, a `context`, `"options": "dynamic"` and `coverage_examples`;
+- thinking when unsure and `over_limit: "truncate"`;
+- the label review, which was measured on text tasks.
+
+A server with another image budget or another vision add-on does not apply an image task, and refuses to import it.
+[Monitoring](/docs/monitoring/#features) counts its registrations and answers in `decisio_teach_registrations_total` and `decisio_teach_answers_total`, by route and by what calibration did.
 
 ## What it does
 

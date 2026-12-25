@@ -75,7 +75,7 @@ The start command above has `--images on`, and the same engine that reads the te
 - A picture costs one token per 32 by 32 pixels, at most `--image-budget` tokens: 70, 140, 280, 560 or 1120, and 1120 unless set.
 - A larger picture is scaled down to fit the budget, so a large photo is not slow.
 - A Box question finds an object in a picture, on a GPU and on a Mac, with no other flag.
-- The calculator and registered tasks do not run on a request with pictures.
+- The calculator does not run on a request with pictures, and a registered task does only when it is an [image task](/docs/tasks/#image-tasks), taught from labelled pictures.
 - [Ask about images](/docs/images/) has the request.
 
 On 257 image questions about synthetic scenes and real photos, it was right on 90.27%, where Qwen3.5-4B was right on 88.33%.

@@ -120,6 +120,8 @@ Inspect these counts when introducing a feature, and use the suspension gauges a
 | `decisio_certificate_answers_total` | counter | certified, reason | Answers reporting a certificate, by whether it certified and reason (`certified`, the reasons in [the API](/docs/api/), or `other`). |
 | `decisio_certificates_suspended` | gauge | | Registered certificates currently suspended. |
 | `decisio_registrations_total` | counter | kind, outcome | Teach and certify attempts by `success` or `error`. |
+| `decisio_teach_answers_total` | counter | route, calibration | Answers through a registered task, by route (`text` or `image`) and by what its calibration did: `applied`, `gate_kept_base` (an [image task](/docs/tasks/#image-tasks) whose no-harm gate kept the model's confidence) or `not_applied`. |
+| `decisio_teach_registrations_total` | counter | route, calibration | Successful task registrations from examples, by route and by the same calibration outcome. |
 | `decisio_registration_seconds` | histogram | kind | Duration of those attempts. |
 | `decisio_adapter_answers_total` | counter | adapter | Answers using a named loaded adapter. |
 | `decisio_fast_tables_suspended` | gauge | | Fixed and learning tables currently suspended. |

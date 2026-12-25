@@ -20,6 +20,55 @@ const cli = 'docs/cli.md';
 const fromPage = (page, rows) => rows.map(([says, file, source]) => ({ page, says, file, source }));
 
 export const sourced = [
+	// decisio 0.67.0: image tasks (docs/tasks.md "Image tasks").
+	...fromPage('/docs/tasks/', [
+		['which land cover a satellite image shows, or whether a receipt\'s total reaches an amount', tasksDoc, 'such as which land cover a satellite image shows or whether a receipt\'s total reaches an amount, is taught and certified as a text question is.'],
+		['Qwen3.8-27B the vLLM server only', tasksDoc, '(`--images on`: a Gemma 4 base, Qwen3.5-4B, Qwen3.5-9B or Qwen3.8-27B, on vLLM, and on a Mac every one of them but Qwen3.8-27B, which is served on vLLM only)'],
+		['The --image-model route, a second engine, applies no registered task.', tasksDoc, 'The `--image-model` route, a second engine, applies no registered task.'],
+		['A question that carries a picture of its own, in its instructions or options, is refused.', tasksDoc, 'an example whose question carries an image of its own (in its instructions or criteria) is refused with 422'],
+		['A score question is refused.', tasksDoc, 'It asks a choice or a yes/no question; a score question is refused.'],
+		['a registration that mixes examples with and without pictures is refused with 422', tasksDoc, 'a registration whose examples mix requests with and without images is refused with 422'],
+		['The same question can have a text task and an image task side by side.', tasksDoc, 'The same question can have a text task and an image task side by side; neither replaces the other.'],
+		['layout is refused on an image task\'s registration and its examples', tasksDoc, '`layout` is refused on the registration and on its examples.'],
+		['The task\'s record says "route": "image", in this response, in GET /v1/tasks and in an export.', tasksDoc, 'Its record carries `"route": "image"`, in the registration response, `GET /v1/tasks` and the export.'],
+		['on the image tasks measured so far it improved the weaker choice tasks, and on near-perfect yes/no tasks it made log loss and calibration error about twice as bad, with the same accuracy', tasksDoc, 'on weaker choice tasks the calibration improved both log loss and calibration error, and on near-perfect yes/no tasks it made both about twice as bad while accuracy stayed the same.'],
+		['It needs no extra labels.', tasksDoc, 'No extra labels are asked for.'],
+		['It deals the examples it fits on into 5 folds.', tasksDoc, 'are dealt into 5 folds by a digest of each input'],
+		['It fits the calibration on four folds and applies it to the fifth, in turn.', tasksDoc, 'the same fit is made on four folds and applied to the fifth, in turn.'],
+		['its mean log loss is lower than the model\'s own confidence and its calibration error is no higher', tasksDoc, 'its mean log loss is lower than the model\'s own confidence and its ten-bin expected calibration error no higher.'],
+		['starts with "no-harm gate" when the gate decided it', tasksDoc, 'its `reason` starts with "no-harm gate"'],
+		['the figures: base and calibrated, each with log_loss and ece, then folds, n, passed and reason', tasksDoc, '`calibration.gate` holds the figures (`base` and `calibrated`, each with `log_loss` and `ece`, `folds`, `n`, `passed`, `reason`).'],
+		['Text tasks keep their own rule, measured on text: the gate is not applied to them.', tasksDoc, 'Text tasks keep their own rule, measured on text'],
+		['Naming a text task on a request with pictures, or an image task on one without, is a 422 that says which.', tasksDoc, 'naming a text task there is a 422 that says so, and so is naming an image task on a request without images.'],
+		['A text task never answers a request with pictures, and an image task never answers one without.', tasksDoc, 'A text task is never applied to a request with images, and an image task never to a request without.'],
+		['the intent head and the residual head: an image task has calibration only', tasksDoc, 'the intent head and the residual head (an image task has calibration only);'],
+		['a fast table, labels from traffic, the average_error mode, a context, "options": "dynamic" and coverage_examples', tasksDoc, 'a fast table, labels from traffic and the `average_error` mode, a `context`, `"options": "dynamic"` and `coverage_examples`;'],
+		['the label review, which was measured on text tasks', tasksDoc, 'the label review, which was measured on text tasks.'],
+		['A server with another image budget or another vision add-on does not apply an image task, and refuses to import it.', tasksDoc, 'A server with another budget or another vision add-on does not apply it, and refuses to import it.'],
+	]),
+	...fromPage('/docs/tasks/certify/', [
+		['a certified question about pictures is read alone with the request\'s pictures, as a certified text question is', tasksDoc, 'A certified image question is read alone with the request\'s images, as a certified text question is read alone.'],
+		['so a new decisio version or another engine suspends it (serving_stack_changed)', tasksDoc, 'so a change of the rest of the stack (a new decisio version, another engine) suspends it as it suspends a text task\'s (`serving_stack_changed`).'],
+		['POST /v1/tasks/{id}/certify with new image examples', tasksDoc, '`POST /v1/tasks/{id}/certify` certifies an image task again on new image examples.'],
+		['100 can certify too few 200 can certify can certify', tasksDoc, 'At the default half-and-half split, 100 labelled examples certify at `alpha` 0.1 (50 held out, 29 needed) but not at 0.05 (59 needed); 200 do both.'],
+		['status.labels_needed has no estimate for an image task, since the estimate was measured on text tasks only.', tasksDoc, '`status.labels_needed` is unavailable for an image task: the estimate of how many labels a task needs was measured on text tasks only.'],
+	]),
+	...fromPage('/docs/images/', [
+		['--base qwen3.8-27b downloads it from tachara-ai/decisio-qwen3.8-27b, a byte-for-byte copy of Qwen\'s Qwen/Qwen3.8-27B-FP8', running, '(served from `tachara-ai/decisio-qwen3.8-27b`, a byte-for-byte copy of Qwen\'s `Qwen/Qwen3.8-27B-FP8`)'],
+	]),
+	...fromPage('/docs/monitoring/', [
+		['decisio_teach_answers_total counter route, calibration', 'docs/monitoring.md', '| `decisio_teach_answers_total` | counter | route, calibration |'],
+		['decisio_teach_registrations_total counter route, calibration', 'docs/monitoring.md', '| `decisio_teach_registrations_total` | counter | route, calibration |'],
+	]),
+	...fromPage('/docs/releases/', [
+		['Released on 2026-12-25.', 'CHANGELOG.md', 'compare/v0.66.0...v0.67.0) (2026-12-25)'],
+		['now downloads tachara-ai/decisio-qwen3.8-27b, a byte-for-byte copy of Qwen/Qwen3.8-27B-FP8, so answers do not change', upgrading, 'so answers do not change.'],
+		['Registered tasks keep serving, and --model Qwen/Qwen3.8-27B-FP8 keeps downloading Qwen\'s repository.', upgrading, 'To keep downloading Qwen\'s repository, start the server with `--model Qwen/Qwen3.8-27B-FP8`.'],
+	]),
+	...fromPage('/news/decisio-0-67-0/', [
+		['on a server started with --images on with a Gemma 4 base, Qwen3.5-4B, Qwen3.5-9B or Qwen3.8-27B', tasksDoc, '(`--images on`: a Gemma 4 base, Qwen3.5-4B, Qwen3.5-9B or Qwen3.8-27B, on vLLM'],
+		['a byte-for-byte copy of Qwen\'s FP8 weights, so its answers do not change', upgrading, 'Its weights are a byte-for-byte copy of Qwen\'s at the base\'s pinned revision (every file\'s sha256 is in its `SHA256SUMS`), so answers do not change.'],
+	]),
 	...fromPage('/docs/measured/', [
 		['RTX PRO 6000 Blackwell with 96 GB, vLLM 0.31.0, torch 2.13.0 and transformers 5.17.0.', card, 'with vLLM 0.31.0, torch 2.13.0 and transformers 5.17.0 on one RTX PRO 6000 Blackwell (96 GB).'],
 		["The 9B's 6-bit MLX diagnostic on a 64 GB Mac used its own conversion tokenizer and vision processor, without HTTP serving.", card, 'on a 64 GB Mac, with its own conversion tokenizer and vision processor, running one-token generation without an HTTP server.'],
@@ -73,7 +122,8 @@ export const sourced = [
 	...fromPage('/docs/bases/', [
 		['Qwen3.5-9B qwen3.5-9b bf16 NVIDIA (measured on 96 GB), Mac (6-bit MLX conversion on 64 GB)', card, 'The Mac diagnostic used `mlx-community/Qwen3.5-9B-6bit`'],
 		['Qwen3.5-9B Qwen/Qwen3.5-9B, bf16', card, '`Qwen/Qwen3.5-9B` at revision `c202236235762e1c871ad0ccb60c8ee5ba337b9a` in bf16'],
-		['Qwen3.8-27B Qwen/Qwen3.8-27B-FP8', card, '`Qwen/Qwen3.8-27B-FP8` at `c3a462cc3d38cf351f3b26cbd763469eeb74ef81`'],
+		['Qwen3.8-27B tachara-ai/decisio-qwen3.8-27b: a byte-for-byte copy of Qwen/Qwen3.8-27B-FP8', overview, '`tachara-ai/decisio-qwen3.8-27b`: Qwen\'s `Qwen/Qwen3.8-27B-FP8` at `c3a462cc`, copied byte for byte'],
+		['--model Qwen/Qwen3.8-27B-FP8 serves Qwen\'s repository instead, with the same tensors', running, '`--model Qwen/Qwen3.8-27B-FP8` (or a `--revision`) serves Qwen\'s repository instead, with the same tensors.'],
 		['The tuned 12B remains recommended for images.', running, 'The tuned 12B remains the recommended image model.'],
 	]),
 	...fromPage('/docs/limits/', [
@@ -530,7 +580,7 @@ export const sourced = [
 	]),
 	// Batch 10: the FAQ's answers in their new homes.
 	...fromPage('/docs/bases/', [
-		["The weights are under Apache-2.0: Alibaba's Qwen3.6-35B-A3B and Google's Gemma 4 12B and 31B", overview, "The model weights are Alibaba's Qwen3.6-35B-A3B under Apache-2.0 and, for the other two bases, Google's Gemma 4 12B and 31B under Apache-2.0"],
+		["The weights are under Apache-2.0: Alibaba's Qwen3.6-35B-A3B and Qwen3.8-27B and Google's Gemma 4 12B and 31B", overview, "The model weights are Alibaba's Qwen3.6-35B-A3B and Qwen3.8-27B under Apache-2.0 and Google's Gemma 4 12B and 31B under Apache-2.0"],
 		['redistribute them with their licence and provenance files', overview, 'redistribute those weights under Apache-2.0 with their licence and provenance files'],
 	]),
 	...fromPage('/docs/operating/', [
@@ -863,8 +913,8 @@ export const sourced = [
 		['With 75 examples, four of five test tasks certified nothing at 5% or 10%', tasksDoc, 'With 75 examples the bounded procedure certified nothing on four of the five tasks at `alpha` 0.05 or 0.1'],
 		['certify.min_examples', tasksDoc, 'Set `certify.min_examples` above the floor'],
 		['The server warns when a choice task has no such option', tasksDoc, 'Registration says so in the certificate (`warnings`, and its summary) when a choice task has no option whose key says it.'],
-		['choice and yes/no questions on text, asked in one order', tasksDoc, 'on text requests, in the single-order form the certificate was made on'],
-		['Score questions and requests with images carry no certificate', tasksDoc, 'Score questions are not certified'],
+		['choice and yes/no questions, on text and, through an image task, on requests with pictures, asked in one order', tasksDoc, 'on text requests and, through an image task, on requests with images ([Image tasks](#image-tasks)), in the single-order form the certificate was made on'],
+		['Score questions carry no certificate, and neither does a request with pictures whose question has no image task.', tasksDoc, 'nor does a request with images whose question has no image task.'],
 		['so it does not share the read of the text with the other questions of its request', tasksDoc, 'This costs the request\'s certified questions the shared-prefix saving'],
 		['start the server with --abstain-option to add one', 'docs/cli.md', '--abstain-option'],
 		['POST /v1/abstention/tasks', api, '`POST /v1/abstention/tasks` registers a threshold on an abstain option\'s probability, fitted from labelled examples that include unanswerable ones'],
@@ -1087,7 +1137,8 @@ export const sourced = [
 		['An adapter keeps its own temperatures', api, 'An adapter keeps its own temperatures.'],
 		['A deployment that serves mostly text on the 31B can keep images off, or serve images from a separate server.', card, 'A deployment that serves mostly text on the 31B can keep images off, or serve images from a separate server.'],
 		['--image-prompt legacy keeps that layout, is deprecated, and a later release removes it', api, 'stays for a notice period as `--image-prompt legacy` and is removed in a later release'],
-		['no certificate, no intent head, no fast table and no thinking when unsure', api, 'No registered task (calibration, intent head, certificate, abstention threshold, fast table) is applied to a request with images'],
+		['no text task, intent head, fast table or thinking when unsure is applied', api, 'No text task, intent head, fast table or abstention threshold is applied to it; thinking when unsure is not served with images'],
+		['brings calibration and a certificate', api, 'A request with images is answered through image tasks only: tasks registered from examples with images, with calibration (kept by a no-harm gate) and certificates'],
 		['It is not answered on a Mac with a Gemma base, by the Ollama listings or on the --image-model route.', api, 'A `box` question is refused with 400 on this route'],
 	]),
 	// How it works

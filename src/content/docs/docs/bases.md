@@ -58,10 +58,10 @@ The tuned 12B remains recommended for images.
 | Gemma 4 31B in bf16 | `google/gemma-4-31B-it`, from Google, as published |
 | Gemma 4 12B in FP8 | `google/gemma-4-12B-it`, quantized to FP8 as it loads, or [`tachara-ai/decisio-gemma-4-12b-fp8`](https://huggingface.co/tachara-ai/decisio-gemma-4-12b-fp8), the same conversion stored |
 | Qwen3.5-9B | `Qwen/Qwen3.5-9B`, bf16, from the Qwen team |
-| Qwen3.8-27B | `Qwen/Qwen3.8-27B-FP8`, from the Qwen team |
+| Qwen3.8-27B | [`tachara-ai/decisio-qwen3.8-27b`](https://huggingface.co/tachara-ai/decisio-qwen3.8-27b): a byte-for-byte copy of `Qwen/Qwen3.8-27B-FP8`, from the Qwen team; `--model Qwen/Qwen3.8-27B-FP8` serves Qwen's repository instead, with the same tensors |
 
 Each is an official checkpoint at a pinned revision, with no training or fine-tuning by us.
-The weights are under Apache-2.0: Alibaba's Qwen3.6-35B-A3B and Google's Gemma 4 12B and 31B, and the `tachara-ai/decisio-*` repositories redistribute them with their licence and provenance files.
+The weights are under Apache-2.0: Alibaba's Qwen3.6-35B-A3B and Qwen3.8-27B and Google's Gemma 4 12B and 31B, and the `tachara-ai/decisio-*` repositories redistribute them with their licence and provenance files.
 
 ## The 12B in FP8
 

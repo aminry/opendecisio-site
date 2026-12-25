@@ -396,6 +396,9 @@ export const plan = [
 			if (!ctx.fileHasContent('tasks.json')) throw new Error('the export wrote no tasks.json');
 		},
 	},
+	// Image tasks: decisio's registration shape, then a script that registers the reader's own labelled pictures.
+	{ page: '/docs/tasks/', n: 8, mode: 'example', expect: "curl -s http://127.0.0.1:8000/v1/tasks -H 'Content-Type: application/json' -d '{\n  \"id\": \"land-cover\"," },
+	{ page: '/docs/tasks/', n: 9, mode: 'shown', expect: 'import base64\nimport csv', why: 'it needs a server whose base reads images, started with --images on, and labelled pictures of your own; the CPU stand-in reads text only' },
 	// Certify answers: the walk-through's 120 tickets registered with a certificate on the stand-in (what it printed is shown),
 	// then the certificate and answers of decisio's worked example recorded on the 31B at the pinned release
 	// (src/lib/recorded.mjs), then the threshold picked by hand, on the stand-in.

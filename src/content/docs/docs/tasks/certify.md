@@ -195,10 +195,30 @@ A question can carry a "can't tell" option, and the server can decline to answer
 Register the task first and its abstention threshold second, and register both again together.
 A threshold applies only on the served name it was fitted for, so fit it on the model you serve.
 
+## Image tasks
+
+A certificate works on pictures as it does on text: you pick the error rate, and the answers it certifies are the ones you can act on without a review.
+Add the `certify` block to an [image task](/docs/tasks/#image-tasks)'s registration, and every later answer of the task on a request with pictures says whether it is certified.
+
+- **The same promise and settings:** the held-back share, `alpha`, `delta` and `min_examples`, the threshold, and `certified`, `certificate` and `certified_reason` on each answer.
+- **Read alone:** a certified question about pictures is read alone with the request's pictures, as a certified text question is.
+- **The same rule for change:** the certificate covers the image setting as well as the rest of the serving setup, so a new decisio version or another engine suspends it (`serving_stack_changed`) until you certify again.
+- **Certify again on new pictures:** `POST /v1/tasks/{id}/certify` with new image examples.
+
+How many labelled pictures it takes: the server holds back half, and a 10% target needs 29 held back, a 5% target 59 ([Have enough examples](#4-have-enough-examples)).
+
+| Labelled pictures | 10% target | 5% target |
+| ---: | --- | --- |
+| 100 | can certify | too few |
+| 200 | can certify | can certify |
+
+These are the floors for a task the model always gets right; yours needs more.
+`status.labels_needed` has no estimate for an image task, since the estimate was measured on text tasks only.
+
 ## Limits
 
-- Certified: choice and yes/no questions on text, asked in one order.
-- Score questions and requests with images carry no certificate.
+- Certified: choice and yes/no questions, on text and, through an [image task](#image-tasks), on requests with pictures, asked in one order.
+- Score questions carry no certificate, and neither does a request with pictures whose question has no image task.
 - A certified question is scored on its own, the way the certificate was made, so it does not share the read of the text with the other questions of its request.
 
 ## What next
