@@ -593,6 +593,19 @@
 	max-width: 46rem;
 }
 
+/* On a screen narrower than 24rem the action moves under a rule's name when both do not fit, and a name wider than
+   the card (remote_code_or_privilege at 320px) breaks inside rather than overflow; from 24rem up every name fits whole
+   (src/lib/inline-code.mjs). */
+@media (max-width: 24rem) {
+	.tc-rules li {
+		flex-wrap: wrap;
+	}
+
+	.tc-rules code.nowrap {
+		white-space: normal;
+	}
+}
+
 /* Batch 8: the gatekeeper's flow, the one box of what to keep in mind, and the 0.14.0 replay folded away. */
 .gkflow {
 	display: grid;
