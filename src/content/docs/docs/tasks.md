@@ -264,6 +264,12 @@ A text task never answers a request with pictures, and an image task never answe
 
 [Certify answers](/docs/tasks/certify/#image-tasks) has what a certificate on pictures promises and how many labels it takes.
 
+### Let it say "can't tell" on a picture
+
+A question about pictures can also abstain on pictures it cannot be answered on, from a threshold registered on labelled pictures with `POST /v1/abstention/tasks`.
+On a yes/no question about pets with satellite pictures mixed in, it abstained on all 107 unanswerable held-out pictures with no false abstention; where your labels do not justify a threshold, the question keeps its plain answers.
+[Abstain on pictures](/docs/tasks/certify/#abstain-on-pictures) has the registration, the measured results and the rule.
+
 ### What an image task does not have
 
 These are refused at registration with 422, or not served on a request with pictures:
