@@ -1,4 +1,5 @@
 import { selectResult } from '../lib/certified-walkthrough.mjs';
+import { SHORT } from '../lib/inline-code.mjs';
 import { scatter } from '../lib/tc-charts.mjs';
 const $$ = <T extends Element = HTMLElement>(selector: string, root: ParentNode = document) => [...root.querySelectorAll<T>(selector)];
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -42,7 +43,8 @@ const root = document.querySelector<HTMLElement>('[data-ca]');
 if (root) {
   const record = JSON.parse(root.dataset.record!);
   let alpha = '0.05', caseId = 'clear';
-  const text = (selector: string, value: string) => $$(selector, root).forEach(el => { el.textContent = value; });
+  // Inline code keeps a short value on one line (src/lib/inline-code.mjs).
+  const text = (selector: string, value: string) => $$(selector, root).forEach(el => { el.textContent = value; if (el.tagName === 'CODE') el.classList.toggle('nowrap', value.length <= SHORT); });
   const render = (animate = false) => {
     routeMotion?.cancel();
     const r = selectResult(record, alpha, caseId);

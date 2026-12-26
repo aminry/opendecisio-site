@@ -38,13 +38,13 @@ function firstQuestion() {
 
 function choiceDistribution() {
 	const req = questionExample('choice');
-	const body = rows(Object.entries(choice).map(([key, probability]) => ({ label: key, probability }))) + '<p>The selected key is <code>billing</code>, the largest probability. The other options still have a probability.</p>';
+	const body = rows(Object.entries(choice).map(([key, probability]) => ({ label: key, probability }))) + '<p>The selected key is <code class="nowrap">billing</code>, the largest probability. The other options still have a probability.</p>';
 	if (Object.keys(req.questions.category.criteria).join(',') !== Object.keys(choice).join(',')) throw new Error('Choice illustration no longer matches its tutorial options');
 	return panel({ name: 'choice-distribution', label: 'A choice', title: 'One selected key, with the alternatives alongside it.', desc: 'Illustrative billing 0.80, access 0.05 and bug 0.15. Billing is selected; the values sum to 1.', body, interactive: true, source });
 }
 
 function yesNo() {
-	return panel({ name: 'yes-no-probability', label: 'Yes or no', title: 'The answer is the probability of yes; no is the remainder.', desc: 'Illustrative probability of yes 0.10 and no 0.90. Neither value is a Boolean.', body: rows([{ label: 'Yes', probability: yes }, { label: 'No', probability: 1 - yes }]) + '<p><code>noul = 0.10</code>. Your code decides when to act on yes, on no or on neither.</p>', interactive: true, source });
+	return panel({ name: 'yes-no-probability', label: 'Yes or no', title: 'The answer is the probability of yes; no is the remainder.', desc: 'Illustrative probability of yes 0.10 and no 0.90. Neither value is a Boolean.', body: rows([{ label: 'Yes', probability: yes }, { label: 'No', probability: 1 - yes }]) + '<p><code class="nowrap">noul = 0.10</code>. Your code decides when to act on yes, on no or on neither.</p>', interactive: true, source });
 }
 
 const scoreSentence = (values) => `Mean level ${number(weightedScore(values))}. The likeliest level is ${values.indexOf(Math.max(...values))}, with probability ${number(Math.max(...values))}.`;

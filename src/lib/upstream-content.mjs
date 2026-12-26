@@ -11,6 +11,7 @@ import { rewriteLinks } from './upstream-links.mjs';
 import { splitParagraph } from './sentences.mjs';
 import { jevbenchCounts } from './text.mjs';
 import { visit } from 'unist-util-visit';
+import { markCode } from './inline-code.mjs';
 
 const parser = unified().use(remarkParse).use(remarkGfm);
 const trees = new Map();
@@ -46,7 +47,11 @@ function pick(file, heading, type, index) {
 
 /** Inline Markdown children rendered to HTML. */
 export function inlineHtml(node) {
-	return toHtml(toHast({ type: 'paragraph', children: node.children ?? [node] })).replace(/^<p>|<\/p>$/g, '');
+	const hast = toHast({ type: 'paragraph', children: node.children ?? [node] });
+	visit(hast, 'element', (el, _i, parent) => {
+		if (el.tagName === 'code' && parent?.tagName !== 'pre') markCode(el);
+	});
+	return toHtml(hast).replace(/^<p>|<\/p>$/g, '');
 }
 
 /** A paragraph as HTML paragraphs of at most three sentences (src/lib/sentences.mjs), the words unchanged. */

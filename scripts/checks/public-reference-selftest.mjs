@@ -32,7 +32,7 @@ test('recipe source notes retain model and date without revision identifiers',as
 test('integration compatibility notes retain dates without source identifiers',async()=>{
  const {integrationsTable}=await import('../../src/lib/figures/use-from.mjs');
  const out=integrationsTable();assert.match(out,/2026-\d\d-\d\d/);assert.ok(out.includes('LangChain'));
- assert.doesNotMatch(out,/at <code>[a-f0-9]{7,40}<\/code>/);
+ assert.doesNotMatch(out,/at <code[^>]*>[a-f0-9]{7,40}<\/code>/);
 });
 test('upgrade notes describe preloading without inline revision commands',()=>{
  const out=redact('docs/upgrading.md',`Preload the student (\`hf download example/model weights --revision ${hash}\`).`);
