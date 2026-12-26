@@ -422,7 +422,10 @@ export const plan = [
 		assert(stdout) {
 			if (!/^(keep|escalate)/m.test(stdout)) throw new Error('the script reached no decision');
 		},
-	},	// Watch for drift: the status and the metrics of the task Certify answers registered, on the stand-in.
+	},
+	// Abstain on pictures: decisio's registration shape, with images elided, which the stand-in (text only) cannot read.
+	{ page: '/docs/tasks/certify/', n: 5, mode: 'example', expect: "curl -s http://127.0.0.1:8000/v1/abstention/tasks -H 'Content-Type: application/json' -d '{\n  \"id\": \"land-cover-unsure\"," },
+	// Watch for drift: the status and the metrics of the task Certify answers registered, on the stand-in.
 	{
 		page: '/docs/tasks/drift/', n: 1, mode: 'run', expect: 'curl -s http://127.0.0.1:8000/v1/tasks/ticket-routing \\', show: asPrinted,
 		assert(stdout) {

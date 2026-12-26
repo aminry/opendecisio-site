@@ -15,7 +15,18 @@ uv run python -c "from importlib.metadata import version; print(version('decisio
 
 ::figure{name="release-timeline"}
 
-## The latest release: 0.69.0
+## The latest release: 0.70.0
+
+Released on 2026-12-26.
+A question about pictures can now [abstain](/docs/tasks/certify/#abstain-on-pictures) on pictures it cannot be answered on, from a threshold registered on labelled pictures, on a base that reads images itself (`--images on`).
+
+The threshold is kept only where the labelled pictures justify it, and otherwise the question keeps its plain answers.
+A text threshold no longer decides a request with pictures: register one on pictures for those requests.
+
+Qwen3.8-27B now answers [Box questions](/docs/images/#box-on-qwen38-27b), near Gemma 4 12B on generated scenes, and Qwen3.5-9B [refuses them](/docs/images/#not-on-qwen35-9b) with 422.
+Two counters, `decisio_abstention_answers_total` and `decisio_abstention_registrations_total`, count abstention by route in [Monitoring](/docs/monitoring/#features).
+
+## 0.69.0
 
 Released on 2026-12-26.
 The [residual head](/docs/tasks/residual-head/) now serves on every Gemma 4 12B, for text and image tasks: bf16 and FP8 on vLLM, and 6-bit and 8-bit MLX on a Mac, where text tasks now get it too.

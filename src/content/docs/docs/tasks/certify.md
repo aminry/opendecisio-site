@@ -5,7 +5,7 @@ description: Get answers the server stands behind. You choose the error rate; th
 
 <!-- Site-written: the second Teach and trust guide, rewritten from decisio's docs/tasks.md ("Certified answers") at the pinned release; its worked example's request is decisio's (::upstream) and the certificate and answers are that example recorded on the pinned release on the 31B, as is example 5's line by hand (src/lib/recorded.mjs), with the manual threshold and abstention from the former Use the probability guide and docs/api.md. The slider is the teach-and-certify runs' support inbox (src/lib/figures/tasks.mjs); the facts are docs/tasks.md's (src/config/sourced.mjs checks them). -->
 
-::covers{links="docs/tasks.md#certified-answers docs/tasks.md#what-certified-means=1-know-the-promise docs/tasks.md#a-worked-example=2-teach-the-task-with-a-certificate docs/tasks.md#how-many-examples-it-takes=4-have-enough-examples docs/tasks.md#where-it-stops=limits docs/api.md#abstention=let-the-server-abstain docs/tasks.md#labels-from-traffic-opt-in=certify-from-traffic-labels docs/tasks.md#estimated-labels-needed=estimate-how-many-labels-you-need"}
+::covers{links="docs/tasks.md#certified-answers docs/tasks.md#what-certified-means=1-know-the-promise docs/tasks.md#a-worked-example=2-teach-the-task-with-a-certificate docs/tasks.md#how-many-examples-it-takes=4-have-enough-examples docs/tasks.md#where-it-stops=limits docs/api.md#abstention=let-the-server-abstain docs/tasks.md#abstention-on-image-requests=abstain-on-pictures docs/tasks.md#labels-from-traffic-opt-in=certify-from-traffic-labels docs/tasks.md#estimated-labels-needed=estimate-how-many-labels-you-need"}
 
 Add a `certify` block when you teach a task, and every answer says whether it is certified.
 Pick how often a certified answer may be wrong; the server finds the threshold that keeps that promise:
@@ -194,6 +194,56 @@ A question can carry a "can't tell" option, and the server can decline to answer
 
 Register the task first and its abstention threshold second, and register both again together.
 A threshold applies only on the served name it was fitted for, so fit it on the model you serve.
+
+### Abstain on pictures
+
+Some pictures cannot answer the question at all: a satellite image sent to a question about pets, or a photo of the wrong thing.
+On a server whose base reads images itself (`--images on`), the server can say "can't tell" on those pictures instead of guessing, from a threshold registered on your labelled pictures.
+
+**Where it works.**
+On the yes/no question "Is the animal shown a cat?", with satellite pictures mixed in that the question cannot be answered on, the threshold applied in all 40 draws and abstained on all 107 unanswerable held-out pictures, with no false abstention.
+Without it, the server answers every one of them.
+
+In no draw of any question did a task get significantly fewer pictures right, or make significantly more false abstentions, than the question served without it.
+
+::source[Abstention on pictures, 2026-12-26: the tuned Gemma 4 12B with its vision add-on on a Mac, four public image questions (Oxford-IIIT Pet, Fashion-MNIST, EuroSAT), 100 or 200 labelled pictures per task with a quarter of them unanswerable, 20 draws each, about 428 held-out pictures per question.]
+
+**Where it did not apply.**
+On footwear and garment type (Fashion-MNIST) and land use (EuroSAT), the labelled pictures did not justify a threshold, so the tasks served exactly the plain answers.
+With a declared "cannot tell" option, the plain answer already abstains when that option is the likeliest: on 90.7% of the unanswerable garment pictures and 89.7% of the land-use ones.
+
+On footwear, the model answers "no" on satellite pictures with confidence, which leaves a threshold nothing to add.
+
+**Register one.**
+Send `POST /v1/abstention/tasks` with the same body as on text, from examples whose requests carry their pictures.
+An `answer` of `null` marks a picture the question cannot be answered on:
+
+::upstream{file="docs/tasks.md" section="Abstention on image requests" block="1"}
+
+- Give at least 10 examples, with 2 or more unanswerable and 2 or more answerable ones.
+- The abstain option is one of the question's own keys (`option.key`) or an appended one (`{"append": "can't tell"}`, through imajev's extension).
+- Where an [image task](#image-tasks) asks the same question, register the image task first and the threshold second, as on text: the threshold is fitted on what the task serves.
+
+**Read the record.**
+The task's record carries `"route": "image"`, and `GET /v1/abstention/tasks` lists it with whether its threshold is applied.
+Its `config` also holds `acceptance`, `loo_wins`, `loo_losses` and `sign_p`, the counts of the stricter rule below.
+
+**Why the rule is stricter on pictures.**
+As on text, a threshold is kept only when, with each example left out in turn, it gets at least one more example right than the question served without it, with no more false abstentions.
+On pictures the gain must also be clear: among the examples where the two differ, the threshold's wins against its losses must pass a one-sided exact sign test at 0.01.
+
+A threshold accepted on a margin of one or two examples abstained on noticeably more answerable new pictures than it did on the examples, so an image task keeps the plain behaviour there.
+Text abstention tasks keep their rule.
+
+There is no error target: the threshold is the one that gets the most of your examples right, so it is as good as your examples are like your traffic.
+
+**Good to know.**
+- A threshold registered on pictures decides requests with pictures only, and one registered on text decides requests without pictures only; the two can be registered side by side for the same question.
+- Before 0.70.0, a text threshold on an `--images on` server also decided requests with pictures that asked its question; register one on pictures for those requests now.
+- A registration that mixes examples with and without pictures, or that gives a `layout`, is refused with 422.
+- On a server that reads pictures with a second engine (`--image-model`), a threshold registered on pictures works as before.
+- The measurement covers one model on a Mac and four questions on three public sets, each picture alone in the request, with pictures of another set as the unanswerable ones; the vLLM path is covered by tests of the same code, not measured on a GPU.
+- [Monitoring](/docs/monitoring/#features) counts abstention by route in `decisio_abstention_answers_total` and `decisio_abstention_registrations_total`.
 
 ## Image tasks
 

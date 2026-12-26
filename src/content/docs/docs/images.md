@@ -5,7 +5,7 @@ description: Ask yes/no, choice and score questions about pictures, and find an 
 
 <!-- Site-written: the Ask about images guide. Its facts are decisio's docs/api.md, docs/box.md, docs/running.md, docs/upgrading.md, docs/reference/flags.md and EVAL_CARD.md at the pinned release (src/config/sourced.mjs checks them). -->
 
-::covers{links="docs/api.md#images=2-send-the-images docs/api.md#images-on-gemma-4---images-on=start-a-server-for-images docs/box.md=ask-where-something-is docs/running.md#images-on-qwen35-9b---images-on=qwen35-9b docs/running.md#images-on-qwen38-27b---images-on=qwen38-27b EVAL_CARD.md#1013-qwen35-9b-image-decisions=qwen35-9b EVAL_CARD.md#1014-qwen38-27b-image-decisions=qwen38-27b"}
+::covers{links="docs/api.md#images=2-send-the-images docs/api.md#images-on-gemma-4---images-on=start-a-server-for-images docs/box.md=ask-where-something-is docs/running.md#images-on-qwen35-9b---images-on=qwen35-9b docs/running.md#images-on-qwen38-27b---images-on=qwen38-27b EVAL_CARD.md#1013-qwen35-9b-image-decisions=qwen35-9b EVAL_CARD.md#1014-qwen38-27b-image-decisions=qwen38-27b docs/box.md#box-on-qwen38-27b=box-on-qwen38-27b docs/box.md#not-on-qwen35-9b=not-on-qwen35-9b EVAL_CARD.md#1015-box-on-qwen35-9b-and-qwen38-27b=box-on-qwen38-27b"}
 
 A picture goes in the request, and the answer is the one you already read for text.
 This script sends one photo as a data URL and asks whether the parcel in it is damaged:
@@ -114,8 +114,29 @@ The answer:
 - To decide in code whether something is there, ask a yes/no question beside the Box and use the Box only where it says yes.
 - Ask one thing per question: to find three mugs, ask for the left, the middle and the right one.
 
-A Box question needs a Gemma server or a Decisio-mini-4b-v1 server started with `--images on`, on vLLM; Decisio-mini-4b-v1 answers it on a Mac too.
-It is not served on a Mac with a Gemma base or by the Ollama listings.
+A Box question needs a Gemma server, a Decisio-mini-4b-v1 server or a Qwen3.8-27B server started with `--images on`, on vLLM; Decisio-mini-4b-v1 answers it on a Mac too.
+It is not served on a Mac with a Gemma base, by the Ollama listings or on Qwen3.5-9B.
+
+### Box on Qwen3.8-27B
+
+Qwen3.8-27B finds objects almost as well as Gemma 4 12B, and better than Qwen3.5-4B, on the vLLM server:
+- **Generated scenes:** mean IoU 0.91, and 99% of boxes at IoU 0.5 or more (Qwen3.5-4B: 0.66 and 70%; Gemma 4 12B at budget 560: 0.93 and 99%).
+- **Real photographs:** 0.82 and 89%, a little above the 4B's 0.81 and 87%.
+- **"Is it there":** its `confidence` tells present from absent targets with an AUROC of 0.93 on the generated scenes, against the 4B's 0.80; a yes/no question beside the Box is still the way to decide.
+- **Large pictures:** its default budget of 16,384 tokens reads a large picture at its own size, and its lead over the 4B is the same on pictures over 1.1 megapixels and on the others.
+
+::source[Box on Qwen3.5-9B and Qwen3.8-27B, 2026-12-26, one RTX PRO 6000 Blackwell, decisio 0.69.0 evaluation card, section 10.15.]
+
+It asks and answers as Qwen3.5-4B and Decisio-mini-4b-v1 do, with the same fields, headers and refusals, and never replies that a target is absent.
+A Box question took 1.3 s at the median, one per request, against 0.44 s on the 4B.
+Start it with `--base qwen3.8-27b --images on` ([Qwen3.8-27B](#qwen38-27b)).
+
+### Not on Qwen3.5-9B
+
+A server on Qwen3.5-9B refuses a request with a Box question with 422, on vLLM and on a Mac, and the message names the bases that answer one.
+`/health` reports `images.box` as false, and a request without a Box question is answered as before, pictures included.
+On plain pictures this model writes the box in the picture's pixels instead of on the grid the server reads, and the reply looks the same either way, so a box could be wrong with no error.
+For Box, serve Qwen3.8-27B or Qwen3.5-4B, Decisio-mini-4b-v1 included.
 
 ## Choose an image model
 
@@ -209,10 +230,14 @@ Its first image read takes substantially longer at the selected budget.
 The 6-bit Mac conversion was stopped by the memory guard before any reads on a 64 GB Mac.
 This base is vLLM-only.
 
+It also answers [Box questions](#box-on-qwen38-27b), near Gemma 4 12B on generated scenes.
+
 ### Limits of the two bases
 
 Both bases use their own multimodal class with thinking off and have no intent head.
-Text-only accuracy, Box accuracy and image probability calibration at the smaller budget on the held-apart questions have yet to be measured.
+Text-only accuracy and image probability calibration at the smaller budget on the held-apart questions have yet to be measured.
+Qwen3.8-27B answers [Box questions](#box-on-qwen38-27b), and Qwen3.5-9B [refuses them](#not-on-qwen35-9b).
+
 Printed-number recognition is a narrower ability than general document understanding.
 
 Use `--images on` for these models.
@@ -270,6 +295,9 @@ The server keeps a calibration only if it does no harm on your labels, and a cer
 On every Gemma 4 12B, Decisio v3 and its FP8 repository included, the [residual head](/docs/tasks/residual-head/) also learns from your labels what the model's own answer misses: on land-use satellite pictures it took accuracy from 50.7% to 86.1% at 200 labels.
 [Image tasks](/docs/tasks/#image-tasks) has the registration, [Correct a task with the residual head](/docs/tasks/residual-head/) the server setting, and [Certify answers](/docs/tasks/certify/#image-tasks) the certificate.
 
+The server can also say "can't tell" on pictures the question cannot be answered on, from a threshold registered on labelled pictures: on a yes/no question about pets with satellite pictures mixed in, it abstained on all 107 unanswerable held-out pictures with no false abstention.
+[Abstain on pictures](/docs/tasks/certify/#abstain-on-pictures) has how, and where it did not apply.
+
 ## Limits
 
 - **The 31B's text answers can shift with images on.**
@@ -278,9 +306,9 @@ On every Gemma 4 12B, Decisio v3 and its FP8 repository included, the [residual 
   A deployment that serves mostly text on the 31B can keep images off, or serve images from a separate server.
 - **The 12B refuses budget 1120.**
 - **Only image tasks apply to a request with images.**
-  An [image task](/docs/tasks/#image-tasks), registered from labelled pictures, brings calibration, the residual head on Gemma 4 12B and a certificate; no text task, intent head, fast table or thinking when unsure is applied.
+  An [image task](/docs/tasks/#image-tasks), registered from labelled pictures, brings calibration, the residual head on Gemma 4 12B and a certificate, and an [abstention threshold](/docs/tasks/certify/#abstain-on-pictures) registered on pictures applies too; no text task, text threshold, intent head, fast table or thinking when unsure is applied.
 - **Box needs a vLLM server, or Decisio-mini-4b-v1 on a Mac.**
-  It is not answered on a Mac with a Gemma base, by the Ollama listings or on the `--image-model` route.
+  It is not answered on a Mac with a Gemma base, by the Ollama listings, on the `--image-model` route or on Qwen3.5-9B.
 - **The Qwen route's figures were measured on its earlier layout.**
   `--image-prompt legacy` keeps that layout, is deprecated, and a later release removes it.
 - **Generated scenes are easier than photographs.**
