@@ -50,6 +50,7 @@ The current release is read from `upstream.json`.
 | `/docs/tasks/drift/` | Watch for drift |
 | `/docs/tasks/dynamic/` | Teach a task whose options change |
 | `/docs/tasks/fast-table/` | Add a decision fast path |
+| `/docs/tasks/residual-head/` | Correct a task with the residual head |
 | `/docs/think/` | Think when unsure |
 | `/docs/troubleshooting/` | Troubleshoot |
 | `/docs/upgrading/` | Upgrade |

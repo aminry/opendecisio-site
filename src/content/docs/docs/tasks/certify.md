@@ -204,6 +204,8 @@ Add the `certify` block to an [image task](/docs/tasks/#image-tasks)'s registrat
 - **Read alone:** a certified question about pictures is read alone with the request's pictures, as a certified text question is.
 - **The same rule for change:** the certificate covers the image setting as well as the rest of the serving setup, so a new decisio version or another engine suspends it (`serving_stack_changed`) until you certify again.
 - **Certify again on new pictures:** `POST /v1/tasks/{id}/certify` with new image examples.
+- **With the residual head:** where an image task keeps the [residual head](/docs/tasks/residual-head/) on Gemma 4 12B, the certificate is made on the answers the task serves with it, so a weak question can certify answers it could not before.
+  On land-use pictures at 200 labels, the head took the certified share at a 10% target from none to 27%.
 
 How many labelled pictures it takes: the server holds back half, and a 10% target needs 29 held back, a 5% target 59 ([Have enough examples](#4-have-enough-examples)).
 

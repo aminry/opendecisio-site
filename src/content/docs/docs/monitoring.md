@@ -122,6 +122,8 @@ Inspect these counts when introducing a feature, and use the suspension gauges a
 | `decisio_registrations_total` | counter | kind, outcome | Teach and certify attempts by `success` or `error`. |
 | `decisio_teach_answers_total` | counter | route, calibration | Answers through a registered task, by route (`text` or `image`) and by what its calibration did: `applied`, `gate_kept_base` (an [image task](/docs/tasks/#image-tasks) whose no-harm gate kept the model's confidence) or `not_applied`. |
 | `decisio_teach_registrations_total` | counter | route, calibration | Successful task registrations from examples, by route and by the same calibration outcome. |
+| `decisio_teach_residual_head_answers_total` | counter | route | Answers served with a task's [residual head](/docs/tasks/residual-head/), by route. |
+| `decisio_teach_residual_head_registrations_total` | counter | route, applied | Successful task registrations from examples, by route and by whether the residual head was kept (`true`) or not (`false`). |
 | `decisio_registration_seconds` | histogram | kind | Duration of those attempts. |
 | `decisio_adapter_answers_total` | counter | adapter | Answers using a named loaded adapter. |
 | `decisio_fast_tables_suspended` | gauge | | Fixed and learning tables currently suspended. |

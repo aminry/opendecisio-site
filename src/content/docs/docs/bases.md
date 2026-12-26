@@ -32,6 +32,7 @@ Every command above turns pictures on with `--images on`, except the Qwen3.6 bas
 | Qwen3.8-27B | `qwen3.8-27b` | FP8 | NVIDIA (measured on 96 GB) | [image probability calibration](/docs/images/#qwen38-27b) |
 
 The tuned 12B remains recommended for images.
+On Gemma 4 12B in bf16, Decisio v3 included, a task can also get the residual head, on text and on pictures: [Correct a task with the residual head](/docs/tasks/residual-head/).
 [Choose an image model](/docs/images/#choose-an-image-model) has the new bases’ start commands, measured gains and limitations.
 
 [Requirements and limits](/docs/limits/) has each machine's memory and longest text; [Benchmarks](/benchmarks/) compares the three.

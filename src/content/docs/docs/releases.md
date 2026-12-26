@@ -15,7 +15,16 @@ uv run python -c "from importlib.metadata import version; print(version('decisio
 
 ::figure{name="release-timeline"}
 
-## The latest release: 0.67.0
+## The latest release: 0.68.0
+
+Released on 2026-12-26.
+On Gemma 4 12B, an [image task](/docs/tasks/#image-tasks) can now get the residual head, for choice questions of 3 or more options and for yes/no questions, kept only where cross-validation on your labels says it helps.
+
+On vLLM it needs the same engine setting as on text tasks, and on a Mac nothing extra ([Correct a task with the residual head](/docs/tasks/residual-head/)).
+Two counters, `decisio_teach_residual_head_answers_total` and `decisio_teach_residual_head_registrations_total`, count it in [Monitoring](/docs/monitoring/#features).
+Image tasks registered before serve as they did until registered again, and text tasks are unchanged.
+
+## 0.67.0
 
 Released on 2026-12-25.
 [Image tasks](/docs/tasks/#image-tasks) teach and certify a question about pictures from labelled pictures, on a base that reads images itself.
