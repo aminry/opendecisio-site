@@ -123,6 +123,25 @@ h1#_top {
 	padding-inline: 0;
 }
 
+/* Short inline code (a flag and its value, a model name) and each short word of longer code stay on one line, and a
+   word's leading hyphens never end a line, so --backend never reads as -backend (src/lib/inline-code.mjs). The table
+   selector outranks the table rules above, so it holds in a table cell too. */
+code.nowrap,
+code .nowrap,
+code .lead,
+.sl-markdown-content .table-wrap > table :is(th, td) :is(code.nowrap, code .nowrap, code .lead) {
+	white-space: nowrap;
+}
+
+/* In a table of one or two columns narrower than 36rem (a phone), which may not scroll, short code may break at an
+   inner hyphen so the table still fits; the leading hyphens stay with their word. A wider table scrolls inside its
+   focusable frame instead (src/lib/rehype-tables.mjs), so its code stays whole. */
+@container (max-width: 36rem) {
+	.sl-markdown-content .table-wrap:not([role='region']) > table :is(th, td) :is(code.nowrap, code .nowrap) {
+		white-space: normal;
+	}
+}
+
 .sl-markdown-content .table-wrap > table :is(th, td) {
 	min-width: 5rem;
 }

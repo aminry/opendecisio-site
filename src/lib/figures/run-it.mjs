@@ -3,6 +3,7 @@
 // stops the build when one no longer says it.
 import { readUpstream } from '../upstream.mjs';
 import { esc, panel } from './core.mjs';
+import { inlineCode } from '../inline-code.mjs';
 
 const text = (file) => readUpstream(file);
 const must = (source, re, what) => {
@@ -25,9 +26,9 @@ function serveLifecycle() {
 	const [, grace, more] = must(run, /after (\d+) seconds, once every request in flight has its answer \(waiting at most (\d+) seconds more\), the server stops its engine processes and exits with code 70/, 'the grace before the exit');
 	const after = must(run, /The in-process arrangement therefore exits about (\d+) seconds after the failing request/, 'when the in-process arrangement exits')[1];
 	const body = steps([
-		{ title: 'Healthy', note: '<code>/health</code> answers 200; requests are served' },
+		{ title: 'Healthy', note: '<code class="nowrap">/health</code> answers 200; requests are served' },
 		{ title: 'A request fails', note: `the server probes the engine, for ${probe} seconds or longer if the engine has been slow` },
-		{ title: 'The engine is dead', note: 'every request, and <code>/health</code>, answers 503 with the reason' },
+		{ title: 'The engine is dead', note: 'every request, and <code class="nowrap">/health</code>, answers 503 with the reason' },
 		{ title: 'Exit code 70', note: `${grace} seconds later, at most ${more} more for requests in flight: about ${after} seconds after the failing request` },
 		{ title: 'Your supervisor', note: 'starts a new server, which loads the model again' },
 	]);
@@ -68,7 +69,7 @@ export function symptomTable(group) {
 	const rows = symptoms.filter((s) => s.group === group);
 	if (!rows.length) throw new Error(`symptoms: no group "${group}"`);
 	for (const s of rows) for (const [file, needle] of s.needs) if (!text(file).includes(needle)) throw new Error(`symptoms: ${file} no longer says "${needle}"`);
-	const md = (t) => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>');
+	const md = (t) => esc(t).replace(/`([^`]+)`/g, (_, c) => inlineCode(c));
 	const heads = ['What you see', 'Why', 'What to do'];
 	return `<div class="table-wrap"${heads.length >= 3 ? ' tabindex="0" role="region" aria-label="Table, scrolls sideways when it does not fit"' : ''}><table class="docs-table"><thead><tr>${heads.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((s) => `<tr>${[s.sees, s.cause, s.does].map((c, i) => `<td data-label="${heads[i]}">${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }

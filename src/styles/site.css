@@ -798,6 +798,14 @@ main code {
 	overflow-wrap: anywhere;
 }
 
+/* Short inline code, and each short word of longer code, stays on one line, and a word's leading hyphens never end a
+   line, so --backend never reads as -backend (src/lib/inline-code.mjs). */
+code.nowrap,
+code .nowrap,
+code .lead {
+	white-space: nowrap;
+}
+
 .nav-toggle {
 	display: none;
 }

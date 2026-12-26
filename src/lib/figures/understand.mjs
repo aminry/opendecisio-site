@@ -3,6 +3,7 @@
 import { slugify } from '../upstream-map.mjs';
 import { readUpstream } from '../upstream.mjs';
 import { esc, p2, panel, recorded, sourceLine } from './core.mjs';
+import { inlineCode } from '../inline-code.mjs';
 
 const text = (file) => readUpstream(file);
 const must = (source, re, what) => {
@@ -13,7 +14,7 @@ const must = (source, re, what) => {
 const has = (source, needle, what) => {
 	if (!source.includes(needle)) throw new Error(`docs-figures: the pinned release no longer says ${what}`);
 };
-const md = (t) => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>');
+const md = (t) => esc(t).replace(/`([^`]+)`/g, (_, c) => inlineCode(c));
 
 // --- How it works -------------------------------------------------------------------------------------------------------
 
