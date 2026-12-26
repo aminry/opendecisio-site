@@ -10,6 +10,7 @@
 // - every focusable element reachable with the keyboard (desktop, light);
 // - every image loaded, every clip a sized video with a lazily loaded, sized poster;
 // - every line in a figure painted (no gradient stroke on a line with an empty bounding box);
+// - inline code never broken after its leading hyphens, short inline code on one line;
 // - the page no wider than the screen; and, once per engine, that search works and that the home page's Teach it
 //   tiles never state a count ahead of their share (stepped through on Playwright's clock).
 // It saves a full-page screenshot of every page and variant to .browser/<engine>/, and its problems, one to a line, to
@@ -337,6 +338,25 @@ try {
 					codeThatWraps: [...document.querySelectorAll('main pre')]
 						.filter((pre) => getComputedStyle(pre.querySelector('code') ?? pre).whiteSpace !== 'pre')
 						.map((pre) => `${pre.getAttribute('aria-label') ?? pre.textContent.trim().slice(0, 30)} wraps its lines`),
+					// Inline code never breaks after a word's leading hyphens (`--backend` read as `-backend`), and short code (a flag,
+					// a model name) never breaks at all (src/lib/inline-code.mjs): every inline code of up to 24 characters is marked
+					// to stay whole and sits on one line, except in a one- or two-column docs table narrower than 36rem, which may not
+					// scroll, where it may break at an inner hyphen; every leading-hyphen part sits on one line everywhere.
+					inlineCodeBreaks: (() => {
+						// The width a container query measures: the content box.
+						const contentWidth = (el) => el.clientWidth - parseFloat(getComputedStyle(el).paddingLeft) - parseFloat(getComputedStyle(el).paddingRight);
+						const lines = (el) => new Set([...el.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top))).size;
+						return [...document.querySelectorAll('main code')].filter((c) => !c.closest('pre') && c.getClientRects().length).flatMap((c) => {
+							const text = c.textContent;
+							const out = [];
+							if ([...c.querySelectorAll('.lead')].some((l) => lines(l) > 1)) out.push(`"${text.slice(0, 40)}" ends a line on its leading hyphen`);
+							if (text.length > 24) return out;
+							if (!c.classList.contains('nowrap')) out.push(`"${text}" is short inline code not marked to stay on one line (src/lib/inline-code.mjs)`);
+							const narrowTable = c.closest('.table-wrap:not([role="region"])');
+							if (lines(c) > 1 && !(narrowTable && contentWidth(narrowTable) <= 36 * 16)) out.push(`"${text}" is short inline code split over two lines`);
+							return out;
+						});
+					})(),
 					// A line in a figure is drawn: a stroke painted with a gradient in its bounding box's units (the default) is not
 					// painted at all on a straight horizontal or vertical line, whose box has no height or width.
 					unpaintedStrokes: [...document.querySelectorAll('svg path, svg line, svg polyline')]
@@ -390,6 +410,7 @@ try {
 				for (const t of state.wideTables) report(engineName, route, v.name, t);
 				for (const a of state.anchorsUnderHeader) report(engineName, route, v.name, `an in-page link lands under the sticky header: ${a}`);
 				for (const c of state.codeThatWraps) report(engineName, route, v.name, `code block wraps: ${c}`);
+				for (const c of state.inlineCodeBreaks) report(engineName, route, v.name, `inline code: ${c}`);
 				for (const s of state.unpaintedStrokes) report(engineName, route, v.name, `a line is not drawn (its gradient needs gradientUnits="userSpaceOnUse"): ${s}`);
 
 				const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();

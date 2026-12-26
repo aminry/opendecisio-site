@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pin, readUpstream, siteRoot } from '../upstream.mjs';
 import { esc, panel } from './core.mjs';
+import { inlineCode } from '../inline-code.mjs';
 
 const SERVED = 'decisio-gemma-4-31b-it-letters';
 
@@ -68,7 +69,7 @@ export function integrationsTable() {
 	const what = (it) => (/\s/.test(it.version) ? it.version : `${it.package} ${it.version}`);
 	// Wrapped and labelled as src/lib/rehype-tables.mjs does a Markdown table, so it stacks the same way in a narrow column.
 	const heads = ['Framework, as checked', 'Base URL', 'Timeout and retries'];
-	const cells = (it) => [`<b>${esc(it.name)}</b><br><span class="integrations__ver">${esc(what(it))}; ${it.checks} of ${it.checks} checks passed</span>`, `<code>http://127.0.0.1:8000${it.v1 ? '/v1' : ''}</code>`, esc(it.timeout)];
+	const cells = (it) => [`<b>${esc(it.name)}</b><br><span class="integrations__ver">${esc(what(it))}; ${it.checks} of ${it.checks} checks passed</span>`, inlineCode(`http://127.0.0.1:8000${it.v1 ? '/v1' : ''}`), esc(it.timeout)];
 	const rows = data.items.map((it) => `<tr>${cells(it).map((c, i) => `<td data-label="${heads[i]}">${c}</td>`).join('')}</tr>`).join('');
 	return `<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways when it does not fit"><table class="integrations docs-table">
 <thead><tr>${heads.map((h) => `<th>${h}</th>`).join('')}</tr></thead>

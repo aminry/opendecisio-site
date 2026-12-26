@@ -38,6 +38,7 @@ import { integrationsTable } from './figures/use-from.mjs';
 import { taskGains } from './teach.mjs';
 import { symptomTable } from './figures/run-it.mjs';
 import { proofHtml, value } from './use-cases.mjs';
+import { inlineCode } from './inline-code.mjs';
 
 const parser = unified().use(remarkParse).use(remarkGfm);
 const cache = new Map();
@@ -334,7 +335,7 @@ export default function remarkUpstream(options = {}) {
 		// ::glossary-table: the glossary's words, each in a row with its own anchor (src/lib/glossary.mjs).
 		visit(tree, 'leafDirective', (node, index, parent) => {
 			if (node.name !== 'glossary-table') return;
-			const md = (t) => t.replace(/`([^`]+)`/g, '<code>$1</code>');
+			const md = (t) => t.replace(/`([^`]+)`/g, (_, c) => inlineCode(c));
 			const rows = glossaryTerms().map((g) => `<tr id="${g.anchor}"><th scope="row">${g.word}</th><td data-label="What it means">${md(g.means)}</td></tr>`).join('');
 			parent.children.splice(index, 1, { type: 'html', value: `<div class="table-wrap"><table class="docs-table glossary-table"><thead><tr><th scope="col">Word</th><th scope="col">What it means</th></tr></thead><tbody>${rows}</tbody></table></div>` });
 			return index + 1;

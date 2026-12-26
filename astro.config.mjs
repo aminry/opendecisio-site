@@ -4,6 +4,7 @@ import starlight from '@astrojs/starlight';
 import { defineConfig, fontProviders } from 'astro/config';
 import codeFocus from './src/lib/expressive-code-focus.mjs';
 import codeHeader from './src/lib/expressive-code-header.mjs';
+import rehypeInlineCode from './src/lib/rehype-inline-code.mjs';
 import rehypeTables from './src/lib/rehype-tables.mjs';
 import rehypeThemedImages from './src/lib/rehype-themed-images.mjs';
 import remarkUpstream from './src/lib/remark-upstream.mjs';
@@ -24,7 +25,7 @@ const socialTags = social
 export default defineConfig({
 	site: site.url,
 	trailingSlash: 'always',
-	markdown: { remarkPlugins: [remarkUpstream], rehypePlugins: [rehypeTables, rehypeThemedImages] },
+	markdown: { remarkPlugins: [remarkUpstream], rehypePlugins: [rehypeInlineCode, rehypeTables, rehypeThemedImages] },
 	// Self-hosted from the fontsource packages, preloaded, each with a fallback
 	// adjusted to its metrics, so text does not move when the font arrives. The
 	// fallbacks are Arial and Courier New because every system has them or a

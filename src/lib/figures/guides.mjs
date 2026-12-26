@@ -3,6 +3,7 @@ import { readUpstream } from '../upstream.mjs';
 import { questionExample } from '../question-examples.mjs';
 import { RECIPES } from '../use-cases.mjs';
 import { esc, panel } from './core.mjs';
+import { inlineCode } from '../inline-code.mjs';
 import { fastPathFigures } from './fast-path.mjs';
 
 const needs = (file, phrase) => {
@@ -35,7 +36,7 @@ function dynamic() {
 		['Keep the question', 'A dynamic task matches the question’s instructions.'],
 		['Supply candidates', 'Each request can supply its own choice options.'],
 		['Read this answer', 'Its probability keys are the options in this request.'],
-	]) + `<details><summary>Compare two complete example requests</summary><div class="fig__cols">${requests.map((request, i) => `<div class="fig__col"><p class="fig__colhead">Request ${i + 1}</p><pre class="fig__json" tabindex="0"><code>${esc(JSON.stringify(request, null, 2))}</code></pre><p>Answer probability keys: ${Object.keys(request.questions.category.criteria).map((key) => `<code>${esc(key)}</code>`).join(', ')}.</p></div>`).join('')}</div></details>`;
+	]) + `<details><summary>Compare two complete example requests</summary><div class="fig__cols">${requests.map((request, i) => `<div class="fig__col"><p class="fig__colhead">Request ${i + 1}</p><pre class="fig__json" tabindex="0"><code>${esc(JSON.stringify(request, null, 2))}</code></pre><p>Answer probability keys: ${Object.keys(request.questions.category.criteria).map((key) => inlineCode(esc(key))).join(', ')}.</p></div>`).join('')}</div></details>`;
 	return panel({ name: 'dynamic-options', label: 'Changing options', title: 'Keep the instruction stable while the candidate list changes.', desc: 'Two illustrative choice requests share an instruction. The first offers billing, access and bug; the second billing, access and refunds. Each answer uses its own request’s keys.', body, interactive: true, legend: 'Register the dynamic task with a certificate before using its certified-answer path.', source: 'Illustrative requests, using the choice tutorial. Matching behavior: the pinned task and API guides.' });
 }
 

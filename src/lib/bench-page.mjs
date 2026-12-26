@@ -120,7 +120,7 @@ export function demoPlayers() {
 		return { name: s.heading, table: t };
 	});
 	// The table's model IDs and routes, less the padding flag, which says nothing to a reader.
-	const rows = players.rows.map((r) => r.map((c) => c.replace(/ \(<code>--base [^<]*<\/code>\)/, '')));
+	const rows = players.rows.map((r) => r.map((c) => c.replace(/ \(<code[^>]*>--base [^<]*<\/code>\)/, '')));
 	return { head: players.head, rows, games, dates };
 }
 
