@@ -266,7 +266,9 @@ The image figures above use the FP8 calibrated Decisio v3 checkpoint at budget 5
 
 A question you ask about your own pictures again and again can be taught from labelled pictures, as a text question is.
 The server keeps a calibration only if it does no harm on your labels, and a certificate marks the answers you can act on without a review.
-[Image tasks](/docs/tasks/#image-tasks) has the registration, and [Certify answers](/docs/tasks/certify/#image-tasks) the certificate.
+
+On every Gemma 4 12B, Decisio v3 and its FP8 repository included, the [residual head](/docs/tasks/residual-head/) also learns from your labels what the model's own answer misses: on land-use satellite pictures it took accuracy from 50.7% to 86.1% at 200 labels.
+[Image tasks](/docs/tasks/#image-tasks) has the registration, [Correct a task with the residual head](/docs/tasks/residual-head/) the server setting, and [Certify answers](/docs/tasks/certify/#image-tasks) the certificate.
 
 ## Limits
 
@@ -276,7 +278,7 @@ The server keeps a calibration only if it does no harm on your labels, and a cer
   A deployment that serves mostly text on the 31B can keep images off, or serve images from a separate server.
 - **The 12B refuses budget 1120.**
 - **Only image tasks apply to a request with images.**
-  An [image task](/docs/tasks/#image-tasks), registered from labelled pictures, brings calibration and a certificate; no text task, intent head, fast table or thinking when unsure is applied.
+  An [image task](/docs/tasks/#image-tasks), registered from labelled pictures, brings calibration, the residual head on Gemma 4 12B and a certificate; no text task, intent head, fast table or thinking when unsure is applied.
 - **Box needs a vLLM server, or Decisio-mini-4b-v1 on a Mac.**
   It is not answered on a Mac with a Gemma base, by the Ollama listings or on the `--image-model` route.
 - **The Qwen route's figures were measured on its earlier layout.**

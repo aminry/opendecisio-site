@@ -399,6 +399,12 @@ export const plan = [
 	// Image tasks: decisio's registration shape, then a script that registers the reader's own labelled pictures.
 	{ page: '/docs/tasks/', n: 8, mode: 'example', expect: "curl -s http://127.0.0.1:8000/v1/tasks -H 'Content-Type: application/json' -d '{\n  \"id\": \"land-cover\"," },
 	{ page: '/docs/tasks/', n: 9, mode: 'shown', expect: 'import base64\nimport csv', why: 'it needs a server whose base reads images, started with --images on, and labelled pictures of your own; the CPU stand-in reads text only' },
+	// Correct a task with the residual head: a 12B start on a card and on a Mac, then reading the record and the counters of a task
+	// with the head, which the stand-in (another base) never fits.
+	{ page: '/docs/tasks/residual-head/', n: 1, mode: 'shown', expect: 'pip install "decisio[serve]==', why: 'it needs Linux with an NVIDIA card with room for the 12B in bf16' },
+	{ page: '/docs/tasks/residual-head/', n: 2, mode: 'shown', expect: 'pip install "decisio[mlx-images]==', why: 'it needs an Apple silicon Mac with room for the 12B and its vision add-on' },
+	{ page: '/docs/tasks/residual-head/', n: 3, mode: 'shown', expect: 'curl -s http://127.0.0.1:8000/v1/tasks/land-cover \\', why: 'it needs a task registered on a Gemma 4 12B server' },
+	{ page: '/docs/tasks/residual-head/', n: 4, mode: 'shown', expect: 'curl -s http://127.0.0.1:8000/metrics | grep decisio_teach_residual_head', why: 'it needs a 12B server started with --residual-head on, where the counters have something to count' },
 	// Certify answers: the walk-through's 120 tickets registered with a certificate on the stand-in (what it printed is shown),
 	// then the certificate and answers of decisio's worked example recorded on the 31B at the pinned release
 	// (src/lib/recorded.mjs), then the threshold picked by hand, on the stand-in.

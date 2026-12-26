@@ -180,6 +180,11 @@ const layoutHealth = () => `curl -s http://127.0.0.1:8000/health \\\n  | python3
 const concurrencyHealth = () => `curl -s http://127.0.0.1:8000/health \\\n  | python3 -c 'import json, sys; print(json.dumps(json.load(sys.stdin)["concurrency"], indent=1))'`;
 
 // Teach a task: where the server saves its tasks, from /health.
+// Correct a task with the residual head: the vLLM start with --residual-head on (decisio's docs/tasks.md), and the Mac's.
+const residualHeadStart = () => `pip install "decisio[serve]==${version()}"\npython -m decisio.serve.vllm_engine \\\n  --base tachara-ai/Decisio-12b-tuned-v3-calibrated --residual-head on --images on`;
+const residualHeadMacStart = () => `pip install "decisio[mlx-images]==${version()}"\npython -m decisio.serve.vllm_engine --backend mlx \\\n  --base tachara-ai/Decisio-12b-tuned-v3-mlx-calibrated --images on`;
+const residualHeadRead = () => `curl -s http://127.0.0.1:8000/v1/tasks/land-cover \\\n  | python3 -c 'import json, sys; h = json.load(sys.stdin)["head_v2"]; print(h["applied"], h["reason"], h.get("weight"))'`;
+const residualHeadMetrics = () => `curl -s http://127.0.0.1:8000/metrics | grep decisio_teach_residual_head`;
 const tasksHealth = () => `curl -s http://127.0.0.1:8000/health \\\n  | python3 -c 'import json, sys; print(json.dumps(json.load(sys.stdin)["systemone"]["task_store"], indent=1))'`;
 
 // The recorded answers as the comment lines a client prints: one per question, its likeliest option and probability.
@@ -319,6 +324,10 @@ export const siteBlocks = {
 	get 'layout-health'() { return { lang: 'bash', text: layoutHealth() }; },
 	get 'concurrency-health'() { return { lang: 'bash', text: concurrencyHealth() }; },
 	get 'tasks-health'() { return { lang: 'bash', text: tasksHealth() }; },
+	get 'residual-head-start'() { return { lang: 'bash', text: residualHeadStart() }; },
+	get 'residual-head-mac-start'() { return { lang: 'bash', text: residualHeadMacStart() }; },
+	get 'residual-head-read'() { return { lang: 'bash', text: residualHeadRead() }; },
+	get 'residual-head-metrics'() { return { lang: 'bash', text: residualHeadMetrics() }; },
 	get 'images-start'() { return { lang: 'bash', text: `pip install "decisio[serve]==${version()}"\npython -m decisio.serve.vllm_engine --base gemma-4-12b --images on` }; },
 	get 'images-mac-start'() { return { lang: 'bash', text: `uv sync --extra mlx-images\nuv run python -m decisio.serve.vllm_engine --backend mlx --base gemma-4-12b --model google/gemma-4-12B-it --images on` }; },
 	get 'images-qwen-start'() { return { lang: 'bash', text: `python -m decisio.serve.vllm_engine --base qwen3.6-35b-a3b --image-model Qwen/Qwen3.6-35B-A3B-FP8` }; },

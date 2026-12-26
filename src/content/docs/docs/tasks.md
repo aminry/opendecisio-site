@@ -57,8 +57,8 @@ The answer has one record for each correction, `calibration` and `head`:
 The server keeps a correction only when it helps on examples held out from fitting.
 On Gemma 4 12B and Decisio v3, from 50 labelled examples, choice and yes/no tasks and score tasks of 3 to 4 or 10 or more levels instead get a calibration that fits a temperature and a bias per option together, weighted by how well each fit explains your examples; it is always applied, and its record says `method: "evidence_averaged_temperature_bias"`.
 
-On Gemma 4 12B (bf16), a choice task of 3 or more options that the intent head does not serve can also get a residual head, recorded in `head_v2`.
-It needs more than 50 labelled examples and a server whose engine reads layer 36's state mean, which is off by default.
+On Gemma 4 12B, in every form decisio serves it, a choice task of 3 or more options that the intent head does not serve can also get a residual head, recorded in `head_v2`.
+It needs more than 50 labelled examples and, on vLLM, a server started with `--residual-head on`: [Correct a task with the residual head](/docs/tasks/residual-head/) shows how.
 
 When the server declines a correction, the question is answered exactly as before:
 - **Too few examples:** add more, up to 20 for the correction or 10 per option for the head, and register again. When the head is declined for this, `short_options` names the options that have too few, each with its count.
@@ -105,6 +105,11 @@ Register older tasks again to get the registration part of the report.
 
 See the [HTTP API report fields](/docs/api/#task-error-report) for details.
 
+### Correct it with the residual head
+
+If the task still gets too many answers wrong, the residual head can learn from your labels what the model's answer misses, on every Gemma 4 12B, Decisio v3 included, for texts and for pictures.
+[Correct a task with the residual head](/docs/tasks/residual-head/) has where it works, the start command and the fields to read.
+
 ## 5. Ask, and check that it applied
 
 Ask the question exactly as registered:
@@ -138,7 +143,7 @@ To move a task to another machine, export it and import it there, or start the s
 ## Image tasks
 
 You ask the same question about your own pictures again and again: which land cover a satellite image shows, or whether a receipt's total reaches an amount.
-Teach it from labelled pictures, and the server answers it with confidence checked on your own labels.
+Teach it from labelled pictures, and the server answers it with confidence checked on your own labels, corrected by the [residual head](/docs/tasks/residual-head/) on Gemma 4 12B where that helps.
 Add a certificate, and the answers it certifies are the ones you can act on without a review.
 
 ### Which servers take one
@@ -209,16 +214,19 @@ with urllib.request.urlopen(request) as response:
     task = json.load(response)
 
 calibration = task["calibration"]
+head = task["head_v2"]
 certificate = task.get("certificate") or {}
 shown = {
     "route": task["route"],
     "calibration": {k: calibration.get(k) for k in ("applied", "reason", "gate")},
+    "head_v2": {k: head.get(k) for k in ("applied", "reason", "weight", "alpha")},
     "certificate": {k: certificate.get(k) for k in ("alpha", "n", "threshold", "certified_n")},
 }
 print(json.dumps(shown, indent=1))
 ```
 
 The task's record says `"route": "image"`, in this response, in `GET /v1/tasks` and in an export.
+The script prints `head_v2` too: on a server that can fit the [residual head](/docs/tasks/residual-head/), it says whether the head was kept and why.
 
 ### What the gate does
 
@@ -240,6 +248,12 @@ When the calibration does not pass, the task serves the model's own confidence a
 
 Text tasks keep their own rule, measured on text: the gate is not applied to them.
 
+### The residual head on pictures
+
+On Gemma 4 12B, Decisio v3 included, an image task can also get the residual head, for choice questions of 3 or more options and for yes/no questions.
+It gains the most where the model alone is weakest: on land-use satellite pictures with 200 labels, accuracy went from 50.7% to 86.1%.
+It is fitted after the gate has decided and kept only where cross-validation on your examples says it helps; [Correct a task with the residual head](/docs/tasks/residual-head/) has the measured gains, the server setting and the limits.
+
 ### Ask a question about a picture
 
 Ask the question exactly as registered, with the pictures, and the image task answers it, as `x-decisio-tasks` says.
@@ -253,13 +267,13 @@ A text task never answers a request with pictures, and an image task never answe
 ### What an image task does not have
 
 These are refused at registration with 422, or not served on a request with pictures:
-- the intent head and the residual head: an image task has calibration only;
+- the intent head (the [residual head](/docs/tasks/residual-head/) applies);
 - a fast table, labels from traffic, the `average_error` mode, a `context`, `"options": "dynamic"` and `coverage_examples`;
 - thinking when unsure and `over_limit: "truncate"`;
 - the label review, which was measured on text tasks.
 
 A server with another image budget or another vision add-on does not apply an image task, and refuses to import it.
-[Monitoring](/docs/monitoring/#features) counts its registrations and answers in `decisio_teach_registrations_total` and `decisio_teach_answers_total`, by route and by what calibration did.
+[Monitoring](/docs/monitoring/#features) counts its registrations and answers in `decisio_teach_registrations_total` and `decisio_teach_answers_total`, by route and by what calibration did, and the residual head's in `decisio_teach_residual_head_registrations_total` and `decisio_teach_residual_head_answers_total`.
 
 ## What it does
 
@@ -282,6 +296,7 @@ These compare the taught server with the untaught one on the same messages, whic
 ## What next
 
 - [Certify answers](/docs/tasks/certify/): get answers the server stands behind, at the error rate you choose.
+- [Correct a task with the residual head](/docs/tasks/residual-head/): on Gemma 4 12B, learn from your labels what the model's answer misses, on texts and pictures.
 - [Watch for drift](/docs/tasks/drift/): know when traffic moves away from your examples.
 - [Add a decision fast path](/docs/tasks/fast-table/): an opt-in learned classifier on the server's CPU, before the model, for recurring choice and yes/no decisions.
 - [Send a fixed text once](/docs/tasks/context/): a policy or rubric every request is read against, sent once at registration.
