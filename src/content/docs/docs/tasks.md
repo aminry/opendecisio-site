@@ -57,8 +57,8 @@ The answer has one record for each correction, `calibration` and `head`:
 The server keeps a correction only when it helps on examples held out from fitting.
 On Gemma 4 12B and Decisio v3, from 50 labelled examples, choice and yes/no tasks and score tasks of 3 to 4 or 10 or more levels instead get a calibration that fits a temperature and a bias per option together, weighted by how well each fit explains your examples; it is always applied, and its record says `method: "evidence_averaged_temperature_bias"`.
 
-On Gemma 4 12B (bf16), a choice task of 3 or more options that the intent head does not serve can also get a residual head, recorded in `head_v2`.
-It needs more than 50 labelled examples and a server whose engine reads layer 36's state mean: [Correct a task with the residual head](/docs/tasks/residual-head/) shows how.
+On Gemma 4 12B, in every form decisio serves it, a choice task of 3 or more options that the intent head does not serve can also get a residual head, recorded in `head_v2`.
+It needs more than 50 labelled examples and, on vLLM, a server started with `--residual-head on`: [Correct a task with the residual head](/docs/tasks/residual-head/) shows how.
 
 When the server declines a correction, the question is answered exactly as before:
 - **Too few examples:** add more, up to 20 for the correction or 10 per option for the head, and register again. When the head is declined for this, `short_options` names the options that have too few, each with its count.
@@ -107,7 +107,7 @@ See the [HTTP API report fields](/docs/api/#task-error-report) for details.
 
 ### Correct it with the residual head
 
-If the task still gets too many answers wrong, the residual head can learn from your labels what the model's answer misses, on Gemma 4 12B in bf16 and Decisio v3, for texts and for pictures.
+If the task still gets too many answers wrong, the residual head can learn from your labels what the model's answer misses, on every Gemma 4 12B, Decisio v3 included, for texts and for pictures.
 [Correct a task with the residual head](/docs/tasks/residual-head/) has where it works, the start command and the fields to read.
 
 ## 5. Ask, and check that it applied

@@ -180,13 +180,8 @@ const layoutHealth = () => `curl -s http://127.0.0.1:8000/health \\\n  | python3
 const concurrencyHealth = () => `curl -s http://127.0.0.1:8000/health \\\n  | python3 -c 'import json, sys; print(json.dumps(json.load(sys.stdin)["concurrency"], indent=1))'`;
 
 // Teach a task: where the server saves its tasks, from /health.
-// Turn on the residual head (Teach a task): the engine setting exactly as decisio's docs/tasks.md gives it at the pin.
-const residualEngine = () => {
-	const m = readUpstream('docs/tasks.md').match(/The engine must be started with it: `(--engine '[^`]+')`/);
-	if (!m) throw new Error("docs/tasks.md no longer gives the residual head's engine setting");
-	return m[1];
-};
-const residualHeadStart = () => `pip install "decisio[serve]==${version()}"\npython -m decisio.serve.vllm_engine \\\n  --base tachara-ai/Decisio-12b-tuned-v3-calibrated --images on \\\n  ${residualEngine()}`;
+// Correct a task with the residual head: the vLLM start with --residual-head on (decisio's docs/tasks.md), and the Mac's.
+const residualHeadStart = () => `pip install "decisio[serve]==${version()}"\npython -m decisio.serve.vllm_engine \\\n  --base tachara-ai/Decisio-12b-tuned-v3-calibrated --residual-head on --images on`;
 const residualHeadMacStart = () => `pip install "decisio[mlx-images]==${version()}"\npython -m decisio.serve.vllm_engine --backend mlx \\\n  --base tachara-ai/Decisio-12b-tuned-v3-mlx-calibrated --images on`;
 const residualHeadRead = () => `curl -s http://127.0.0.1:8000/v1/tasks/land-cover \\\n  | python3 -c 'import json, sys; h = json.load(sys.stdin)["head_v2"]; print(h["applied"], h["reason"], h.get("weight"))'`;
 const residualHeadMetrics = () => `curl -s http://127.0.0.1:8000/metrics | grep decisio_teach_residual_head`;

@@ -266,7 +266,8 @@ The image figures above use the FP8 calibrated Decisio v3 checkpoint at budget 5
 
 A question you ask about your own pictures again and again can be taught from labelled pictures, as a text question is.
 The server keeps a calibration only if it does no harm on your labels, and a certificate marks the answers you can act on without a review.
-On Gemma 4 12B, Decisio v3 included, the [residual head](/docs/tasks/residual-head/) also learns from your labels what the model's own answer misses: on land-use satellite pictures it took accuracy from 50.7% to 86.1% at 200 labels.
+
+On every Gemma 4 12B, Decisio v3 and its FP8 repository included, the [residual head](/docs/tasks/residual-head/) also learns from your labels what the model's own answer misses: on land-use satellite pictures it took accuracy from 50.7% to 86.1% at 200 labels.
 [Image tasks](/docs/tasks/#image-tasks) has the registration, [Correct a task with the residual head](/docs/tasks/residual-head/) the server setting, and [Certify answers](/docs/tasks/certify/#image-tasks) the certificate.
 
 ## Limits
