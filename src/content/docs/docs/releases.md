@@ -15,7 +15,19 @@ uv run python -c "from importlib.metadata import version; print(version('decisio
 
 ::figure{name="release-timeline"}
 
-## The latest release: 0.70.0
+## The latest release: 0.71.0
+
+Released on 2026-12-27.
+A request with several certified questions about one picture or text can now be made fast: [Make task requests fast](/docs/tasks/fast-requests/) has the ways, what each costs in time and in answers, and which to pick.
+A task fitted state first (`"layout": "plain"`) now answers its questions in every request, header requests included, and image tasks take `layout` at registration.
+
+On a Mac, a task can keep its own question list (`header_questions`), so its certified questions share the header and the state; vLLM refuses it with 422.
+On vLLM, a single question about a picture whose state was already registered sends no second warm-up.
+
+A text threshold on an appended option is now fitted on what the server serves, and [every threshold](/docs/tasks/certify/#when-a-threshold-is-kept), text or image, also needs a sign test to be kept.
+Register appended text abstention tasks again.
+
+## 0.70.0
 
 Released on 2026-12-26.
 A question about pictures can now [abstain](/docs/tasks/certify/#abstain-on-pictures) on pictures it cannot be answered on, from a threshold registered on labelled pictures, on a base that reads images itself (`--images on`).

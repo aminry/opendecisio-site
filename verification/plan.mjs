@@ -405,6 +405,10 @@ export const plan = [
 	{ page: '/docs/tasks/residual-head/', n: 2, mode: 'shown', expect: 'pip install "decisio[mlx-images]==', why: 'it needs an Apple silicon Mac with room for the 12B and its vision add-on' },
 	{ page: '/docs/tasks/residual-head/', n: 3, mode: 'shown', expect: 'curl -s http://127.0.0.1:8000/v1/tasks/land-cover \\', why: 'it needs a task registered on a Gemma 4 12B server' },
 	{ page: '/docs/tasks/residual-head/', n: 4, mode: 'shown', expect: 'curl -s http://127.0.0.1:8000/metrics | grep decisio_teach_residual_head', why: 'it needs a 12B server started with --residual-head on, where the counters have something to count' },
+	// Make task requests fast: decisio's registration and request shapes, with examples and pictures elided.
+	{ page: '/docs/tasks/fast-requests/', n: 1, mode: 'example', expect: "curl -s http://127.0.0.1:8000/v1/tasks -H 'Content-Type: application/json' \\\n  -d '{\"id\": \"damaged\"," },
+	{ page: '/docs/tasks/fast-requests/', n: 2, mode: 'example', expect: 'for q in "Is the item damaged?" "Is the label readable?"; do' },
+	{ page: '/docs/tasks/fast-requests/', n: 3, mode: 'example', expect: "LIST='[\"Which queue?\", \"Is the customer angry?\", \"Is it urgent?\"]'" },
 	// Certify answers: the walk-through's 120 tickets registered with a certificate on the stand-in (what it printed is shown),
 	// then the certificate and answers of decisio's worked example recorded on the 31B at the pinned release
 	// (src/lib/recorded.mjs), then the threshold picked by hand, on the stand-in.

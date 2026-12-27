@@ -68,7 +68,7 @@ A prompt longer than the length gets 422, and the server stays up.
 - Thinking requires the vLLM engine in the server process; a thinking request can hold up other requests.
 - Batched concurrency requires vLLM or the development model in separate mode; MLX and packed mode reject it.
 - A certificate made under another thinking or concurrency setting is suspended until you certify again.
-- Tasks apply under their registered layout; another layout can produce `layout_mismatch`.
+- A task fitted under the header applies to header requests only, and a plain request asking its question gets `layout_mismatch`; a task fitted state first applies to every request.
 - Read-twice settings, flavors and a default adapter are also part of the serving setup.
 - FP8 servers emulate bf16 rounding by default; changing that setting changes the setup too.
 

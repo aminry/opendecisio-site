@@ -49,6 +49,7 @@ The current release is read from `upstream.json`.
 | `/docs/tasks/context/` | Send a fixed text once |
 | `/docs/tasks/drift/` | Watch for drift |
 | `/docs/tasks/dynamic/` | Teach a task whose options change |
+| `/docs/tasks/fast-requests/` | Make task requests fast |
 | `/docs/tasks/fast-table/` | Add a decision fast path |
 | `/docs/tasks/residual-head/` | Correct a task with the residual head |
 | `/docs/think/` | Think when unsure |

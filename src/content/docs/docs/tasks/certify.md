@@ -5,7 +5,7 @@ description: Get answers the server stands behind. You choose the error rate; th
 
 <!-- Site-written: the second Teach and trust guide, rewritten from decisio's docs/tasks.md ("Certified answers") at the pinned release; its worked example's request is decisio's (::upstream) and the certificate and answers are that example recorded on the pinned release on the 31B, as is example 5's line by hand (src/lib/recorded.mjs), with the manual threshold and abstention from the former Use the probability guide and docs/api.md. The slider is the teach-and-certify runs' support inbox (src/lib/figures/tasks.mjs); the facts are docs/tasks.md's (src/config/sourced.mjs checks them). -->
 
-::covers{links="docs/tasks.md#certified-answers docs/tasks.md#what-certified-means=1-know-the-promise docs/tasks.md#a-worked-example=2-teach-the-task-with-a-certificate docs/tasks.md#how-many-examples-it-takes=4-have-enough-examples docs/tasks.md#where-it-stops=limits docs/api.md#abstention=let-the-server-abstain docs/tasks.md#abstention-on-image-requests=abstain-on-pictures docs/tasks.md#labels-from-traffic-opt-in=certify-from-traffic-labels docs/tasks.md#estimated-labels-needed=estimate-how-many-labels-you-need"}
+::covers{links="docs/tasks.md#certified-answers docs/tasks.md#what-certified-means=1-know-the-promise docs/tasks.md#a-worked-example=2-teach-the-task-with-a-certificate docs/tasks.md#how-many-examples-it-takes=4-have-enough-examples docs/tasks.md#where-it-stops=limits docs/api.md#abstention=let-the-server-abstain docs/tasks.md#abstention-on-image-requests=abstain-on-pictures docs/tasks.md#when-an-abstention-threshold-is-kept=when-a-threshold-is-kept docs/tasks.md#labels-from-traffic-opt-in=certify-from-traffic-labels docs/tasks.md#estimated-labels-needed=estimate-how-many-labels-you-need"}
 
 Add a `certify` block when you teach a task, and every answer says whether it is certified.
 Pick how often a certified answer may be wrong; the server finds the threshold that keeps that promise:
@@ -195,6 +195,30 @@ A question can carry a "can't tell" option, and the server can decline to answer
 Register the task first and its abstention threshold second, and register both again together.
 A threshold applies only on the served name it was fitted for, so fit it on the model you serve.
 
+### When a threshold is kept
+
+The server keeps a threshold only where your labelled examples show it does better than the question served without it, and otherwise the question keeps its plain answers, on text and on pictures alike:
+- at least 10 examples, with 2 or more unanswerable (`"answer": null`) and 2 or more answerable ones;
+- with each example left out in turn, the threshold gets at least one more example right than the question served without it, with no more false abstentions;
+- and that gain is clear: among the examples where the two differ, the threshold's wins against its losses pass a one-sided exact sign test at 0.01.
+
+In practice the threshold needs at least 7 such wins with no loss, 10 with one loss, 12 with two, so a task with few unanswerable examples rarely keeps one.
+The record's `config` shows the counts: `acceptance`, `loo_wins`, `loo_losses` and `sign_p`.
+
+**Measured on text.**
+On three text questions from public intent sets with a quarter of their rows replaced by out-of-scope messages, no task got significantly fewer held-out rows right, or made significantly more false abstentions, than the question served without it, in any draw.
+It kept a threshold only on the BANKING77 question, in 5 of 20 draws at 100 examples, with 22.9 more rows right on average out of 400.
+
+::source[Text abstention, 2026-12-26: the tuned Gemma 4 12B on a Mac, CLINC150 with its declared "out of scope" option, BANKING77's 77 intents and a yes/no question on BANKING77 messages, each with an appended "can't tell"; 20, 100 or 200 labelled examples per task, 20 draws each, 400 held-out rows per task.]
+
+Without the sign test, thresholds kept on small margins added false abstentions, so a task with few unanswerable examples now keeps the plain answers instead.
+
+**Register appended text options again.**
+A text threshold on an option the server appends (`{"append": "can't tell"}`) is now fitted on what the server serves: the question's own temperature, and the plain question in the server's rendering with its readout task.
+
+A task registered on an earlier release keeps the threshold it stored, which was fitted on other probabilities than the ones it decides, so register it again; it may then keep a different threshold, or none.
+A task with a declared option (`option.key`) was already fitted on what is served, and changes only by the sign test when you register it again.
+
 ### Abstain on pictures
 
 Some pictures cannot answer the question at all: a satellite image sent to a question about pets, or a photo of the wrong thing.
@@ -226,20 +250,15 @@ An `answer` of `null` marks a picture the question cannot be answered on:
 
 **Read the record.**
 The task's record carries `"route": "image"`, and `GET /v1/abstention/tasks` lists it with whether its threshold is applied.
-Its `config` also holds `acceptance`, `loo_wins`, `loo_losses` and `sign_p`, the counts of the stricter rule below.
+Its `config` also holds `acceptance`, `loo_wins`, `loo_losses` and `sign_p`, the counts of the rule below.
 
-**Why the rule is stricter on pictures.**
-As on text, a threshold is kept only when, with each example left out in turn, it gets at least one more example right than the question served without it, with no more false abstentions.
-On pictures the gain must also be clear: among the examples where the two differ, the threshold's wins against its losses must pass a one-sided exact sign test at 0.01.
-
-A threshold accepted on a margin of one or two examples abstained on noticeably more answerable new pictures than it did on the examples, so an image task keeps the plain behaviour there.
-Text abstention tasks keep their rule.
+**The rule.**
+The same as on text ([When a threshold is kept](#when-a-threshold-is-kept)): with each example left out in turn, at least one more example right than the question served without it, with no more false abstentions, and a one-sided exact sign test at 0.01 on that gain.
 
 There is no error target: the threshold is the one that gets the most of your examples right, so it is as good as your examples are like your traffic.
 
 **Good to know.**
 - A threshold registered on pictures decides requests with pictures only, and one registered on text decides requests without pictures only; the two can be registered side by side for the same question.
-- Before 0.70.0, a text threshold on an `--images on` server also decided requests with pictures that asked its question; register one on pictures for those requests now.
 - A registration that mixes examples with and without pictures, or that gives a `layout`, is refused with 422.
 - On a server that reads pictures with a second engine (`--image-model`), a threshold registered on pictures works as before.
 - The measurement covers one model on a Mac and four questions on three public sets, each picture alone in the request, with pictures of another set as the unanswerable ones; the vLLM path is covered by tests of the same code, not measured on a GPU.

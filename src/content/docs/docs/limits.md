@@ -100,11 +100,14 @@ A long text takes longer to read the first time: on the 31B, 3,370 ms at 16,000 
 
 The [prompt layout](/docs/layout/) is part of the serving setup, so these follow it:
 
-- **Tasks and certificates.** A task is registered under one layout, with `"layout"` or the server's by default, and applies only to that layout's requests. [Certify answers](/docs/tasks/certify/#6-certify-under-the-layout-your-clients-send) has the rest.
-- **Fast tables.** A fast table, labelled or learned, never answers a request of the other layout, and a task that learns from traffic logs none.
+- **Tasks and certificates.** A task is registered under one layout, with `"layout"` or the server's by default.
+  A task fitted under the plain layout (state first) answers its questions in every request, header requests included; a task fitted under the header applies only to header requests.
+  [Certify answers](/docs/tasks/certify/#6-certify-under-the-layout-your-clients-send) has the rest.
+- **Fast tables.** A fast table, labelled or learned, answers only the questions its task answers, read under its task's layout, and a task that learns from traffic logs no row read under another layout.
 - **What answers.** An adapter, a tuned model, a temperatures file or a flavor fitted under one layout still answers a request of the other, as asked, and the response carries `layout_note`.
 - **Batching.** With `--concurrency batched`, requests of the two layouts are never scored in one engine call.
 - **A task's examples.** A task is fitted one question at a time, so a request with several questions reads a longer header than the task was fitted on.
+  A task registered with its own question list, on a Mac, is read on that list's header ([Make task requests fast](/docs/tasks/fast-requests/#the-tasks-question-list-mac)).
 - **Images and packed mode.** A request with images is read on the plain layout and refuses the `layout` field with a 422. `--mode packed` reads the plain layout only, and refuses `"layout": "header"` with a 422.
 - **Temperatures.** The models' temperatures were fitted on the plain layout; `--temperatures-file` serves ones you refit, from your own labelled reads under the layout you serve.
 

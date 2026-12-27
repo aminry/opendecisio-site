@@ -47,6 +47,7 @@ Use its served name in clients that require `model`.
 ## Tasks
 
 Use [Teach a task](/docs/tasks/) for a complete registration and [Certify answers](/docs/tasks/certify/) to select an error target.
+A request with several certified questions costs more than the same request without tasks; [Make task requests fast](/docs/tasks/fast-requests/) has what each way round it costs.
 
 | Method and route | Request or result |
 | --- | --- |
@@ -101,7 +102,8 @@ Reading the report leaves answers, calibration and certificates unchanged.
 | `coverage_examples` | Optional sample of up to 1,000 distinct unlabelled text states, separate from `examples`, for the [label estimate](/docs/tasks/certify/#estimate-how-many-labels-you-need) from examples |
 | `question` | The question for a table that learns from traffic, instead of labelled examples |
 | `context` | A fixed string, object or array read before each changing state; see [fixed context](/docs/tasks/context/) |
-| `layout` | `plain` or `header`, otherwise the server's layout; the task applies under that layout |
+| `layout` | `plain` or `header`, otherwise the server's layout; a task fitted under `plain` (state first) answers its questions in every request, and one fitted under `header` only in header requests |
+| `header_questions` | On a Mac, every question the client asks about a state, as their instructions: the task's question is read on that list's header; refused on vLLM with 422. See [Make task requests fast](/docs/tasks/fast-requests/#the-tasks-question-list-mac) |
 | `certify` | Certificate settings in the table below |
 | `labels` | `true`, or settings such as `{"audit_pi": 0.05, "due_days": 7}`, to collect labels from the task's traffic; without it the task logs nothing per request and its answers carry no request id |
 | `fast_table` | `true` for the default student, or the table settings below |
