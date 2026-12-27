@@ -620,6 +620,15 @@
 			"tag": "v0.71.0",
 			"date": "2026-12-27",
 			"stdout": "{\n \"models\": [\n  {\n   \"name\": \"decisio-qwen3.6-35b-a3b-letters\",\n   \"description\": \"letters readout, served default\",\n   \"release_date\": \"2026-09-27\"\n  }\n ]\n}"
+		},
+		"0bb56e154b02cc1b": {
+			"status": "example"
+		},
+		"533b5b4e300802f8": {
+			"status": "example"
+		},
+		"ba2dcb947b324d0e": {
+			"status": "example"
 		}
 	}
 }
