@@ -295,6 +295,9 @@ The server keeps a calibration only if it does no harm on your labels, and a cer
 On every Gemma 4 12B, Decisio v3 and its FP8 repository included, the [residual head](/docs/tasks/residual-head/) also learns from your labels what the model's own answer misses: on land-use satellite pictures it took accuracy from 50.7% to 86.1% at 200 labels.
 [Image tasks](/docs/tasks/#image-tasks) has the registration, [Correct a task with the residual head](/docs/tasks/residual-head/) the server setting, and [Certify answers](/docs/tasks/certify/#image-tasks) the certificate.
 
+To ask several certified questions about one picture in one request, register the tasks state first (`"layout": "plain"`): on vLLM, six took 1.67 times the server time of the same request with no task, against 3.74 under the header layout.
+[Make task requests fast](/docs/tasks/fast-requests/) has the options and what each costs in answers.
+
 The server can also say "can't tell" on pictures the question cannot be answered on, from a threshold registered on labelled pictures: on a yes/no question about pets with satellite pictures mixed in, it abstained on all 107 unanswerable held-out pictures with no false abstention.
 [Abstain on pictures](/docs/tasks/certify/#abstain-on-pictures) has how, and where it did not apply.
 

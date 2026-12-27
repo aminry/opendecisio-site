@@ -135,7 +135,8 @@ To move a task to another machine, export it and import it there, or start the s
 
 ::upstream{file="docs/tasks.md" section="5. List, export, reload, delete" block="1"}
 
-- A task applies only under the model it was taught on, and only to requests of the [prompt layout](/docs/layout/) it was taught under: `"layout"` at registration, or the server's.
+- A task applies only under the model it was taught on, and under the [prompt layout](/docs/layout/) it was taught under: `"layout"` at registration, or the server's.
+  A task taught under the header answers header requests only, and one taught state first (`"plain"`) answers every request.
 - A Gemma server that loads tasks taught under the plain layout keeps plain as its default and says so, so the tasks keep applying; requests may still ask for the header.
 - Renaming, adding or reordering an option makes a new task: teach it again.
 - To reproduce a task exactly, export and import it rather than registering it again.
@@ -169,7 +170,8 @@ Each example is an ordinary request with its pictures and one question, plus the
 - **Choice or yes/no.** A score question is refused.
 - **Pictures in every example.** A task is text or image, not both, so a registration that mixes examples with and without pictures is refused with 422.
   The same question can have a text task and an image task side by side.
-- **The server's own layout.** `layout` is refused on an image task's registration and its examples.
+- **A layout, if you name one.** Without `layout`, an image task is fitted under the server's layout, as before.
+  With `"layout": "plain"` it is fitted state first, so several certified questions about one picture share its read ([Make task requests fast](/docs/tasks/fast-requests/#state-first)).
 
 To register your own pictures, list them in `labels.csv`, one `path,label` row each (for example `photos/0001.jpg,forest`), and run this from the folder that holds them:
 
@@ -262,6 +264,9 @@ To name the task, send `"task": "land-cover"` on the request.
 Naming a text task on a request with pictures, or an image task on one without, is a 422 that says which.
 A text task never answers a request with pictures, and an image task never answers one without.
 
+Several certified questions about one picture in one request each read the picture again under the header layout: on vLLM, six took 3.74 times the server time of the same request with no task.
+[Make task requests fast](/docs/tasks/fast-requests/) has the ways round it and what each costs.
+
 [Certify answers](/docs/tasks/certify/#image-tasks) has what a certificate on pictures promises and how many labels it takes.
 
 ### Let it say "can't tell" on a picture
@@ -296,6 +301,7 @@ These compare the taught server with the untaught one on the same messages, whic
 
 - **Teaching:** every example is scored once, plus the fit, as in the times above.
 - **Each later question:** a correction costs nothing extra. With the engine in the server's process, the default, a question the intent head answers reads its hidden state in its own request, with no extra request: on Gemma 4 12B about 55 ms of client time, where a plain question took 76 ms on first sight and 55 ms repeated (300 BANKING77 questions on one RTX PRO 6000).
+- **Several certified questions in one request:** each is read alone, as it was certified, so under the header layout each one past the first reads the text again; [Make task requests fast](/docs/tasks/fast-requests/) has what that costs and the ways round it.
 
 ::source{name="triage-demo"}
 

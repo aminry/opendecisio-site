@@ -138,12 +138,15 @@ A changed read-twice setting changes the setup a task or certificate covers, so 
 
 <span class="fp-anchor" id="6-certify-under-the-layout-your-clients-send"></span>
 
-A task is fitted under one layout and certifies only that layout's requests.
-One server holds tasks of both layouts, each answering its own layout's requests.
+A task is fitted and certified under one layout, and one server holds tasks of both layouts.
 
 - **Name the layout when you register,** with `"layout": "plain"` or `"layout": "header"`; without it, the task takes the server's. An example whose request names the other layout is refused with a 422.
-- **A question of the task asked under the other layout** gets decisio's own read, with `certified: false` and `certified_reason: "layout_mismatch"`, and the traffic monitor does not count it.
-- **To certify both kinds of client, register the question under each layout.** That makes two tasks, each serving its own layout's requests, and neither replaces the other; removing one leaves the other.
+- **A task fitted state first answers every request.** A task fitted under the plain layout answers its questions state first in every request, header requests included, as it was fitted and certified; the request's other questions keep the request's layout.
+  [Make task requests fast](/docs/tasks/fast-requests/#state-first) has what that saves and costs.
+- **A header task answers header requests only.**
+  Its question asked by a plain request gets decisio's own read, with `certified: false` and `certified_reason: "layout_mismatch"`, and the traffic monitor does not count it.
+- **The same question under each layout makes two tasks,** and neither replaces the other: the plain one answers every request, and the header one answers none while the plain one is there.
+  Removing the plain one leaves the header one serving header requests.
 - **A certificate is checked against its own layout's serving setup,** so a header task certified on a header server stays certified for header requests on a plain server that is otherwise the same.
 - **`POST /v1/tasks/{id}/certify` certifies again under the task's own layout,** and tasks of both layouts load from `--tasks-dir`, `--task-store`, `--tasks-file` and the import routes.
 

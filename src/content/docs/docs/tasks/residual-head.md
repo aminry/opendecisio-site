@@ -192,9 +192,11 @@ In `/health`, `systemone.readout_tasks.<id>.head_v2` is `true` for each task the
 
 ## What it costs
 
-- **On vLLM:** a state's mean is read in one more engine call the first time that state is asked about, without the prefix cache; on a picture, that call computes the whole prompt.
+- **On vLLM:** a state's mean is read in one more engine call the first time that state is asked about, without the prefix cache; on a picture, that call is made once per state.
   The server keeps the mean, so later questions about the same state reuse it.
-- **On a Mac, for image tasks:** no extra call; the mean comes out of the state's own forward.
+- **On a Mac:** a question read alone, and a read of several questions under the plain layout, take the mean in their own forward, so they cost no second forward; for image tasks the mean comes out of the state's own forward, so it costs no extra read.
+- **Several questions in one request:** under the header layout the head reads the mean from each question's own prompt, so once per question; fitted state first (`"layout": "plain"`), once per state.
+  [Make task requests fast](/docs/tasks/fast-requests/) has what each costs.
 - **The flag itself:** a server started with `--residual-head on` serves what one started with the default engine setting plus the two layer-36 keys serves; it changes only the engine setting.
 
 ## Limits
